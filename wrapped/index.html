@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://deploytlv.com/wrapped/">
+<title>Deploy Wrapped 2026</title>
+<meta name="description" content="Year one of Deploy, Tel Aviv's community for people who build: 7 nights, 865 builders, 4.76M views.">
+<meta property="og:title" content="Deploy Wrapped 2026">
+<meta property="og:description" content="Year one of Deploy: 7 nights, 865 builders, 4.76M views. Tap through it.">
+<meta property="og:image" content="https://deploytlv.com/wrapped/media/share.png">
+<meta property="og:url" content="https://deploytlv.com/wrapped/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deploy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Silkscreen&display=swap">
+<style>
+/* Layout: one 9:16 story card centred on an ink stage; tap through like a broadcast, each screen a new channel colour. Single dark look by choice. */
+:root{
+  --ink:#11100D; --ink-2:#1d1b16; --paper:#F3EEDF; --orange:#FF5A18; --sun:#FFD23F; --mute:#9b9585;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --pixel:"Silkscreen",var(--mono);
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:hidden;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.stage{position:relative;height:100%;display:grid;place-items:center}
+.card{position:relative;height:100%;max-height:900px;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:var(--ink-2);
+  border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (max-width:560px){.card{border-radius:0;aspect-ratio:auto;width:100%;max-height:none}}
+
+/* chrome */
+.bars{position:absolute;z-index:20;top:12px;left:12px;right:12px;display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(243,238,223,.28);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--paper)}
+.top{position:absolute;z-index:20;top:24px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between}
+.card.lite .bars i{background:rgba(17,16,13,.2)}.card.lite .bars i b{background:var(--ink)}
+.bug{height:16px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.ctl{display:flex;gap:6px}
+.ctl button{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:rgba(17,16,13,.55);
+  border:1px solid rgba(243,238,223,.3);border-radius:99px;padding:7px 10px;cursor:pointer}
+.ctl button:focus-visible,.cta a:focus-visible,.cta button:focus-visible,.reels a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.tap{position:absolute;z-index:10;inset:0;display:flex}
+.tap div{flex:1}.tap div:last-child{flex:2}
+
+/* slides */
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:84px 22px 34px;
+  opacity:0;visibility:hidden;transition:opacity .25s steps(4)}
+.slide.on{opacity:1;visibility:visible}
+.slide.paper{background:var(--paper);color:var(--ink)}
+.slide.orange{background:var(--orange);color:var(--ink)}
+.slide.ink{background:var(--ink)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,16,13,.35) 0%,rgba(17,16,13,0) 30%,rgba(17,16,13,.55) 58%,rgba(17,16,13,.94) 100%)}
+.slide>*:not(.bg):not(.shade):not(.collage){position:relative;z-index:2}
+.slide:not(:has(.bg)):not(:has(.collage)){justify-content:safe center}
+img.bg{filter:saturate(.9)}
+
+/* photo grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr 1fr;gap:6px;flex:1;min-height:0;max-height:560px}
+.grid img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.grid img:first-child{grid-column:span 2}
+
+/* reel fan on hours screen */
+.fan{display:flex;justify-content:center;margin-bottom:10px}
+.fan img{width:23%;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--paper);margin:0 -3%;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.fan img:nth-child(1){transform:rotate(-9deg) translateY(14px)}
+.fan img:nth-child(2){transform:rotate(-4deg) translateY(4px)}
+.fan img:nth-child(3){transform:rotate(0);z-index:2;width:26%}
+.fan img:nth-child(4){transform:rotate(4deg) translateY(4px)}
+.fan img:nth-child(5){transform:rotate(9deg) translateY(14px)}
+
+/* whatsapp bubbles */
+.chat{display:flex;flex-direction:column;gap:9px}
+.msg{background:#fff;color:#111;border-radius:4px 14px 14px 14px;padding:9px 12px 8px;max-width:88%;box-shadow:0 2px 0 rgba(0,0,0,.18);font:400 14px/1.38 var(--body)}
+.msg:nth-child(even){align-self:flex-end;border-radius:14px 4px 14px 14px;background:#DCF8C6}
+.msg b{display:block;font:600 12px/1.2 var(--body);color:#C2410C;margin-bottom:2px}
+.msg:nth-child(even) b{color:#15803d}
+.msg time{display:block;text-align:right;font:400 10px/1 var(--mono);color:#6b6b6b;margin-top:3px}
+
+.kick{font:400 12px/1.2 var(--pixel);letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.paper .kick,.orange .kick{color:var(--ink)}
+h1,h2{font-family:var(--display);text-transform:uppercase;font-weight:400;line-height:.92;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,13cqw,72px)}
+h2{font-size:clamp(30px,9cqw,46px)}
+.card{container-type:inline-size}
+p{margin:0;font-size:16px;line-height:1.45;max-width:34ch}
+.small{font:400 11px/1.4 var(--mono);color:var(--mute)}
+.paper .small,.orange .small{color:rgba(17,16,13,.65)}
+.hl{background:var(--sun);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dot{color:var(--orange)}
+
+.sticker{align-self:flex-start;transform:rotate(-3deg);background:var(--orange);color:var(--ink);font:400 15px/1 var(--display);text-transform:uppercase;
+  padding:9px 12px;box-shadow:6px 6px 0 var(--ink)}
+.orange .sticker{background:var(--paper)}
+.paper .sticker{box-shadow:6px 6px 0 var(--ink)}
+.chip{display:inline-block;font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--paper);color:var(--ink);padding:6px 8px}
+
+.big{font:400 clamp(72px,24cqw,128px)/.85 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.stat b{display:block;font:400 clamp(30px,10cqw,44px)/.95 var(--display);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:4px;font:400 12.5px/1.3 var(--mono)}
+.rule{border-top:2px solid currentColor;padding-top:12px}
+
+/* collage on intro */
+.collage{position:absolute;inset:0;z-index:0}
+.collage img{position:absolute;object-fit:cover;border:6px solid var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.collage .a{width:62%;aspect-ratio:4/3;top:11%;left:-4%;transform:rotate(-4deg)}
+.collage .b{width:56%;aspect-ratio:3/4;top:20%;right:-6%;transform:rotate(5deg)}
+.collage .c{width:58%;aspect-ratio:4/3;top:38%;left:6%;transform:rotate(2deg)}
+
+/* shoots grid */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tiles figure{margin:0}
+.tiles video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.tiles figcaption{font:600 10px/1.2 var(--mono);text-transform:uppercase;margin-top:5px;letter-spacing:.04em}
+.list{font:400 12.5px/1.6 var(--mono);display:flex;flex-wrap:wrap;gap:4px 6px}
+.list span{border:1px solid currentColor;padding:1px 6px;border-radius:99px}
+
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:8px;height:42%;min-height:180px;border-bottom:2px solid var(--ink);padding-top:22px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.col i{display:block;width:100%;background:rgba(17,16,13,.45);min-height:3px;transform-origin:bottom}
+.col.hot i{background:var(--ink)}
+.col.hot em{font-size:13px}
+.col em{font:600 10px/1 var(--mono);font-style:normal;white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font:600 11px/1 var(--mono);text-align:center}
+.on .col i{animation:grow .7s steps(8) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* reels list */
+.reels{display:flex;flex-direction:column;gap:10px}
+.reels a{display:grid;grid-template-columns:22px 52px 1fr;gap:10px;align-items:center;color:inherit;text-decoration:none}
+.reels .n{font:400 20px/1 var(--display)}
+.reels img{width:52px;height:68px;object-fit:cover;border:2px solid var(--ink)}
+.reels strong{display:block;font:600 14px/1.25 var(--body)}
+.reels small{font:400 11.5px/1.3 var(--mono)}
+
+/* followers */
+.spark{width:100%;height:auto;display:block}
+.spark text{font:600 11px var(--mono);fill:var(--paper)}
+
+/* end card */
+.summary{background:var(--paper);color:var(--ink);padding:18px;box-shadow:8px 8px 0 var(--orange);display:flex;flex-direction:column;gap:14px}
+.summary .stats{gap:12px}
+.summary .stat b{font-size:clamp(24px,8cqw,34px)}
+.summary .stat span{font-size:11px}
+.cta{display:flex;flex-wrap:wrap;gap:8px}
+.cta a,.cta button{font:400 13px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:12px 14px;border:2px solid var(--paper);color:var(--paper);background:none;cursor:pointer}
+.cta a.go{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.hint{position:absolute;z-index:3;bottom:14px;left:0;right:0;text-align:center;font:400 10px/1 var(--pixel);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+
+/* Instagram story export (?story): no web buttons, no sources, room for IG's link sticker */
+.ig-only{display:none}
+.story .bars,.story .ctl,.story .side,.story .cta,.story .summary~.small,.story .web-only{display:none!important}
+.story .ig-only{display:block}
+.ig-link{border:2px dashed rgba(17,16,13,.35);padding:22px 14px;text-align:center;font:400 12px/1.4 var(--mono);color:rgba(17,16,13,.55)}
+.ig-link b{display:block;font:400 18px/1.1 var(--display);color:var(--ink);text-transform:uppercase;margin-bottom:6px}
+.side{position:absolute;bottom:18px;right:22px;font:400 11px/1.4 var(--mono);color:var(--mute);text-align:right;max-width:240px}
+@media (max-width:900px){.side{display:none}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.on .col i{animation:none}}
+/* B · Sticker book: cream paper, photos and clips taped in, numbers on orange name-tag stickers */
+.slide.paper{background:var(--paper) radial-gradient(rgba(17,16,13,.05) 1px,transparent 1.2px) 0 0/6px 6px}
+.board{position:relative;flex:1;min-height:0}
+.tp{position:absolute;background:#fff;padding:7px 7px 24px;box-shadow:0 10px 20px rgba(17,16,13,.22);margin:0}
+.tp.flow{position:relative}
+.tp img,.tp video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.tp::after{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(255,210,63,.78);transform:rotate(-4deg)}
+.tp figcaption{position:absolute;left:8px;right:8px;bottom:6px;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.sticker{background:var(--orange);color:var(--paper);box-shadow:0 3px 0 rgba(17,16,13,.3);border-radius:4px}
+.paper .sticker{box-shadow:0 3px 0 rgba(17,16,13,.3)}
+.paper p{font:400 13.5px/1.5 var(--mono)}
+.shot{background:#0b141a;border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;transform:rotate(2deg);box-shadow:0 12px 24px rgba(17,16,13,.3)}
+.shot .msg{font-size:13px;padding:7px 10px 6px}
+.fan.tape img{border:6px solid #fff;box-shadow:0 8px 16px rgba(17,16,13,.25)}
+.hand{width:100%;height:auto;display:block;overflow:visible}
+.hand text{font:600 11px var(--mono);fill:var(--ink)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:10px}
+.row3 .tp{position:relative;aspect-ratio:9/16;padding:5px 5px 20px}
+.row3 .tp:nth-child(1){transform:rotate(-4deg)}.row3 .tp:nth-child(2){transform:rotate(2deg) translateY(10px)}.row3 .tp:nth-child(3){transform:rotate(-1deg)}
+.bk .list span{border-color:var(--ink)}
+.bk .summary{background:#fff}
+.bk .cta a,.bk .cta button{border-color:var(--ink);color:var(--ink)}
+.bk .cta a.go{color:var(--paper)}
+
+
+/* live group chat: messages arrive one by one */
+.wa{background:#efeae2 radial-gradient(rgba(17,16,13,.07) 1px,transparent 1.3px) 0 0/10px 10px;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(17,16,13,.22);border:2px solid var(--ink);display:flex;flex-direction:column;flex:0 0 auto}
+.wa-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;color:#11100D;border-bottom:1px solid rgba(17,16,13,.08)}
+.wa-h i{width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--paper);display:grid;place-items:center;font:400 14px/1 var(--display);font-style:normal}
+.wa-h b{display:block;font:600 13px/1.2 var(--body)}.wa-h span{font:400 11px/1.2 var(--body);color:#667781}
+.wa-b{height:var(--wa-h,300px);display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px 10px 12px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%);mask-image:linear-gradient(180deg,transparent,#000 18%)}
+.wa .msg{display:none;align-self:flex-start;background:#fff;box-shadow:0 1px 1px rgba(17,16,13,.12);color:#111;border-radius:4px 14px 14px 14px;font-size:13px;padding:7px 10px 6px;max-width:86%;flex:0 0 auto}
+.wa .msg b{color:#C2410C}
+.wa .msg.in{display:block;animation:pop .32s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+.typing{display:none;align-self:flex-start;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 12px;gap:4px;flex:0 0 auto}
+.typing.in{display:flex}
+.typing span{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+/* IG safe zone (BRAND.md §6: y 250–1520, x 64–1016 at 1080×1920) */
+.story .top{top:128px;left:32px;right:32px}.story .slide{padding:150px 32px 204px;gap:10px}.story svg.hand{max-height:190px}.story .wa{max-height:300px}.story .row3 .tp{height:auto!important;aspect-ratio:auto!important}.story .row3 .tp :is(video,img){height:190px;object-fit:cover}.story .slide .tp.flow{height:110px!important;max-height:110px}.story .slide>svg{max-height:170px}
+.export .stage{display:block;padding:0;margin:0}.export body{padding:0}.export .slide{transition:none}.export .card{position:fixed;inset:0;margin:0;width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+#snd[hidden]{display:none}/* Safari: size Academy frames from the video, keep columns inside the card */.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.row3 .tp{aspect-ratio:auto;min-width:0}.row3 .tp :is(video,img){height:auto;aspect-ratio:9/16}</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card bk" id="card">
+    <div class="bars" id="bars"></div>
+    <div class="top">
+      <img class="bug" src="media/deploy-wordmark-paper.svg" alt="Deploy">
+      <div class="ctl">
+        <button id="snd" type="button" aria-pressed="false">Sound off</button>
+        <button id="pp" type="button" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+
+
+    <!-- 1 intro -->
+    <section class="slide paper on" data-dur="5500">
+      <div class="board">
+        <figure class="tp" style="left:-2%;top:2%;width:62%;height:44%;transform:rotate(-6deg)"><img src="media/night1-12.jpg" alt="The room at Deploy #1"></figure>
+        <figure class="tp" style="right:-2%;top:12%;width:50%;height:46%;transform:rotate(5deg)"><img src="media/academy-03_IMG_7363.jpg" alt="A Deploy Academy class"></figure>
+        <figure class="tp" style="left:14%;top:50%;width:60%;height:40%;transform:rotate(-1.5deg)"><img src="media/event06-crowd-screen.jpg" alt="A packed Deploy night"></figure>
+      </div>
+      <div class="sticker">Wrapped 2026</div>
+      <h1>Year one<span class="dot">.</span></h1>
+      <p>In May we opened one room in Tel Aviv for people who build. Tap to see what happened next.</p>
+    </section>
+
+    <!-- 2 the nights -->
+    <section class="slide paper" data-dur="8000">
+      <div class="board">
+        <figure class="tp" style="left:4%;top:3%;width:66%;height:84%;transform:rotate(-3deg)"><video poster="media/night1-poster.jpg" src="media/night1.mp4" data-sound muted playsinline loop preload="metadata"></video><figcaption>Deploy #1 · 18 May</figcaption></figure>
+        <figure class="tp" style="right:0;bottom:0;width:42%;height:34%;transform:rotate(6deg)"><img src="media/night2-14.jpg" alt="Myron at Deploy #2" style="object-position:64% 22%"></figure>
+      </div>
+      <div class="sticker">7 Deploy nights</div>
+      <h2>It started with one night<span class="dot">.</span></h2>
+      <div class="kick">Sign-ups per night</div>
+      <svg class="hand" viewBox="0 0 320 120" role="img" aria-label="Sign-ups per Deploy night: 60, 86, 134, 136, 134, 178, 157"><rect x="0" y="71" width="34" height="31" fill="#FF5A18"/><text x="17" y="65" text-anchor="middle">60</text><rect x="48" y="58" width="34" height="44" fill="#11100D"/><rect x="95" y="33" width="34" height="69" fill="#11100D"/><rect x="143" y="32" width="34" height="70" fill="#11100D"/><rect x="191" y="33" width="34" height="69" fill="#11100D"/><rect x="238" y="10" width="34" height="92" fill="#FF5A18"/><text x="255" y="4" text-anchor="middle">178</text><rect x="286" y="21" width="34" height="81" fill="#11100D"/><text x="0" y="118">Night 1 · May</text><text x="255" y="118" text-anchor="middle">Night 6 · Oct</text></svg>
+      <p>60 signed up for the first night. <strong class="hl">178</strong> for the sixth, three times as many. 266 different people came through the door, and 62 came back again.</p>
+    </section>
+
+    <!-- 3 community -->
+    <section class="slide paper" data-dur="8000">
+      <div class="board">
+        <figure class="tp" style="left:0;top:4%;width:74%;height:62%;transform:rotate(-2.5deg)"><img src="media/event06-packed-rows.jpg" alt="Rows of people at a Deploy night"></figure>
+        <figure class="tp" style="right:0;top:42%;width:46%;height:52%;transform:rotate(5deg)"><img src="media/event06-fireside.jpg" alt=""></figure>
+      </div>
+      <h2>The room filled up with builders<span class="dot">.</span></h2>
+      <div class="stats">
+        <div class="stat"><b data-count="865">865</b><span>signed up or applied</span></div>
+        <div class="stat"><b data-count="225">225</b><span>founders, co-founders and CEOs</span></div>
+        <div class="stat"><b data-count="282">282</b><span>building full-time</span></div>
+        <div class="stat"><b data-count="406">406</b><span>in the group chat</span></div>
+      </div>
+    </section>
+
+    <!-- 4 group chat -->
+    <section class="slide paper" data-dur="15000">
+      <div style="transform:rotate(1.5deg);--wa-h:350px"><div class="wa" aria-label="Messages from the Deploy WhatsApp group">
+        <div class="wa-h"><i>D</i><div><b>DeployTLV Founders/Builders</b><span>406 members</span></div></div>
+        <div class="wa-b"><div class="msg"><b style="color:#C2410C">Sam</b>Had a blast yesterday. If there's one thing I learned, it's that there's a lot I can learn from you all.<time>19 May</time></div><div class="msg"><b style="color:#15803d">Jorge</b>Thanks everyone for the amazing workshop yesterday!<time>10 Jun</time></div><div class="msg"><b style="color:#7c3aed">Moshe</b>I just launched a side project of mine on the App Store.<time>10 Jun</time></div><div class="msg"><b style="color:#0369a1">Bar</b>Really enjoyed the event this week, super inspiring to hear what everyone is building.<time>11 Jun</time></div><div class="msg"><b style="color:#be185d">Avi</b>Amazing work bro, very productive community 🔥 love to see it<time>9 Jul</time></div><div class="msg"><b style="color:#0369a1">Bar</b>Thank you everyone for yesterday, and especially Myron for organizing and giving us the opportunity to share our journeys.<time>8 Sep</time></div><div class="msg"><b style="color:#C2410C">Gal</b>Tomorrow, I'm finally onboarding my first client, which is incredibly exciting.<time>22 Sep</time></div><div class="msg"><b style="color:#15803d">Han</b>This group is both very valuable AND super verbose.<time>28 Sep</time></div><div class="msg"><b style="color:#7c3aed">Amit</b>And that's the reason why having a community can be so efficient!<time>15 Oct</time></div><div class="msg"><b style="color:#0369a1">Dave</b>This group has been a big help with settling in, and I really enjoy following what everyone's building.<time>28 Oct</time></div><div class="typing"><span></span><span></span><span></span></div></div>
+      </div></div>
+      <div class="sticker">8,392 messages</div>
+      <h2>And it kept talking<span class="dot">.</span></h2>
+      <p>321 people wrote in. 1,207 questions asked, and they get a reply in minutes. 9 in 10 who joined, stayed.</p>
+    </section>
+
+    <!-- 5 behind the camera + academy -->
+    <section class="slide paper" data-dur="8500">
+      <div class="sticker">20+ shoots</div>
+      <h2>Then we picked up cameras<span class="dot">.</span></h2>
+      <div class="row3">
+        <figure class="tp"><video poster="media/shoot-ron-poster.jpg" src="media/shoot-ron.mp4" data-sound muted playsinline loop preload="metadata"></video><figcaption>Founder interviews</figcaption></figure>
+        <figure class="tp"><video poster="media/shoot-agentic-poster.jpg" src="media/shoot-agentic.mp4" muted playsinline loop preload="metadata"></video><figcaption>Agentic Israel</figcaption></figure>
+        <figure class="tp"><video poster="media/academy-poster.jpg" src="media/academy.mp4" muted playsinline loop preload="metadata"></video><figcaption>Deploy Academy</figcaption></figure>
+      </div>
+      <p>Founder interviews, conferences, client events. And Deploy Academy: small classes where you walk in with an idea and walk out with an app you built.</p>
+      <div class="stats rule"><div class="stat"><b>3</b><span>Academy classes since September</span></div><div class="stat"><b>10</b><span>seats a class, so everyone ships</span></div></div>
+    </section>
+
+    <!-- 6 audience grew -->
+    <section class="slide paper" data-dur="9000">
+      <figure class="tp flow" style="width:58%;height:150px;transform:rotate(-3deg);align-self:flex-end;margin-bottom:6px"><img src="media/on-the-mic.jpg" alt="On the mic at a Deploy shoot" style="object-position:60% 44%"></figure>
+      <div class="kick">Instagram views, adding up</div>
+      <svg class="hand" viewBox="0 0 320 170" role="img" aria-label="Total Instagram views since May: 24K by end of May, 197K by end of September, 2.83M by end of October, 4.53M by end of November, 4.81M today">
+        <path d="M10 150 H310" stroke="#11100D" stroke-width="1.5"/>
+        <polyline fill="none" stroke="#FF5A18" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="14,138.4 54,137.0 94,136.1 134,135.0 174,134.2 214,70.2 254,28.7 294,22.0"/>
+        <circle cx="294" cy="22" r="6" fill="#FF5A18"/>
+        <text x="294" y="10" text-anchor="middle">4.8M</text>
+        <text x="14" y="166">May</text><text x="214" y="166" text-anchor="middle">Oct</text><text x="300" y="166" text-anchor="end">Now</text>
+      </svg>
+      <div class="sticker" style="transform:rotate(3deg)">14,667 followers</div>
+      <h2>Then people started <span class="hl">watching</span><span class="dot">.</span></h2>
+      <p>24K views in May. 4.8M views now. 4 in 5 followers live outside Israel.</p>
+    </section>
+
+    <!-- 7 the stories -->
+    <section class="slide paper" data-dur="9000">
+      <div class="fan tape" aria-hidden="true"><img src="media/thumb-17983258515107362.jpg" alt=""><img src="media/thumb-18121199347760694.jpg" alt=""><img src="media/thumb-18022664711728643.jpg" alt=""><img src="media/thumb-18275010241307211.jpg" alt=""><img src="media/thumb-18151326025545841.jpg" alt=""></div>
+      <div class="sticker">24,600 hours watched</div>
+      <h2>Founder stories, on repeat<span class="dot">.</span></h2>
+      <p>That's <strong class="hl">2.8 years</strong> of nonstop watching, across 4.76M views. The biggest one, the Meta AI chief's story, hit 573,029.</p>
+      <div class="web-only"><a class="chip" style="background:var(--ink);color:var(--paper)" href="https://www.instagram.com/deploytlv/" target="_blank" rel="noopener">Watch on Instagram ↗</a></div>
+    </section>
+
+    <!-- 8 next -->
+    <section class="slide paper" data-dur="8000">
+      <div class="board">
+        <figure class="tp" style="left:2%;top:0;width:58%;height:86%;transform:rotate(-2.5deg)"><video poster="media/client-mic-poster.jpg" src="media/client-mic.mp4" data-sound muted playsinline loop preload="metadata"></video><figcaption>Deep Tech Week Tel Aviv w/ Keewano</figcaption></figure>
+        <figure class="tp" style="right:0;top:24%;width:42%;height:52%;transform:rotate(4deg)"><video poster="media/next-poster.jpg" src="media/next.mp4" muted playsinline loop preload="metadata"></video><figcaption>Deploy #2 · rooftop</figcaption></figure>
+      </div>
+      <div class="kick">Coming in 2027</div>
+      <h1>Next<span class="dot">.</span></h1>
+      <p>Brands started calling, and companies now hire us to film their events. In 2027:</p>
+      <div class="list"><span>Build Week, our first hackathon</span><span>Long-form shows</span><span>Filming founders in the US</span><span>More nights</span></div>
+    </section>
+
+    <!-- 9 card -->
+    <section class="slide paper" data-dur="0">
+      <div class="summary">
+        <img src="media/deploy-wordmark-ink.svg" alt="Deploy" style="height:22px;align-self:flex-start">
+        <div class="kick" style="color:var(--ink)">Wrapped 2026 · Tel Aviv</div>
+        <div class="stats">
+          <div class="stat"><b>7</b><span>Deploy nights</span></div><div class="stat"><b>865</b><span>builders</span></div>
+          <div class="stat"><b>20+</b><span>shoots</span></div><div class="stat"><b>14.7K</b><span>followers</span></div>
+          <div class="stat"><b>4.76M</b><span>views</span></div><div class="stat"><b>24.6K</b><span>hours watched</span></div>
+        </div>
+      </div>
+      <h2>This is just the start<span class="dot">.</span></h2>
+      <div class="cta">
+        <a class="go" href="https://deploytlv.com/join" target="_blank" rel="noopener">Join Deploy</a>
+        <a href="https://www.instagram.com/deploytlv/" target="_blank" rel="noopener">Follow @deploytlv</a>
+        <a href="https://deploytlv.com/partner" target="_blank" rel="noopener">Partner with us</a>
+        <button type="button" id="replay">Replay</button>
+      </div>
+      <div class="ig-only ig-link"><b>See the whole year ↓</b>deploytlv.com/wrapped</div>
+      <p class="small">Numbers: Instagram insights (May 4 – Dec 2, 2026; followers Dec 3), Luma guest lists, Deploy applications, WhatsApp group.</p>
+    </section>
+
+    <div class="tap" id="tap"><div data-dir="-1"></div><div data-dir="1"></div></div>
+  </div>
+  <div class="side">Tap or use ← → · Space to pause</div>
+</div>
+
+<script>
+if(/[?&]story\b/.test(location.search))document.documentElement.classList.add("story");
+if(/[?&]export\b/.test(location.search))document.documentElement.classList.add("story","export");
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  if(document.documentElement.classList.contains('export')) slides.forEach(x=>x.dataset.dur=0);
+  const bars=document.getElementById('bars');
+  slides.forEach(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));bars.appendChild(i)});
+  const fills=[...bars.querySelectorAll('b')];
+  const snd=document.getElementById('snd'), pp=document.getElementById('pp');
+  const reduce=(matchMedia('(prefers-reduced-motion: reduce)').matches)||document.documentElement.classList.contains('export');
+  let idx=0, t0=0, elapsed=0, paused=false, muted=true, raf=0;
+
+  function fmt(n,el){return el.dataset.fmt==='comma'?Math.round(n).toLocaleString('en-US'):String(Math.round(n))}
+  function countUp(s){
+    if(reduce) return;
+    s.querySelectorAll('[data-count]').forEach(el=>{
+      const end=+el.dataset.count, start=performance.now(), d=1100;
+      (function step(now){const p=Math.min(1,(now-start)/d), e=1-Math.pow(1-p,3);
+        el.textContent=fmt(end*e,el); if(p<1) requestAnimationFrame(step)})(start);
+    });
+  }
+  function vids(s){return [...s.querySelectorAll('video')]}
+  const card=document.getElementById('card'), bug=card.querySelector('.bug');
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{
+      const on=i===n; s.classList.toggle('on',on);
+      vids(s).forEach(v=>{ if(on){v.muted=muted||!v.hasAttribute('data-sound'); v.currentTime=0; v.play().catch(()=>{})} else v.pause() });
+    });
+    document.getElementById('snd').hidden=!slides[n].querySelector('video[data-sound]');
+    const lite=slides[n].classList.contains('paper'); card.classList.toggle('lite',lite);
+    bug.src='media/deploy-wordmark-'+(lite?'ink':'paper')+'.svg';
+    fills.forEach((f,i)=>f.style.width=i<n?'100%':'0');
+    idx=n; elapsed=0; t0=performance.now();
+    countUp(slides[n]);
+    chat(slides[n]);
+  }
+  let chatT=[];
+  function chat(s){
+    chatT.forEach(clearTimeout); chatT=[];
+    document.querySelectorAll('.wa .msg,.wa .typing').forEach(m=>m.classList.remove('in'));
+    const box=s.querySelector('.wa-b'); if(!box) return;
+    const ms=[...box.querySelectorAll('.msg')], ty=box.querySelector('.typing');
+    if(reduce){ms.forEach(m=>m.classList.add('in'));return}
+    let t=500;
+    ms.forEach(m=>{
+      chatT.push(setTimeout(()=>{box.appendChild(ty);ty.classList.add('in')},t));
+      chatT.push(setTimeout(()=>{ty.classList.remove('in');box.insertBefore(m,ty);m.classList.add('in')},t+550));
+      t+=1250;
+    });
+  }
+  function tick(now){
+    const dur=+slides[idx].dataset.dur;
+    if(!paused && dur>0){
+      const p=Math.min(1,(elapsed+(now-t0))/dur);
+      fills[idx].style.width=(p*100)+'%';
+      if(p>=1){ show(idx+1); }
+    } else if(dur===0){ fills[idx].style.width='100%' }
+    raf=requestAnimationFrame(tick);
+  }
+  function setPaused(v){
+    if(v===paused) return;
+    if(v){elapsed+=performance.now()-t0} else {t0=performance.now()}
+    paused=v; pp.textContent=v?'Play':'Pause'; pp.setAttribute('aria-pressed',String(v));
+    vids(slides[idx]).forEach(x=>v?x.pause():x.play().catch(()=>{}));
+  }
+  // tap zones: quick tap navigates, press-and-hold pauses
+  let downAt=0, holdTimer=0, held=false;
+  document.getElementById('tap').addEventListener('pointerdown',e=>{
+    downAt=performance.now(); held=false;
+    holdTimer=setTimeout(()=>{held=true;setPaused(true)},220);
+  });
+  document.getElementById('tap').addEventListener('pointerup',e=>{
+    clearTimeout(holdTimer);
+    if(held){setPaused(false);return}
+    const dir=+(e.target.dataset.dir||1);
+    if(paused) setPaused(false);
+    show(idx+dir);
+  });
+  document.getElementById('tap').addEventListener('pointercancel',()=>{clearTimeout(holdTimer); if(held) setPaused(false)});
+  // links and buttons on the last slides sit above the tap layer
+  slides.forEach(s=>{ if(s.querySelector('a,button')) s.querySelectorAll('a,button,.reels,.cta').forEach(el=>{el.style.position='relative';el.style.zIndex=15}) });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){show(idx+1)} else if(e.key==='ArrowLeft'){show(idx-1)}
+    else if(e.key===' '){e.preventDefault();setPaused(!paused)}
+  });
+  pp.addEventListener('click',()=>setPaused(!paused));
+  snd.addEventListener('click',()=>{
+    muted=!muted; snd.textContent=muted?'Sound off':'Sound on'; snd.setAttribute('aria-pressed',String(!muted));
+    vids(slides[idx]).forEach(v=>{v.muted=muted||!v.hasAttribute('data-sound'); v.play().catch(()=>{})});
+  });
+  document.getElementById('replay').addEventListener('click',()=>show(0));
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) setPaused(true) });
+  const q=location.search.match(/[?&]s=(\d+)/);
+  show(q?+q[1]-1:0); if(/[?&]still\b/.test(location.search)) setPaused(true);
+  raf=requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
