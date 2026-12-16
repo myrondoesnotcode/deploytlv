@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deploy House · 10 founders, 30 days in Tel Aviv, on camera</title>
-<meta name="description" content="Deploy House is a documentary series. Season One follows 10 founders building their startups in Tel Aviv for 30 days. Filmed Summer 2027, released Fall 2027. Back it, partner with it or join it.">
+<meta name="description" content="Deploy House brings 10 international founders to Tel Aviv for 30 days to build their startups, on camera and in English. Think Y Combinator meets reality TV. Filmed Summer 2027, released Fall 2027. Back it, partner with it or join it.">
 <link rel="canonical" href="https://deploytlv.com/residency/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Deploy"><meta property="og:type" content="website">
-<meta property="og:title" content="Deploy House · 10 founders, 30 days in Tel Aviv, on camera"><meta property="og:description" content="A documentary series. Season One follows 10 founders building their startups in Tel Aviv for 30 days."><meta property="og:url" content="https://deploytlv.com/residency/">
+<meta property="og:title" content="Deploy House · 10 founders, 30 days in Tel Aviv, on camera"><meta property="og:description" content="10 international founders. 30 days in Tel Aviv. Building their startups on camera, in English. Y Combinator meets reality TV."><meta property="og:url" content="https://deploytlv.com/residency/">
 <meta property="og:image" content="https://deploytlv.com/media/house-hero.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://deploytlv.com/media/house-hero.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -16,7 +16,8 @@
 /* hero: full-bleed image */
 .dream{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:var(--paper);border-bottom:2px solid var(--ink);overflow:hidden;background:var(--ink)}
 .dream img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dream::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,16,13,.05) 30%,rgba(17,16,13,.85) 100%)}
+.dream::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,16,13,.25) 0%,rgba(17,16,13,.5) 35%,rgba(17,16,13,.9) 100%)}
+.dream h1{text-shadow:0 2px 24px rgba(17,16,13,.55),0 1px 3px rgba(17,16,13,.5)}
 .dream .wrap{position:relative;z-index:2;padding-bottom:64px;width:100%}
 .dream .kick{display:inline-block;font:600 14px var(--mono);letter-spacing:.1em;background:var(--orange);color:var(--ink);padding:8px 12px;border:2px solid var(--ink)}
 .dream h1{font-size:clamp(54px,9vw,148px);line-height:.84;letter-spacing:-.06em;margin:18px 0 22px;text-transform:uppercase}
@@ -59,13 +60,13 @@
 .bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:end;height:340px;margin:56px 0 14px;border-bottom:2px solid var(--ink)}
 .bars .b{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .bars .lab{display:none}
-.bars .fill{height:0;background:var(--ink);border:2px solid var(--ink);transition:height 1.6s cubic-bezier(.2,.8,.2,1);position:relative}
+.bars .fill{height:var(--h);background:var(--ink);border:2px solid var(--ink);transition:height 1.6s cubic-bezier(.2,.8,.2,1);position:relative}
 .bars .b.goal .fill{background:var(--orange)}
 .bars .b:nth-child(2) .fill{background:var(--sun)}.bars .b:nth-child(3) .fill{background:var(--lime)}.bars .b:nth-child(4) .fill{background:var(--sky)}
 .bars .val{font:400 clamp(20px,2.4vw,36px)/1 var(--num);margin-bottom:8px}
 .blabels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .blabels span{font:600 13px/1.35 var(--mono)}
-.climb.go .bars .fill{height:var(--h)}
+.climb.anim .bars .fill{height:0}.climb.anim.go .bars .fill{height:var(--h)}
 .maths{margin-top:44px;font-size:19px;line-height:1.6;max-width:46em}
 .maths b{background:linear-gradient(transparent 62%,rgba(255,90,24,.5) 62%);padding:0 .1em}
 .ast{color:inherit;text-decoration:none;font-weight:700;margin-left:.08em}
@@ -79,7 +80,7 @@
 @media(max-width:980px){.look .scr{grid-template-columns:1fr;gap:28px}}
 .note{margin-top:18px;font:600 14px/1.5 var(--mono);opacity:.75;max-width:60em}
 /* manifesto grid */
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .m{border:2px solid var(--ink);padding:26px;background:#fff;display:flex;flex-direction:column;gap:10px}
 .m:nth-child(6n+1){background:var(--sun)}.m:nth-child(6n+3){background:var(--sky)}.m:nth-child(6n+5){background:var(--pink)}
 .m i{font:400 40px/1 var(--num);font-style:normal;color:var(--ink);opacity:.35}
@@ -135,17 +136,31 @@
  .bars .b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;height:auto}
  .bars .lab{display:block;font:600 14px/1.35 var(--mono)}
  .bars .val{margin:0;font-size:26px}
- .bars .fill{grid-column:1/-1;justify-self:start;height:20px;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
- .climb.go .bars .fill{height:20px;width:max(var(--h),8px)}
+ .bars .fill{grid-column:1/-1;justify-self:start;height:20px;width:max(var(--h),8px);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+ .climb.anim .bars .fill{height:20px;width:0}.climb.anim.go .bars .fill{height:20px;width:max(var(--h),8px)}
  .blabels{display:none}
  .maths{font-size:17px}.note{font-size:13px;opacity:.85}
 }
 @media(prefers-reduced-motion:reduce){.bars .fill{transition:none}}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.hcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.hcard .ph{position:relative;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--orange);background:var(--ink)}
+.hcard .ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hcard small{display:block;font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-text,var(--orange));margin-bottom:8px}
+.hcard h3{font-size:clamp(30px,3vw,46px);line-height:.9;margin:0 0 14px}
+.hcard p{font-size:18px;line-height:1.55}
+.hcard .link{display:inline-block;margin-top:14px}
+.gets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--ink);background:#fff;margin-top:8px}
+.gets>div{padding:26px 22px;border-left:2px solid var(--ink)}.gets>div:first-child{border-left:0}
+.gets b{display:block;font:400 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:10px}
+.gets span{font-size:16px;line-height:1.5}
+@media(max-width:980px){.hgrid{grid-template-columns:1fr}.gets{grid-template-columns:1fr 1fr}.gets>div:nth-child(3){border-left:0}.gets>div:nth-child(n+3){border-top:2px solid var(--ink)}}
+@media(max-width:600px){.hcard{grid-template-columns:1fr}.hcard .ph{max-width:340px}.gets{grid-template-columns:1fr}.gets>div{border-left:0!important;border-top:2px solid var(--ink)}.gets>div:first-child{border-top:0}}
 </style>
 </head><body class="">
 
 <nav class="top" aria-label="Main"><div class="wrap">
-    <a class="logo" href="/" aria-label="Deploy TLV, home">DEPLOY <b>TLV</b></a>
+    <a class="logo" href="/" aria-label="Deploy, home"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 4h40c27.6 0 48 20.4 48 46S73.6 96 46 96H6z"/><path class="tri" d="M33 29v42l34-21z"/></svg>DEPLOY<b>.</b></a>
     <div class="navlinks"><a href="/#stories">Stories</a><a href="/#longform">Long-form</a><a href="/#guide">What's on</a><a href="/academy/">Academy</a><a href="/#community">Community</a><a href="/join/">Join the group</a><a href="/db/">Deploy DB</a><a href="/partner/">Work with us</a></div>
     <div class="nav-end"><span class="livebug"><i></i>LIVE TONIGHT</span><a class="btn o" href="/#subscribe">Subscribe</a>
       <button class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button></div>
@@ -158,8 +173,8 @@
   <div class="wrap">
     <span class="kick">DEPLOY HOUSE · SEASON ONE</span>
     <h1>10 founders.<br>30 days. <em>Tel Aviv.</em><br>On camera.</h1>
-    <p class="lede">Deploy House is a documentary series. Season One follows 10 founders as they build their startups in Tel Aviv for 30 days. We film all of it and release it as a host-led English tech show.</p>
-    <div class="acts"><a class="btn o" href="#fund">Back Season One →</a><a class="btn" href="#how">How it works</a></div>
+    <p class="lede">10 international founders live together in Tel Aviv for 30 days and build their startups on camera, in English. Y Combinator meets reality TV.</p>
+    <div class="acts"><a class="btn o" href="#fund">Back Season One →</a><a class="btn" href="#how">How it works</a><a class="btn" href="#contact" data-pick="Joining as a founder">Apply as a founder</a></div>
   </div>
   <span class="ai">Illustration: AI-generated</span>
 </header>
@@ -170,23 +185,30 @@
   <div><small>Where &amp; when</small><b>Tel Aviv, 30 days</b><span>Filmed Summer 2027</span></div>
   <div><small>What comes out</small><b>7–10 episodes</b><span>Plus 100–200 shorts, Fall 2027</span></div>
 </div></section>
-<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#look">The look</a><a href="#climb">100M views</a><a href="#manifesto">Manifesto</a><a href="#fund">Back it</a><a href="#contact">Get in touch</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#look">The look</a><a href="#climb">100M views</a><a href="#manifesto">Manifesto</a><a href="#hosts">Who's making it</a><a href="#fund">Back it</a><a href="#contact">Get in touch</a></div></nav>
 
 <section class="sec" id="how"><div class="wrap">
-  <div class="head"><h2>How it <em>works</em></h2><p>Three steps, from casting to your screen.</p></div>
+  <div class="head"><h2>How it <em>works</em></h2></div>
   <div class="story3">
     <div class="st">
       <div class="pic"><img src="/media/house-cowork.jpg" alt="Founders working on laptops at a Deploy night in Tel Aviv" loading="lazy"><span class="sticker">NOW</span></div>
-      <div><span class="num">01</span><h3>Cast the founders</h3><p>We scout and cast 10 founders who clear the bar: $1M+ raised or $250K+ in revenue.<a class="ast" href="#fine" aria-label="See note on the founder bar">*</a> Then we film each one's interview before the house opens: who they are, what they're building, the goal they came for.</p><p style="margin-top:12px">Those interviews become the first shorts, so people know the cast before day one.</p></div>
+      <div><span class="num">01</span><h3>Cast the founders</h3><p>We cast 10 founders: $1M+ raised or $250K+ in revenue.<a class="ast" href="#fine" aria-label="See note on the founder bar">*</a> Each is interviewed before day one, and those interviews become the first shorts.</p></div>
     </div>
     <div class="st">
       <div class="pic"><img src="/media/house-build.jpg" alt="Founders building at night in a Tel Aviv loft while a film crew records" loading="lazy"><span class="sticker">SUMMER 2027</span></div>
-      <div><span class="num">02</span><h3>30 days in the house</h3><p>The 10 founders build in Tel Aviv for 30 days. We film the whole process: the meetings, the launches, the hard weeks.</p></div>
+      <div><span class="num">02</span><h3>30 days in the house</h3><p>We film it all: the meetings, the launches, the hard weeks.</p></div>
     </div>
     <div class="st">
       <div class="pic"><img src="/media/house-onthemic.jpg" alt="Myron Shneider interviewing a founder with the orange Deploy mic at a Deploy event" loading="lazy"><span class="sticker">FALL 2027</span></div>
-      <div><span class="num">03</span><h3>Release everywhere</h3><p>The episodes and 100–200 short clips go out everywhere at once, host-led, the way Deploy already makes its shows. <a href="#look">See what it could look like ↓</a></p></div>
+      <div><span class="num">03</span><h3>Release everywhere</h3><p>The episodes and 100–200 shorts go out everywhere at once. <a href="#look">See what it could look like ↓</a></p></div>
     </div>
+  </div>
+  <div class="head" style="margin-top:72px"><h2>Why founders <em>apply</em></h2></div>
+  <div class="gets">
+    <div><b>30 days to ship</b><span>One goal, set on day one, checked on day 30.</span></div>
+    <div><b>An audience</b><span>Your company in front of a season built for 100M views.</span></div>
+    <div><b>Tel Aviv's scene</b><span>A month inside one of the densest startup cities in the world.</span></div>
+    <div><b>Your story, your words</b><span>No patron or brand approves the edit.</span></div>
   </div>
 </div></section>
 
@@ -204,47 +226,59 @@
   <div class="big" id="counter" aria-label="100,000,000 views">100,000,000</div>
   <div class="big-l">Views across Season One · the target</div>
   <div class="bars" aria-hidden="true">
-    <div class="b" style="--h:2%"><span class="lab">Deploy alone today, 30 days</span><span class="val">3.6M</span><span class="fill"></span></div>
-    <div class="b" style="--h:22%"><span class="lab">8 episodes × ~250K</span><span class="val">~2M</span><span class="fill"></span></div>
-    <div class="b" style="--h:50%"><span class="lab">150 shorts × ~130K, one channel</span><span class="val">~19.5M</span><span class="fill"></span></div>
-    <div class="b" style="--h:75%"><span class="lab">…on about five channels each</span><span class="val">~97.5M</span><span class="fill"></span></div>
+    <div class="b" style="--h:10%"><span class="lab">Deploy alone today, 90 days</span><span class="val">4.9M</span><span class="fill"></span></div>
+    <div class="b" style="--h:6%"><span class="lab">8 episodes × ~250K</span><span class="val">~2M</span><span class="fill"></span></div>
+    <div class="b" style="--h:28%"><span class="lab">150 shorts × ~130K, one channel</span><span class="val">~19.5M</span><span class="fill"></span></div>
+    <div class="b" style="--h:94%"><span class="lab">…on about five channels each</span><span class="val">~97.5M</span><span class="fill"></span></div>
     <div class="b goal" style="--h:100%"><span class="lab">Season One target</span><span class="val">~100M</span><span class="fill"></span></div>
   </div>
-  <div class="blabels"><span>Deploy alone today, 30 days</span><span>8 episodes × ~250K</span><span>150 shorts × ~130K, one channel</span><span>…on about five channels each</span><span>Season One target</span></div>
+  <div class="blabels"><span>Deploy alone today, 90 days</span><span>8 episodes × ~250K</span><span>150 shorts × ~130K, one channel</span><span>…on about five channels each</span><span>Season One target</span></div>
   <p class="maths">How it adds up: <b>150 shorts</b> (mid-point of 100–200) × <b>5 channels</b> each × <b>~130K</b> average views per post, plus <b>~2M</b> from 8 episodes at ~250K each, is about <b>100M</b>. Channels: Deploy's own, government and partner channels, a network partner and the founders' own audiences.</p>
-  <p class="note">Deploy today: 3.6M Instagram views in 30 days (Instagram Insights, Oct 16 – Nov 14, 2026), with no paid boosts. Bars are not to scale. 100M is a target, not a promise; we report every number against it.</p>
+  <p class="note">Deploy today: 4.9M Instagram views in 90 days (Instagram Insights, Sep 16 – Dec 14, 2026), with no paid boosts. Bars are not to scale. 100M is a target, not a promise; we report every number against it.</p>
 </div></section>
 
 <section class="sec" id="manifesto"><div class="wrap">
   <div class="head"><h2>Why we're <em>making it</em></h2><p>The drama of building a company, told like a story.</p></div>
   <div class="mgrid">
-    <div class="m"><i>01</i><b>The drama of building.</b><span>We don't sell Israel. We follow founders while they build, one of the most interesting processes in the world.</span></div>
-    <div class="m"><i>02</i><b>Founders are the story.</b><span>Real companies, real launches, real hard weeks.</span></div>
-    <div class="m"><i>03</i><b>Told like a story.</b><span>With a host people come back for, in every episode.</span></div>
-    <div class="m"><i>04</i><b>In English, for everyone.</b><span>Made for the platforms people already watch. It's how Deploy becomes a household media company, based in Tel Aviv.</span></div>
-    <div class="m"><i>05</i><b>No one buys the edit.</b><span>Full editorial independence. No patron, sponsor or brand approves what goes out.</span></div>
-    <div class="m"><i>06</i><b>We show our numbers.</b><span>100M views is a target, not a promise. We report every number against it.</span></div>
+    <div class="m"><i>01</i><b>Come for the tech.</b><span>The tech, the personalities and the drama of 10 founders under one roof.</span></div>
+    <div class="m"><i>02</i><b>See how it's really built.</b><span>What it really takes to build a company. Rarely filmed.</span></div>
+    <div class="m"><i>03</i><b>Israel, the supporting character.</b><span>Viewers meet the country through people they care about, far from the headlines.</span></div>
+    <div class="m"><i>04</i><b>Ten founders, ten stories.</b><span>They go home with their own Israel story. If even one stays to build here, that's jobs and talent for years.</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="hosts"><div class="wrap">
+  <div class="head"><h2>Who's <em>making it</em></h2><p>Two producers already making shows about Israeli tech.</p></div>
+  <div class="hgrid">
+    <div class="hcard">
+      <div class="ph"><img src="/media/house-host-myron.jpg" width="900" height="1125" alt="Myron Shneider holding the orange Deploy mic" loading="lazy"></div>
+      <div><small>Producer · host</small><h3>Myron Shneider</h3><p>Myron founded Deploy, the show about the people building tech in Tel Aviv: 4.9M Instagram views in 90 days with no paid boosts. He came back from the U.S. after October 7 and has served over 550 days in the reserves.</p><a class="link" href="/host/">More about Myron →</a></div>
+    </div>
+    <div class="hcard">
+      <div class="ph"><img src="/media/house-host-galia.jpg" width="900" height="1125" alt="Galia Samson holding the orange mic" loading="lazy"></div>
+      <div><small>Producer</small><h3>Galia Samson</h3><p>Galia led an innovation team in the Israeli Air Force and ran the Unit 8200 accelerator. She has produced content and appeared on camera for Google, MINI Cooper and Burger King.</p></div>
+    </div>
   </div>
 </div></section>
 
 <section class="sec" id="fund" style="background:var(--paper)"><div class="wrap">
-  <div class="head"><h2>Back <em>Season One</em></h2><p>You'd be backing the making of Season One: casting, the 30-day shoot in Tel Aviv, the edit and the release.</p></div>
+  <div class="head"><h2>Back <em>Season One</em></h2><p>Casting, the 30-day shoot, the edit and the release.</p></div>
   <div class="fund">
     <div class="pic"><img src="/media/house-premiere.jpg" alt="A rooftop premiere screening in Tel Aviv at dusk" loading="lazy"><div class="credit">Deploy House · made possible by<b>YOUR NAME</b></div></div>
-    <div class="txt"><h3>Founding patron</h3><p class="pitch">One founding patron underwrites Season One. Your name opens every episode.</p>
+    <div class="txt"><h3>Founding patrons</h3><p class="pitch">A small group of founding patrons underwrites Season One. Their names open every episode.</p>
       <ul class="ticks"><li>"Made possible by" your name, on every episode</li><li>Access to the house and the founders</li><li>Premieres</li></ul>
       <div class="acts" style="margin-top:24px"><a class="btn o" href="#contact" data-pick="Founding patron">Ask for the patron deck →</a></div></div>
   </div>
   <div class="ways">
-    <div class="way"><small>Brands</small><h4>On top of the season</h4><p>A fridge from a tech company like ElevenLabs, branded moments, activations. Brand money goes into more production.</p><a class="link" href="#contact" data-pick="Brand partner">Talk brands</a></div>
+    <div class="way"><small>Brands</small><h4>On top of the season</h4><p>Branded moments and activations. Brand money funds more production.</p><a class="link" href="#contact" data-pick="Brand partner">Talk brands</a></div>
     <div class="way"><small>Distribution</small><h4>Take it to your audience</h4><p>Channels, platforms and a network partner to carry the episodes and shorts.</p><a class="link" href="#contact" data-pick="Distribution partner">Talk distribution</a></div>
-    <div class="way"><small>Founders</small><h4>Be in the house</h4><p>We're casting the 10 founders for Season One now. The bar: $1M+ raised or $250K+ in revenue.<a class="ast" href="#fine" aria-label="See note on the founder bar">*</a></p><a class="link" href="#contact" data-pick="Joining as a founder">Put yourself forward</a></div>
+    <div class="way"><small>Founders</small><h4>Be in the house</h4><p>Casting now. The bar: $1M+ raised or $250K+ in revenue.<a class="ast" href="#fine" aria-label="See note on the founder bar">*</a></p><a class="link" href="#contact" data-pick="Joining as a founder">Put yourself forward</a></div>
   </div>
   <div class="indep"><b>FULL EDITORIAL INDEPENDENCE</b><span>No patron, sponsor or brand approves the edit.</span></div>
 </div></section>
 
 <section class="sec" id="contact"><div class="wrap">
-  <div class="head"><h2>Get in <em>touch</em></h2><p>Tell me how you'd like to be part of Season One. Send it here and it comes straight to me. I reply from hello@deploytlv.com.</p></div>
+  <div class="head"><h2>Get in <em>touch</em></h2><p>Tell me how you'd like to be part of Season One. It comes straight to me.</p></div>
   <div class="enq">
     <form class="enquiry" id="enq" action="mailto:hello@deploytlv.com" method="post" enctype="text/plain">
       <label class="hp" aria-hidden="true">Leave empty<input name="hp" tabindex="-1" autocomplete="off"></label>
@@ -274,14 +308,14 @@
 </main>
 <footer class="ft"><div class="wrap">
     <div class="cols">
-      <div class="about"><a class="logo" href="/">DEPLOY <b>TLV</b></a>The show about the people building tech in Tel Aviv. Founder stories, long-form, the orange mic at events, and the room where it all happens.</div>
+      <div class="about"><a class="logo" href="/"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 4h40c27.6 0 48 20.4 48 46S73.6 96 46 96H6z"/><path class="tri" d="M33 29v42l34-21z"/></svg>DEPLOY<b>.</b></a>The show about the people building tech in Tel Aviv. Founder stories, long-form, the orange mic at events, and the room where it all happens.</div>
       <div><h4>Watch</h4><ul><li><a href="/#stories">Stories</a></li><li><a href="/#longform">Long-form</a></li><li><a href="/#onthemic">On the mic</a></li></ul></div>
       <div><h4>Come along</h4><ul><li><a href="/#guide">What's on</a></li><li><a href="/#academy">Academy</a></li><li><a href="/#community">Community</a></li><li><a href="/db/">Deploy DB</a></li></ul></div>
       <div><h4>Work with us</h4><ul><li><a href="/partner/">Partner with Deploy</a></li><li><a href="/kit/">Media kit</a></li><li><a href="/host/">Book Myron</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://instagram.com/deploytlv" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.youtube.com/watch?v=bh5vQedObiQ" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="https://www.linkedin.com/company/deploytlv" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://deploytlv.com/join/">WhatsApp group</a></li></ul></div>
     </div>
   </div>
-  <div class="mega" aria-hidden="true">DEPLOY<b>TLV</b></div>
+  <div class="mega" aria-hidden="true">DEPLOY<b>.</b></div>
   <div class="wrap">
     <div class="fine"><span>Deploy TLV · made in Tel Aviv</span><span>Hosted by Myron Shneider</span><a href="mailto:hello@deploytlv.com">hello@deploytlv.com</a></div>
   </div></footer>
@@ -303,8 +337,8 @@ window.DeployPage = function(){
     const tick = t => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 4);
       out.textContent = fmt(GOAL * e); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick); };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, {threshold:.35});
+  if ('IntersectionObserver' in window && !RM) { sec.classList.add('anim');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, {threshold:.1});
     io.observe(sec);
   } else run();
   const pick = v => { const r=$(`#enq input[value="${v}"]`); if(r) r.checked=true; };
