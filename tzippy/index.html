@@ -1139,7 +1139,7 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 .wr-nav:focus,.wr-nav:focus-visible{outline:none}
 .wr-nav.prev{left:0; width:33%} .wr-nav.next{right:0; width:67%}
 
-.wr-s{position:absolute; inset:0; padding:84px 28px 40px; display:none; flex-direction:column;
+.wr-s{position:absolute; inset:0; margin:0; padding:84px 28px 40px; display:none; flex-direction:column;
   justify-content:center; gap:14px; --bg:#f5d400; --fg:#0a0a0a; --ac:#0a0a0a;
   background:var(--bg); color:var(--fg)}
 .wr-s.on{display:flex}
@@ -1183,6 +1183,14 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 .wr-rank div span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .wr-rank div:first-child{font-size:20px} .wr-rank div:first-child em{opacity:1; color:var(--ac)}
 
+.wr-tag{align-self:flex-start; max-width:100%; padding:9px 14px; border-radius:10px; background:var(--ac); color:var(--bg);
+  font:800 15px/1.25 var(--sans); transform:rotate(-1.5deg); box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.wr-s.on > .wr-tag{animation-name:wrTag}
+@keyframes wrTag{0%{opacity:0; transform:rotate(-8deg) scale(.6)} 70%{opacity:1; transform:rotate(1deg) scale(1.06)} 100%{opacity:1; transform:rotate(-1.5deg)}}
+.wr-rank div{position:relative; padding:6px 8px; border-radius:8px; overflow:hidden}
+.wr-rank div i{position:absolute; left:0; top:0; bottom:0; background:var(--ac); opacity:.22; border-radius:8px}
+.wr-rank div:first-child i{opacity:.4}
+.wr-rank div em,.wr-rank div span,.wr-rank div b{position:relative}
 .wr-award{padding:14px 16px; border-radius:14px; background:rgba(255,255,255,.13); display:grid;
   grid-template-columns:44px 1fr; gap:2px 12px; align-items:center}
 .t-yellow .wr-award,.t-cream .wr-award{background:rgba(0,0,0,.07)}
@@ -1198,7 +1206,7 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 .wr-vs span{font:600 14px/1.3 var(--sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block}
 
 .wr-s.wr-end{justify-content:flex-start; padding-top:72px; gap:12px; overflow-y:auto}
-.wr-end canvas{width:100%; height:auto; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,.45); position:relative; z-index:4}
+.wr-end canvas{width:auto; max-width:100%; height:auto; max-height:50dvh; align-self:center; flex-shrink:0; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,.45); position:relative; z-index:4}
 .wr-acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; position:relative; z-index:4}
 .wr-acts button,.wr-acts select{font:800 15px/1 var(--display); letter-spacing:.1em; text-transform:uppercase;
   padding:13px 10px; border-radius:999px; border:2px solid var(--fg); background:transparent; color:var(--fg); cursor:pointer}
@@ -1210,6 +1218,14 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 .wr-small a{color:inherit}
 .wr-frame.at-end .wr-nav.next{display:none}
 .wr-frame.at-end .wr-nav.prev{width:36px}
+/* save one slide */
+.wr-dl{position:absolute; top:24px; right:58px; z-index:6; height:36px; margin-top:4px; padding:0 13px 0 10px;
+  display:flex; align-items:center; gap:6px; border:2px solid currentColor; border-radius:999px; background:none;
+  color:currentColor; font:800 13px/1 var(--display); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; opacity:.9}
+.wr-dl svg{width:15px; height:15px}
+.wr-frame.at-end .wr-dl{display:none}
+.wr-snap .wr-s.on > *{animation:none!important; opacity:1!important; transform:none!important}
+.wr-snap .wr-chart i{animation:none!important; transform:none!important}
 </style>
 
 
@@ -4323,7 +4339,13 @@ const WR_MIN=30;                      // fewer messages than this in a year = no
 const WR_SLIDE_MS=6500;
 const WR_LAUGH=/\bl+o+l+\b|\blmf?ao+\b|\brofl\b|\bha(?:ha)+h?\b|ח{3,}|😂|🤣|💀|😭/i;
 // Hebrew function words, so "word of the year" isn't "של".
-const WR_STOP_HE=new Set(("של את על לא זה גם אני אתה את הוא היא אנחנו אתם הם הן יש אין מה מי איך למה כי אם או אבל רק עוד כבר עם בלי לי לך לו לה לנו להם שלי שלך שלו שלה שלנו זה זאת זו אז פה שם כל כמו היה היתה יהיה הייתי טוב כן נו אוקי סבבה בסדר יאללה אחי וואו ממש מאוד קצת הרבה עכשיו היום מחר אתמול אחרי לפני בבקשה תודה רגע איפה מתי כמה שזה שאני שהוא").split(" "));
+const WR_STOP_HE=new Set(("של את על לא זה גם אני אתה את הוא היא אנחנו אתם הם הן יש אין מה מי איך למה כי אם או אבל רק עוד כבר עם בלי לי לך לו לה לנו להם שלי שלך שלו שלה שלנו זה זאת זו אז פה שם כל כמו היה היתה יהיה הייתי טוב כן נו אוקי סבבה בסדר יאללה אחי וואו ממש מאוד קצת הרבה עכשיו היום מחר אתמול אחרי לפני בבקשה תודה רגע איפה מתי כמה שזה שאני שהוא אוקיי אוקי בדיוק נראה צריך רוצה יודע יודעת חושב חושבת אותו אותה אותי אותך אותם שלום היי הזה הזאת האלה אלה יותר פשוט סתם באמת בטח אולי עדיין תמיד אף שום משהו מישהו כולם הכל לגמרי ביי לילה בוקר ערב שבוע זמן דקה שעה אחד אחת שני שתי").split(" "));
+const WR_BORING=new Set(("im ive id ill youre youve youll youd were weve well theyre theyve theres heres whos whats thats its isnt arent wasnt werent dont doesnt didnt cant couldnt wouldnt shouldnt wont havent hasnt hadnt aint lets gonna wanna gotta kinda sorta "+
+ "time times today tomorrow yesterday tonight morning night day days week weeks month year years now later soon already still ever never always sometimes maybe probably actually literally basically definitely totally honestly "+
+ "back come came coming say said says saying tell told ask asked try trying tried put give gave look looks looking thing things stuff way ways lot lots bit something nothing everything anything someone everyone anyone people guys guy man bro dude girl girls "+
+ "here there where when what why how yeah yea yah yup nah nope okay okk oki alright cool fine sure true right wait omg wow lmao lmk idk tbh btw imo smh pls plz thx ty np "+
+ "will would could should can may might must shall did does done doing being been have has had having make makes making take takes taking let us our ours your yours their them they she he him her his hers mine also too very just only even much more most less least same other another every each "+
+ "first last next new old big little long great good bad better best sorry thanks thank please hello hey hiya ok").split(" "));
 const WR_STOP_EXTRA=new Set(("who's anyone someone everyone anything something lol lmao lmfao haha hahaha hahahaha rofl omg yeah yes yep yup nope okay ok sure thanks thank please gonna wanna gotta just like really also still even much very well good great nice cool right know think want need going get got see one would could should don't didn't can't i'm it's that's what's there's let's you're they're we're i'll i've i'd you'll message deleted omitted attached image video audio sticker media edited null").split(" "));
 
 const wrHour=h=>(h%12||12)+(h<12?"am":"pm");
@@ -4385,8 +4407,9 @@ function computeWrapped(chat){
     if(WR_LAUGH.test(m.text)){ laughs++; x.laughs++; }
     const body=m.text.replace(URLRE," ").toLowerCase();
     for(let w of (body.match(WORD)||[])){
-      w=w.replace(/^['’-]+|['’-]+$/g,"");
-      if(w.length<3||STOP.has(w)||WR_STOP_HE.has(w)||WR_STOP_EXTRA.has(w)||nameBits.has(w)) continue;
+      w=w.replace(/’/g,"'").replace(/^['-]+|['-]+$/g,"");
+      const bare=w.replace(/'/g,"");
+      if(w.length<3||bare.length<3||STOP.has(w)||STOP.has(bare)||WR_STOP_EXTRA.has(bare)||WR_BORING.has(bare)||WR_STOP_HE.has(w)||WR_STOP_EXTRA.has(w)||nameBits.has(w)) continue;
       if(/^(ha)+h?$|^ח+$|^(lo)+l$/.test(w)) continue;
       groupWords.set(w,(groupWords.get(w)||0)+1);
       x.words.set(w,(x.words.get(w)||0)+1);
@@ -4416,25 +4439,66 @@ function computeWrapped(chat){
   const awards=[];
   const add=(icon,title,name,detail,blurb)=>{ if(!name) return; awards.push({icon,title,name,detail,blurb}); const p=pBy.get(name); if(p) p.awards.push({icon,title,detail}); };
   const two=participants.length===2;
-  let a;
-  if((a=best(persons,p=>p.msgs))) add("🎭","Main Character",a.p.name,nf(a.v)+" messages",two?"Carried the chat this year.":"The chat orbits around them.");
-  if(soc.nightOwls.length) add("🦉","Night Owl",soc.nightOwls[0][0],soc.nightOwls[0][1]+"% after midnight","Does their best texting at 2am.");
-  if((a=best(eligible,p=>p.early>=0.05?p.early:0))) add("🌅","Early Bird",a.p.name,Math.round(a.v*100)+"% before 9am","Up before everyone. Texting about it.");
-  if((a=best(persons.filter(p=>p.replyMed!==null),p=>p.replyMed,true))) add("⚡","Fastest Replier",a.p.name,"usually "+wrDur(a.v),"Phone permanently in hand.");
-  if(soc.getsLove.length) add("🥰","Most Loved",soc.getsLove[0][0],nf(soc.getsLove[0][1])+" laughs & ❤️ back","Gets the biggest reactions.");
-  if((a=best(persons,p=>p.laughs))) add("😂","Biggest Laugher",a.p.name,nf(a.v)+" laughs sent","The best audience in the group.");
-  if(soc.revivers.length) add("🔥","Chat Reviver",soc.revivers[0][0],nf(soc.revivers[0][1])+" wake-ups","Brings the chat back from the dead.");
-  if((a=best(persons,p=>p.started))) add("🎬","Conversation Starter",a.p.name,nf(a.v)+" conversations started","Always the first message.");
-  if(soc.monologuers.length) add("🗣️","Monologue Master",soc.monologuers[0][0],nf(soc.monologuers[0][1])+" messages in a row","Doesn't need anyone to reply.");
-  if((a=best(eligible,p=>p.emoji))) add("🤩","Emoji Lord",a.p.name,nf(a.v)+" emojis",(a.p.sig||"")+" on repeat.");
-  if((a=best(persons,p=>p.media))) add("📸","Paparazzi",a.p.name,nf(a.v)+" photos & clips","Documents everything.");
-  if((a=best(eligible,p=>p.avgWords>=8?p.avgWords:0))) add("📝","The Essayist",a.p.name,a.v+" words per message","Writes paragraphs. Every time.");
-  if(soc.unanswered.length) add("👻","Left on Read",soc.unanswered[0][0],nf(soc.unanswered[0][1])+" questions ignored","Asked. Nobody answered.");
+  // Each title gets a ranked list of candidates [name, value]; awards are then spread so one
+  // person doesn't sweep everything: a runner-up takes it if the leader already has one,
+  // as long as the runner-up's number is still at least half as strong.
+  const rank=(list,fn,lowest)=>list.map(p=>[p.name,fn(p)]).filter(([,v])=>v!==null&&v!==undefined&&(lowest||v>0))
+    .sort((x,y)=>lowest?x[1]-y[1]:y[1]-x[1]);
+  const SPEC=[
+    ["🎭","Main Character",rank(persons,p=>p.msgs),v=>nf(v)+" messages",two?"Carried the chat this year.":"The chat orbits around them."],
+    ["🦉","Night Owl",soc.nightOwls,v=>v+"% after midnight","Does their best texting at 2am."],
+    ["🥰","Most Loved",soc.getsLove,v=>nf(v)+" laughs & ❤️ back","Gets the biggest reactions."],
+    ["👻","Left on Read",soc.unanswered,v=>nf(v)+" questions ignored","Asked. Nobody answered."],
+    ["⚡","Fastest Replier",rank(persons.filter(p=>p.replyMed!==null),p=>p.replyMed,true),v=>"usually "+wrDur(v),"Phone permanently in hand.",true],
+    ["🔥","Chat Reviver",soc.revivers,v=>nf(v)+" wake-ups","Brings the chat back from the dead."],
+    ["🎬","Conversation Starter",rank(persons,p=>p.started),v=>nf(v)+" conversations started","Always the first message."],
+    ["😂","Biggest Laugher",rank(persons,p=>p.laughs),v=>nf(v)+" laughs sent","The best audience in the group."],
+    ["🤩","Emoji Lord",rank(eligible,p=>p.emoji),v=>nf(v)+" emojis",null],
+    ["🗣️","Monologue Master",soc.monologuers,v=>nf(v)+" messages in a row","Doesn't need anyone to reply."],
+    ["📸","Paparazzi",rank(persons,p=>p.media),v=>nf(v)+" photos & clips","Documents everything."],
+    ["🌅","Early Bird",rank(eligible,p=>p.early>=0.05?p.early:0),v=>Math.round(v*100)+"% before 9am","Up before everyone. Texting about it."],
+    ["📝","The Essayist",rank(eligible,p=>p.avgWords>=8?p.avgWords:0),v=>v+" words per message","Writes paragraphs. Every time."],
+  ].filter(x=>x[2]&&x[2].length);
+  const held=new Map();
+  const close=(sp,c)=>{const lead=sp[2][0][1]; return sp[5]?c[1]<=lead*2:c[1]>=lead*0.5;};
+  let todo=SPEC.slice();
+  for(let cap=1; todo.length&&cap<=SPEC.length; cap++){
+    const left=[];
+    for(const sp of todo){
+      const c=sp[2].find(c=>(held.get(c[0])||0)<cap&&close(sp,c)&&pBy.has(c[0]));
+      if(!c){ left.push(sp); continue; }
+      held.set(c[0],(held.get(c[0])||0)+1);
+      const pp=pBy.get(c[0]);
+      add(sp[0],sp[1],c[0],sp[3](c[1]),sp[4]||((pp.sig||"")+" on repeat."));
+    }
+    todo=left;
+  }
+  // Small groups: nobody leaves empty-handed. Give each one their own standout.
+  if(persons.length<=10){
+    const avg=f=>persons.reduce((t,p)=>t+(f(p)||0),0)/persons.length||1;
+    const EXTRA=[
+      ["❓","The Curious One",p=>p.questions,v=>nf(v)+" questions asked","Always wants to know more."],
+      ["📅","Always There",p=>p.days,v=>"active on "+nf(v)+" days","Never misses a day."],
+      ["📸","Photo Dump",p=>p.media,v=>nf(v)+" photos & clips","Pics or it didn't happen."],
+      ["😂","Easy Audience",p=>p.laughs,v=>nf(v)+" laughs sent","Laughs at every joke. Bless."],
+      ["🤩","Emoji Fan",p=>p.emoji,v=>nf(v)+" emojis","Why use words?"],
+      ["🎬","Icebreaker",p=>p.started,v=>nf(v)+" conversations started","Gets things going."],
+      ["📝","Storyteller",p=>p.avgWords,v=>v+" words per message","Gives you the full story."],
+    ];
+    const used=new Set(awards.map(a=>a.title));
+    for(const p of persons.filter(p=>!p.awards.length)){
+      let pick=null;
+      for(const e of EXTRA){ if(used.has(e[1])) continue; const v=e[2](p); if(!v) continue; const r=v/avg(e[2]); if(!pick||r>pick.r) pick={e,v,r}; }
+      if(pick){ used.add(pick.e[1]); add(pick.e[0],pick.e[1],p.name,pick.e[3](pick.v),pick.e[4]); }
+      else add("🕵️","The Mystery",p.name,nf(p.msgs)+" messages","Says little. Sees everything.");
+    }
+  }
 
-  // Story order: the most tag-worthy titles first. The story shows nine; everyone keeps theirs.
+  // Story order: the most tag-worthy titles first; the extra per-person titles after.
   const ORDER=["Main Character","Night Owl","Most Loved","Left on Read","Fastest Replier","Chat Reviver",
     "Conversation Starter","Biggest Laugher","Emoji Lord","Monologue Master","Paparazzi","Early Bird","The Essayist"];
-  awards.sort((x,y)=>ORDER.indexOf(x.title)-ORDER.indexOf(y.title));
+  const ord=t=>{const i=ORDER.indexOf(t); return i<0?99:i;};
+  awards.sort((x,y)=>ord(x.title)-ord(y.title));
 
   // Group-level year stats.
   const hours=new Array(24).fill(0), wd=new Array(7).fill(0);
@@ -4480,97 +4544,141 @@ function wrSnippet(m){
   return t.length>140?t.slice(0,137)+"…":t;
 }
 
+// Fun lines that change with the numbers.
+function wrClock(h){
+  if(h<5)  return ["🦉","night owls","Nothing good gets typed at "+wrHour(h)+". Go to sleep."];
+  if(h<10) return ["🐓","early birds","Texting before coffee? Bold."];
+  if(h<17) return ["💼","office hours","We see you texting at work."];
+  if(h<22) return ["🛋️","couch hours","Dinner, couch, phone. The holy trinity."];
+  return ["🌙","late night","One more message, then bed. (Lies.)"];
+}
+function wrEvery(perDay){
+  const m=960/Math.max(1,perDay); // 16 waking hours
+  if(m<1) return "<b>"+Math.round(perDay/960)+" a minute</b>, every waking minute";
+  if(m<=45) return "one every <b>"+(m<10?Math.round(m*10)/10:Math.round(m))+" minutes</b> you were awake";
+  return "about <b>"+nf(perDay)+" a day</b>, every single day";
+}
+function wrFirstLine(ts){
+  if(ts.getMonth()===0&&ts.getDate()===1){
+    if(ts.getHours()===0&&ts.getMinutes()<15) return "Didn't even wait for the fireworks to finish 🎆";
+    if(ts.getHours()<6) return "Still up from the party 🥂";
+    if(ts.getHours()<12) return "Up early on New Year's Day? Respect.";
+    return "Showed up once the hangover wore off ☕";
+  }
+  return "The chat slept in. Nobody said a word until then 😴";
+}
 function wrGroupSlides(W){
-  const s=[], O=W.O, yr=W.year;
+  const s=[], O=W.O, yr=W.year, P=W.persons;
   s.push(wrS("t-ink",
     '<div class="wr-eye"'+D_(0)+'>'+esc(W.name)+'</div>'+
     '<div class="wr-big"'+D_(.15)+'>'+yr+'</div>'+
     '<h2 class="wr-h"'+D_(.35)+'>Wrapped ✨</h2>'+
-    '<p class="wr-p"'+D_(.6)+'>'+(W.two?"Your year together, in messages.":"Your group chat\'s year, in messages.")+' Tap to start →</p>'));
+    '<p class="wr-p"'+D_(.6)+'>'+(W.two?"You two had a year. Let\'s see the receipts.":"This chat had a year. We have the receipts.")+'</p>'+
+    '<div class="wr-tag"'+D_(.8)+'>Tap to start →</div>'));
   const perDay=Math.max(1,Math.round(O.total/Math.max(1,O.span)));
+  const books=O.words/80000;
   s.push(wrS("t-yellow",
     '<div class="wr-eye"'+D_(0)+'>In '+yr+(W.two?' you two':' this chat')+' sent</div>'+
     '<div class="wr-big" data-count="'+O.total+'"'+D_(.15)+'>'+nf(O.total)+'</div>'+
     '<h2 class="wr-h"'+D_(.3)+'>messages</h2>'+
-    '<p class="wr-p"'+D_(.55)+'>That\'s about <b>'+nf(perDay)+' a day</b>, '+nf(O.words)+' words, and '+nf(O.media)+' photos, videos & voice notes.</p>'+
-    '<p class="wr-p"'+D_(.75)+'>You talked on <b>'+nf(O.activeDays)+'</b> of '+nf(O.span)+' days.</p>'));
+    '<p class="wr-p"'+D_(.5)+'>That\'s '+wrEvery(perDay)+'.</p>'+
+    '<p class="wr-p"'+D_(.7)+'>'+(books>=1?'<b>'+nf(O.words)+' words.</b> Enough to write '+(books>=2?Math.floor(books)+' novels':'a whole novel')+' 📚':'<b>'+nf(O.words)+' words</b>, about '+nf(Math.max(1,Math.round(O.words/250)))+' pages of a book 📖')+
+      (O.media?' Plus '+nf(O.media)+' photos, videos & voice notes.':'')+'</p>'+
+    (O.span>=30?'<div class="wr-tag"'+D_(.9)+'>'+(O.activeDays/O.span>=.9?'Only '+(O.span-O.activeDays)+' days off all year 😮‍💨':'Talked on '+nf(O.activeDays)+' of '+nf(O.span)+' days')+'</div>':'')));
   const f=W.first;
   s.push(wrS("t-blue",
-    '<div class="wr-eye"'+D_(0)+'>First message of '+yr+'</div>'+
+    '<div class="wr-eye"'+D_(0)+'>Who broke the silence in '+yr+'?</div>'+
     '<div class="wr-mid"'+D_(.15)+'>'+esc(wrFirst(f.sender))+'</div>'+
-    '<p class="wr-p"'+D_(.35)+'>kicked it off on <b>'+fmtDT(f.ts)+'</b>.</p>'+
-    (wrSnippet(f)?'<p class="wr-q"'+D_(.55)+'>“'+esc(wrSnippet(f))+'”</p>':'')));
+    '<p class="wr-p"'+D_(.35)+'>First message of the year: <b>'+fmtDT(f.ts)+'</b>.</p>'+
+    '<div class="wr-tag"'+D_(.5)+'>'+wrFirstLine(f.ts)+'</div>'+
+    (wrSnippet(f)?'<p class="wr-q"'+D_(.7)+'>“'+esc(wrSnippet(f))+'”</p>':'')));
+  const avg=O.total/Math.max(1,O.activeDays), x=Math.round(O.busiest[1]/Math.max(1,avg));
   s.push(wrS("t-pink",
-    '<div class="wr-eye"'+D_(0)+'>The day the chat lost it</div>'+
+    '<div class="wr-eye"'+D_(0)+'>The day the chat lost it 🔥</div>'+
     '<div class="wr-mid"'+D_(.15)+'>'+esc(fmtKey(W.busyKey))+'</div>'+
-    '<p class="wr-p"'+D_(.35)+'><b>'+nf(O.busiest[1])+' messages</b> in one day. What happened?</p>'+
+    '<p class="wr-p"'+D_(.35)+'><b>'+nf(O.busiest[1])+' messages</b> in one day'+(x>=2?', <b>'+x+'×</b> a normal day':'')+'. Who started it?</p>'+
     (W.sparkMsg&&wrSnippet(W.sparkMsg)?'<p class="wr-q"'+D_(.6)+'>“'+esc(wrSnippet(W.sparkMsg))+'”<small>'+esc(W.sparkMsg.sender)+' · '+fmtDT(W.sparkMsg.ts).split(", ")[1]+'</small></p>':'')));
   const mMax=Math.max(...W.months,1);
   s.push(wrS("t-green",
     '<div class="wr-eye"'+D_(0)+'>Your year, month by month</div>'+
-    '<h2 class="wr-h"'+D_(.15)+'>'+WR_MONTHS[W.peakM]+' was peak chat</h2>'+
+    '<h2 class="wr-h"'+D_(.15)+'>'+WR_MONTHS[W.peakM]+' was a lot</h2>'+
     '<div class="wr-chart"'+D_(.25)+'>'+W.months.map((v,i)=>'<i style="height:'+Math.max(2,Math.round(100*v/mMax))+'%;--i:'+i+'"'+(i===W.peakM?' class="hi"':'')+'></i>').join("")+'</div>'+
     '<div class="wr-axis"'+D_(.3)+'>'+["J","F","M","A","M","J","J","A","S","O","N","D"].map(x=>'<span>'+x+'</span>').join("")+'</div>'+
-    '<p class="wr-p"'+D_(.5)+'><b>'+nf(W.months[W.peakM])+'</b> messages in '+WR_MONTHS[W.peakM]+
-    (W.quietM!==null&&W.quietM!==W.peakM?'. '+WR_MONTHS[W.quietM]+' was the quiet one ('+nf(W.months[W.quietM])+').':'.')+'</p>'));
-  const hMax=Math.max(...W.hours,1);
+    '<p class="wr-p"'+D_(.5)+'><b>'+nf(W.months[W.peakM])+'</b> messages in '+WR_MONTHS[W.peakM]+'.'+
+    (W.quietM!==null&&W.quietM!==W.peakM?' '+WR_MONTHS[W.quietM]+'? Barely a peep ('+nf(W.months[W.quietM])+'). Where did everyone go?':'')+'</p>'));
+  const hMax=Math.max(...W.hours,1), ck=wrClock(W.peakH);
   s.push(wrS("t-ink",
-    '<div class="wr-eye"'+D_(0)+'>Your chat\'s clock</div>'+
-    '<h2 class="wr-h"'+D_(.15)+'>You\'re a</h2>'+
+    '<div class="wr-eye"'+D_(0)+'>Your chat\'s body clock</div>'+
+    '<h2 class="wr-h"'+D_(.15)+'>Peak hour</h2>'+
     '<div class="wr-big"'+D_(.25)+'>'+wrHour(W.peakH)+'</div>'+
-    '<h2 class="wr-h"'+D_(.35)+'>chat</h2>'+
+    '<div class="wr-tag"'+D_(.35)+'>'+ck[0]+' Certified '+ck[1]+'</div>'+
     '<div class="wr-chart" style="height:90px;--d:.45">'+W.hours.map((v,i)=>'<i style="height:'+Math.max(2,Math.round(100*v/hMax))+'%;--i:'+i+'"'+(i===W.peakH?' class="hi"':'')+'></i>').join("")+'</div>'+
     '<div class="wr-axis"'+D_(.5)+'><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>'+
-    '<p class="wr-p"'+D_(.65)+'>Busiest day of the week: <b>'+WR_DAYS[W.peakD]+'</b>.</p>'));
+    '<p class="wr-p"'+D_(.65)+'>'+ck[2]+' Busiest day: <b>'+WR_DAYS[W.peakD]+'</b>.</p>'));
   s.push(wrS("t-orange",
     '<div class="wr-eye"'+D_(0)+'>Longest streak</div>'+
     '<div class="wr-big"'+D_(.15)+'>'+W.streak+'</div>'+
     '<h2 class="wr-h"'+D_(.3)+'>days in a row</h2>'+
-    '<p class="wr-p"'+D_(.5)+'>without a single quiet day'+(W.streakEnd?', ending '+esc(fmtKey(W.streakEnd)):'')+'.</p>'+
-    (W.silence>=2*86400000&&W.silenceEnd?'<p class="wr-p"'+D_(.75)+'>Longest silence: <b>'+wrDur(W.silence/60000)+'</b>, until '+esc(wrFirst(W.silenceEnd.sender))+' broke it on '+fmtD(W.silenceEnd.ts)+'.</p>':'')));
+    '<p class="wr-p"'+D_(.5)+'>without one quiet day'+(W.streakEnd?', ending '+esc(fmtKey(W.streakEnd)):'')+'.</p>'+
+    '<div class="wr-tag"'+D_(.65)+'>'+(W.streak>=60?'Not one day off for '+Math.round(W.streak/30)+' months 🔥':W.streak>=21?'That\'s officially a habit 🔁':W.streak>=7?'Over a week without a day off 💪':'Short, but it counts')+'</div>'+
+    (W.silence>=2*86400000&&W.silenceEnd?'<p class="wr-p"'+D_(.85)+'>Then the longest silence: <b>'+wrDur(W.silence/60000)+'</b> 🦗 until '+esc(wrFirst(W.silenceEnd.sender))+' finally said something on '+fmtD(W.silenceEnd.ts)+'.</p>':'')));
+  const lpd=W.laughs/Math.max(1,O.activeDays);
   s.push(wrS("t-yellow",
     '<div class="wr-eye"'+D_(0)+'>You laughed</div>'+
     '<div class="wr-big" data-count="'+W.laughs+'"'+D_(.15)+'>'+nf(W.laughs)+'</div>'+
-    '<h2 class="wr-h"'+D_(.3)+'>times</h2>'+
-    '<p class="wr-p"'+D_(.45)+'>(lol, haha, חחח, 😂 and 💀 all count)</p>'+
-    (W.topEmoji.length?'<div class="wr-eye"'+D_(.65)+' style="margin-top:14px">Your top emojis</div><div class="wr-emo"'+D_(.75)+'>'+W.topEmoji.map(esc).join("")+'</div>':'')));
+    '<h2 class="wr-h"'+D_(.3)+'>times 😂</h2>'+
+    '<div class="wr-tag"'+D_(.45)+'>'+(lpd>=10?'Comedy club, not a group chat':lpd>=3?'Funniest chat in your phone? Probably.':lpd>=1?'At least one laugh a day. Healthy.':'Tough crowd 😐')+'</div>'+
+    '<p class="wr-p"'+D_(.6)+'>(lol, haha, חחח, 😂 and 💀 all count)</p>'+
+    (W.topEmoji.length?'<div class="wr-eye"'+D_(.75)+' style="margin-top:14px">Most-used emojis</div><div class="wr-emo"'+D_(.85)+'>'+W.topEmoji.map(esc).join("")+'</div>':'')));
   if(W.word&&W.word[1]>=3)
     s.push(wrS("t-purple",
       '<div class="wr-eye"'+D_(0)+'>Word of the year</div>'+
       '<div class="wr-mid"'+D_(.2)+'>“'+esc(W.word[0])+'”</div>'+
-      '<p class="wr-p"'+D_(.45)+'>said <b>'+nf(W.word[1])+' times</b> in '+W.year+'.</p>'));
-  const top=W.persons.slice(0,5);
+      '<p class="wr-p"'+D_(.45)+'>said <b>'+nf(W.word[1])+' times</b> in '+W.year+'.</p>'+
+      '<div class="wr-tag"'+D_(.6)+'>'+(W.word[1]>=100?'Basically the chat\'s middle name':'Put it on a t-shirt 👕')+'</div>'));
+  const top=P.slice(0,5), last=P[P.length-1];
+  if(!W.two&&P.length>=3)
+    s.push(wrS("t-purple",
+      '<div class="wr-eye"'+D_(0)+'>Next up</div>'+
+      '<h2 class="wr-h"'+D_(.2)+'>Who talked the most?</h2>'+
+      '<div class="wr-big"'+D_(.45)+'>🥁</div>'+
+      '<p class="wr-p"'+D_(.7)+'>Make your guess. No changing it.</p>'));
   s.push(wrS("t-cream",
     '<div class="wr-eye"'+D_(0)+'>'+(W.two?'Who talked more':'The main characters')+'</div>'+
-    '<h2 class="wr-h"'+D_(.15)+'>'+esc(wrFirst(top[0].name))+' said the most</h2>'+
-    '<div class="wr-rank"'+D_(.35)+'>'+top.map((p,i)=>'<div><em>'+(i+1)+'</em><span>'+esc(p.name)+'</span><b>'+nf(p.msgs)+'</b></div>').join("")+'</div>'+
-    '<p class="wr-p"'+D_(.6)+'>'+esc(wrFirst(top[0].name))+' sent <b>'+top[0].share+'%</b> of all messages.</p>'));
+    '<h2 class="wr-h"'+D_(.15)+'>'+esc(wrFirst(top[0].name))+' 👑</h2>'+
+    '<div class="wr-rank"'+D_(.35)+'>'+top.map((p,i)=>'<div><i style="width:'+Math.max(4,Math.round(100*p.msgs/top[0].msgs))+'%"></i><em>'+(i+1)+'</em><span>'+esc(p.name)+'</span><b>'+nf(p.msgs)+'</b></div>').join("")+'</div>'+
+    '<p class="wr-p"'+D_(.6)+'>'+esc(wrFirst(top[0].name))+' sent <b>'+top[0].share+'%</b> of everything'+(top[0].share>=40?'. It\'s basically their chat, we just live here.':'.')+'</p>'+
+    (!W.two&&P.length>=4&&last.share<50/P.length?'<div class="wr-tag"'+D_(.8)+'>Quietest: '+esc(wrFirst(last.name))+', '+nf(last.msgs)+' msgs. Lurking is a lifestyle 👀</div>'
+     :P.length>=2&&top[0].msgs-P[1].msgs<=top[0].msgs*.12?'<div class="wr-tag"'+D_(.8)+'>Photo finish 📸 Only '+nf(top[0].msgs-P[1].msgs)+' messages in it</div>':'')));
   if(W.two){
-    const [A,B]=W.persons;
+    const [A,B]=P, even=Math.abs((A.started||0)-(B.started||0))<=Math.max(2,((A.started||0)+(B.started||0))*.04);
     s.push(wrS("t-blue",
       '<div class="wr-eye"'+D_(0)+'>Who texts first?</div>'+
-      '<h2 class="wr-h"'+D_(.15)+'>'+(Math.abs(A.started-B.started)<=Math.max(2,(A.started+B.started)*.04)?'You take turns':esc(wrFirst((A.started>=B.started?A:B).name))+' starts it')+'</h2>'+
-      '<div class="wr-vs"'+D_(.35)+'><div><b>'+nf(A.started)+'</b><span>'+esc(A.name)+'</span></div><div><b>'+nf(B.started)+'</b><span>'+esc(B.name)+'</span></div></div>'+
+      '<h2 class="wr-h"'+D_(.15)+'>'+(even?'You take turns 🤝':esc(wrFirst((A.started>=B.started?A:B).name))+' always starts it')+'</h2>'+
+      '<div class="wr-vs"'+D_(.35)+'><div><b>'+nf(A.started||0)+'</b><span>'+esc(A.name)+'</span></div><div><b>'+nf(B.started||0)+'</b><span>'+esc(B.name)+'</span></div></div>'+
       '<p class="wr-p"'+D_(.55)+'>conversations started after 3+ hours of quiet.</p>'+
       (A.replyMed!==null&&B.replyMed!==null?
         '<div class="wr-eye"'+D_(.7)+' style="margin-top:12px">Typical reply time</div><div class="wr-vs"'+D_(.8)+'><div><b>'+wrDur(A.replyMed)+'</b><span>'+esc(A.name)+'</span></div><div><b>'+wrDur(B.replyMed)+'</b><span>'+esc(B.name)+'</span></div></div>':'')));
   }
   // Awards, three to a slide.
   const themes=["t-ink","t-green","t-pink","t-blue","t-purple"];
-  const AW=W.awards.slice(0,9);
+  const seen=new Set(), firstRound=[], rest=[];
+  for(const a of W.awards){ if(seen.has(a.name)) rest.push(a); else { seen.add(a.name); firstRound.push(a); } }
+  const AW=firstRound.concat(rest).slice(0,9);
   for(let i=0;i<AW.length;i+=3){
     const grp=AW.slice(i,i+3);
     s.push(wrS(themes[(i/3)%themes.length],
-      '<div class="wr-eye"'+D_(0)+'>The '+yr+' awards'+(AW.length>3?' · '+(i/3+1)+'/'+Math.ceil(AW.length/3):'')+'</div>'+
+      '<div class="wr-eye"'+D_(0)+'>🏆 The '+yr+' awards'+(AW.length>3?' · '+(i/3+1)+'/'+Math.ceil(AW.length/3):'')+'</div>'+
       grp.map((a,j)=>'<div class="wr-award"'+D_(.25+j*.55)+'><div class="ai">'+a.icon+'</div><div class="at">'+esc(a.title)+'</div>'+
         '<div class="an">'+esc(a.name)+'</div><div class="ad">'+esc(a.detail)+' · '+esc(a.blurb)+'</div></div>').join("")));
   }
   if(!W.two&&W.duo){
     const [x,y,n]=W.duo;
     s.push(wrS("t-pink",
-      '<div class="wr-eye"'+D_(0)+'>Duo of the year</div>'+
+      '<div class="wr-eye"'+D_(0)+'>Duo of the year 💞</div>'+
       '<div class="wr-mid"'+D_(.2)+'>'+esc(wrFirst(x))+' & '+esc(wrFirst(y))+'</div>'+
-      '<p class="wr-p"'+D_(.45)+'>replied to each other <b>'+nf(n)+' times</b>. The chat\'s strongest connection.</p>'));
+      '<p class="wr-p"'+D_(.45)+'>replied to each other <b>'+nf(n)+' times</b>.</p>'+
+      '<div class="wr-tag"'+D_(.6)+'>A chat inside the chat. Get a room 😏</div>'));
   }
   if(!W.two&&W.chase){
     const [a,b,ab,ba]=W.chase;
@@ -4578,7 +4686,8 @@ function wrGroupSlides(W){
       '<div class="wr-eye"'+D_(0)+'>Most one-sided friendship</div>'+
       '<div class="wr-mid"'+D_(.2)+'>'+esc(wrFirst(a))+' → '+esc(wrFirst(b))+'</div>'+
       '<p class="wr-p"'+D_(.45)+'>'+esc(wrFirst(a))+' replied to '+esc(wrFirst(b))+' <b>'+nf(ab)+' times</b>.</p>'+
-      '<p class="wr-p"'+D_(.65)+'>'+esc(wrFirst(b))+' replied back <b>'+nf(ba)+'</b>. 👀</p>'));
+      '<p class="wr-p"'+D_(.65)+'>'+esc(wrFirst(b))+' replied back <b>'+nf(ba)+'</b>.</p>'+
+      '<div class="wr-tag"'+D_(.8)+'>'+esc(wrFirst(b))+', text them back 👀</div>'));
   }
   s.push(wrEndSlide(W,null));
   return s;
@@ -4590,32 +4699,39 @@ function wrPersonSlides(W,p){
     '<div class="wr-eye"'+D_(0)+'>'+esc(W.name)+'</div>'+
     '<div class="wr-mid"'+D_(.15)+'>'+esc(p.name)+'</div>'+
     '<div class="wr-big"'+D_(.3)+'>'+yr+'</div>'+
-    '<h2 class="wr-h"'+D_(.45)+'>Wrapped ✨</h2>'));
+    '<h2 class="wr-h"'+D_(.45)+'>Wrapped ✨</h2>'+
+    '<div class="wr-tag"'+D_(.65)+'>Your year in this chat. No hiding.</div>'));
+  const rankLine=W.two?(p.rank===1?'You did most of the talking 🎤':'You let them do the talking 🎧')
+    :p.rank===1?'You ARE the group chat 👑':p.rank<=3?'Podium finish 🥈':p.rank===n?'Strong, silent type 🤫':p.rank<=n/2?'Solid top half 💪':'Mostly here for the vibes 🍿';
   s.push(wrS("t-yellow",
     '<div class="wr-eye"'+D_(0)+'>'+first+', you sent</div>'+
     '<div class="wr-big" data-count="'+p.msgs+'"'+D_(.15)+'>'+nf(p.msgs)+'</div>'+
     '<h2 class="wr-h"'+D_(.3)+'>messages</h2>'+
-    '<p class="wr-p"'+D_(.5)+'>That\'s <b>'+p.share+'%</b> of the chat'+(W.two?'.':'. You ranked <b>#'+p.rank+' of '+n+'</b>.')+'</p>'+
-    (p.words>=250?'<p class="wr-p"'+D_(.7)+'>'+nf(p.words)+' words, roughly <b>'+nf(Math.max(1,Math.round(p.words/250)))+' pages</b> of a book.</p>':'')));
-  const ph=W.persons.find(x=>x.name===p.name);
+    '<p class="wr-p"'+D_(.5)+'>That\'s <b>'+p.share+'%</b> of the chat'+(W.two?'.':'. <b>#'+p.rank+' of '+n+'</b>.')+'</p>'+
+    '<div class="wr-tag"'+D_(.65)+'>'+rankLine+'</div>'+
+    (p.words>=250?'<p class="wr-p"'+D_(.8)+'>'+nf(p.words)+' words, roughly <b>'+nf(Math.max(1,Math.round(p.words/250)))+' pages</b> of a book 📖</p>':'')));
+  const ck=wrClock(p.peakH), rm=p.replyMed;
   s.push(wrS("t-blue",
     '<div class="wr-eye"'+D_(0)+'>Your hour</div>'+
-    '<div class="wr-big"'+D_(.15)+'>'+wrHour(ph.peakH)+'</div>'+
-    '<p class="wr-p"'+D_(.35)+'>is when you text most.'+(p.replyMed!==null?' You usually reply in <b>'+wrDur(p.replyMed)+'</b>.':'')+'</p>'+
+    '<div class="wr-big"'+D_(.15)+'>'+wrHour(p.peakH)+'</div>'+
+    '<div class="wr-tag"'+D_(.3)+'>'+ck[0]+' Certified '+ck[1]+'</div>'+
+    (rm!==null?'<p class="wr-p"'+D_(.45)+'>You usually reply in <b>'+wrDur(rm)+'</b>. '+(rm<2?'Lightning fingers ⚡':rm<15?'Pretty quick 👌':rm<120?'You take your time ☕':'Left on read, with style 🐢')+'</p>':'')+
     (p.sig?'<div class="wr-eye"'+D_(.6)+' style="margin-top:14px">Your signature emojis</div><div class="wr-emo"'+D_(.7)+'>'+esc(p.sig)+'</div>':'')));
   if(p.bff)
     s.push(wrS("t-pink",
-      '<div class="wr-eye"'+D_(0)+'>'+(W.two?'You replied to':'Your person in the chat')+'</div>'+
+      '<div class="wr-eye"'+D_(0)+'>'+(W.two?'You replied to':'Your person in the chat 💞')+'</div>'+
       '<div class="wr-mid"'+D_(.2)+'>'+esc(p.bff.name)+'</div>'+
-      '<p class="wr-p"'+D_(.45)+'>You answered them <b>'+nf(p.bff.n)+' times</b>'+(W.two?'.':', more than anyone else.')+'</p>'));
+      '<p class="wr-p"'+D_(.45)+'>You answered them <b>'+nf(p.bff.n)+' times</b>'+(W.two?'.':', more than anyone else.')+'</p>'+
+      (W.two?'':'<div class="wr-tag"'+D_(.6)+'>Send them this. They deserve to know.</div>')));
   if(p.word&&p.word[1]>=3)
     s.push(wrS("t-purple",
       '<div class="wr-eye"'+D_(0)+'>Your word of the year</div>'+
       '<div class="wr-mid"'+D_(.2)+'>“'+esc(p.word[0])+'”</div>'+
-      '<p class="wr-p"'+D_(.45)+'>You said it <b>'+nf(p.word[1])+' times</b>.</p>'));
+      '<p class="wr-p"'+D_(.45)+'>You said it <b>'+nf(p.word[1])+' times</b>.</p>'+
+      '<div class="wr-tag"'+D_(.6)+'>Your catchphrase. Trademark it ™</div>'));
   const aw=p.awards;
   s.push(wrS(aw.length?"t-green":"t-cream",
-    '<div class="wr-eye"'+D_(0)+'>Your '+yr+' title'+(aw.length>1?'s':'')+'</div>'+
+    '<div class="wr-eye"'+D_(0)+'>🏆 Your '+yr+' title'+(aw.length>1?'s':'')+'</div>'+
     (aw.length?aw.slice(0,3).map((a,j)=>'<div class="wr-award"'+D_(.25+j*.5)+'><div class="ai">'+a.icon+'</div><div class="at">'+esc(W.year+' award')+'</div>'+
       '<div class="an">'+esc(a.title)+'</div><div class="ad">'+esc(a.detail)+'</div></div>').join("")
      :'<div class="wr-mid"'+D_(.2)+'>'+(p.share<5?'The Quiet Observer':'The Regular')+'</div><p class="wr-p"'+D_(.45)+'>'+(p.share<5?'Reads everything. Says little. Respect.':'Always around, never the drama.')+'</p>')));
@@ -4629,11 +4745,14 @@ function wrEndSlide(W,p){
     '<div class="wr-eye"'+D_(0)+'>'+(p?esc(wrFirst(p.name))+'\'s '+W.year+' card':'Your '+W.year+' card')+'</div>'+
     '<canvas id="wr-cv" width="1080" height="1920"'+D_(.1)+'></canvas>'+
     '<div class="wr-acts"'+D_(.3)+'>'+
-      '<button class="pri" id="wr-share">Share</button><button id="wr-save">Save image</button>'+
+      (W.shared?'<button class="pri full" id="wr-mine">Get your own Wrapped →</button><button class="full" id="wr-save">Save image</button>'
+       :'<button class="pri" id="wr-share">Share</button><button id="wr-save">Save image</button>'+
+        '<button class="full" id="wr-link">🔗 Copy link to this Wrapped</button>')+
       '<select class="full" id="wr-who" aria-label="Whose Wrapped"><option value="">'+(p?'← Back to the group\'s':'See anyone\'s own Wrapped ↓')+'</option>'+opts+'</select>'+
       '<button class="full" id="wr-replay">Watch again</button>'+
     '</div>'+
-    '<p class="wr-small"'+D_(.4)+'>Made in your browser. Your chat never left this device. The card shows names and counts, no messages.</p>',"wr-end");
+    '<p class="wr-small"'+D_(.4)+'>'+(W.shared?'Someone made this from their WhatsApp chat. Yours takes a minute, and your chat never leaves your phone.'
+      :'Made in your browser. Your chat never left this device. The card and the link show names and counts, no messages.')+'</p>',"wr-end");
 }
 
 /* ---------------- the share image (1080×1920) ---------------- */
@@ -4716,10 +4835,12 @@ function wrEnsureDom(){
   el.id="wr"; el.className="wr"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Wrapped");
   el.innerHTML='<div class="wr-frame" id="wr-frame"><div class="wr-bars" id="wr-bars"></div>'+
     '<div class="wr-mark">TZIPPY</div><button class="wr-x" id="wr-x" aria-label="Close">×</button>'+
+    '<button class="wr-dl" id="wr-dl" aria-label="Share this slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M4.8 5.2 8 2l3.2 3.2M3 8.5v5h10v-5"/></svg><span>Share</span></button>'+
     '<div id="wr-slides"></div>'+
     '<button class="wr-nav prev" id="wr-prev" aria-label="Previous"></button><button class="wr-nav next" id="wr-next" aria-label="Next"></button></div>';
   document.body.appendChild(el);
   $("#wr-x").addEventListener("click",wrClose);
+  $("#wr-dl").addEventListener("click",wrSaveSlide);
   el.addEventListener("click",e=>{ if(e.target===el) wrClose(); });
   const hold=b=>{
     let down=0;
@@ -4778,13 +4899,129 @@ function wrCount(el){
   const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=nf(Math.round(to*e)); if(k<1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
+/* Save the slide on screen as a picture. Drawn by hand onto a canvas from the
+   slide's own layout (boxes + each letter where the browser placed it), so
+   there is no library, nothing is uploaded, and it works on iPhone Safari. */
+function wrSnapSlide(){
+  const frame=$("#wr-frame"), sl=frame.querySelector(".wr-s.on");
+  frame.classList.add("wr-snap");
+  sl.querySelectorAll("[data-count]").forEach(el=>{ el.textContent=nf(+el.dataset.count); });
+  const F=frame.getBoundingClientRect(), k=1080/F.width;
+  const cv=document.createElement("canvas");
+  cv.width=1080; cv.height=Math.round(F.height*k);
+  const ctx=cv.getContext("2d");
+  ctx.scale(k,k); ctx.translate(-F.left,-F.top);
+  const cs=el=>getComputedStyle(el);
+  const alpha=el=>{ let a=1; for(let e=el; e&&e!==frame; e=e.parentElement) a*=+cs(e).opacity; return a; };
+  const box=(r,st)=>{ const rad=Math.min(parseFloat(st.borderTopLeftRadius)||0, r.width/2, r.height/2);
+    ctx.beginPath(); ctx.roundRect?ctx.roundRect(r.left,r.top,r.width,r.height,rad):ctx.rect(r.left,r.top,r.width,r.height); };
+  const sst=cs(sl); ctx.fillStyle=sst.backgroundColor; ctx.fillRect(F.left,F.top,F.width,F.height);
+  sl.querySelectorAll("*").forEach(el=>{
+    const st=cs(el), r=el.getBoundingClientRect(); if(!r.width||!r.height||st.visibility==="hidden") return;
+    const bg=st.backgroundColor, bl=parseFloat(st.borderLeftWidth)||0;
+    if(bg&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bg)||bl){
+      ctx.save(); ctx.globalAlpha=alpha(el); box(r,st); ctx.clip();
+      if(!/rgba\(0, 0, 0, 0\)|transparent/.test(bg)){ ctx.fillStyle=bg; ctx.fillRect(r.left,r.top,r.width,r.height); }
+      if(bl){ ctx.fillStyle=st.borderLeftColor; ctx.fillRect(r.left,r.top,bl,r.height); }
+      ctx.restore();
+    }
+  });
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+  const text=root=>{
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n;
+    while((n=tw.nextNode())){
+      const el=n.parentElement, st=cs(el); if(!n.data.trim()) continue;
+      ctx.save(); ctx.globalAlpha=alpha(el); ctx.fillStyle=st.color;
+      ctx.font=st.fontStyle+" "+st.fontWeight+" "+st.fontSize+" "+st.fontFamily;
+      let clip=null; for(let e=el; e&&e!==frame; e=e.parentElement) if(cs(e).overflow==="hidden"){ clip=e.getBoundingClientRect(); break; }
+      const up=st.textTransform==="uppercase", rg=document.createRange();
+      let i=0;
+      for(const g of (seg?[...seg.segment(n.data)].map(x=>x.segment):Array.from(n.data))){
+        const j=i+g.length; if(g.trim()){
+          rg.setStart(n,i); rg.setEnd(n,j); const r=rg.getBoundingClientRect();
+          if(r.width&&(!clip||r.right<=clip.right+1)){
+            const ch=up?g.toUpperCase():g, m=ctx.measureText(ch);
+            if(m.fontBoundingBoxAscent){ ctx.textBaseline="alphabetic"; ctx.fillText(ch,r.left,r.top+m.fontBoundingBoxAscent); }
+            else{ ctx.textBaseline="middle"; ctx.fillText(ch,r.left,r.top+r.height/2); }
+          }
+        }
+        i=j;
+      }
+      ctx.restore();
+    }
+  };
+  text(sl);
+  ctx.save(); ctx.fillStyle=sst.color; ctx.globalAlpha=.75; text(frame.querySelector(".wr-mark")); ctx.restore();
+  ctx.save(); ctx.fillStyle=sst.color; ctx.globalAlpha=.7; ctx.textAlign="center"; ctx.textBaseline="alphabetic";
+  ctx.font='600 12px "IBM Plex Mono", monospace';
+  ctx.fillText("deploytlv.com/tzippy/wrapped",F.left+F.width/2,F.top+F.height-16); ctx.restore();
+  frame.classList.remove("wr-snap");
+  return cv;
+}
+// Share the slide on screen. Phone: the share menu, with the picture and the
+// link to this Wrapped (Save Image is in there too). Computer: the picture
+// downloads and the link is copied, ready to paste anywhere.
+async function wrSaveSlide(e){
+  e.stopPropagation();
+  const btn=$("#wr-dl"), lab=btn.querySelector("span");
+  WR.paused=true;
+  let msg="Shared ✓";
+  try{
+    const cv=wrSnapSlide();
+    const b=await new Promise(r=>cv.toBlob(r,"image/png"));
+    const fname="tzippy-wrapped-"+WR.W.year+"-"+(WR.i+1)+".png";
+    const file=new File([b],fname,{type:"image/png"});
+    const link=await wrLink(), text="✨ "+(WR.person?wrFirst(WR.person.name)+"'s ":"Our ")+WR.W.year+" WhatsApp Wrapped 👉 "+link;
+    const phone=matchMedia("(pointer:coarse)").matches;
+    if(phone&&navigator.canShare&&navigator.canShare({files:[file]})){
+      tzTrack("wrapped-share-slide");
+      try{ await navigator.share({files:[file],text}); }catch(_){ msg="Share"; }
+    }else{
+      tzTrack("wrapped-save-slide");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fname; a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      try{ await navigator.clipboard.writeText(text); msg="Saved · link copied ✓"; }catch(_){ msg="Saved ✓"; }
+    }
+  }finally{ WR.paused=false; }
+  lab.textContent=msg; setTimeout(()=>{ lab.textContent="Share"; },2200);
+}
 function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"wrapped/"; }
-function wrCardText(){
+function wrCardText(link){
   const W=WR.W, p=WR.person;
   if(p) return "✨ My "+W.year+" WhatsApp Wrapped: "+nf(p.msgs)+" messages"+(W.two?"":", #"+p.rank+" of "+W.persons.length)+
-    (p.awards.length?", "+p.awards[0].icon+" "+p.awards[0].title:"")+".\nGet your chat wrapped 👉 "+wrDoorUrl();
+    (p.awards.length?", "+p.awards[0].icon+" "+p.awards[0].title:"")+".\nWatch it 👉 "+(link||wrDoorUrl());
   const a=W.awards.slice(0,3).map(x=>x.icon+" "+x.title+": "+wrFirst(x.name)).join(" · ");
-  return "✨ Our "+W.year+" group chat Wrapped: "+nf(W.O.total)+" messages.\n"+a+"\nGet your chat wrapped 👉 "+wrDoorUrl();
+  return "✨ Our "+W.year+" group chat Wrapped: "+nf(W.O.total)+" messages.\n"+a+"\nWatch it 👉 "+(link||wrDoorUrl());
+}
+/* A link that opens this exact Wrapped. Everything the story needs is packed
+   into the part after # — browsers never send that part to any server, so
+   nothing is uploaded or stored. Only names and counts go in: no message text. */
+function wrPortable(W){
+  const msg=m=>m?{sender:m.sender,ts:+m.ts,kind:"x",text:""}:null;
+  return {v:1, year:W.year, name:W.name, two:W.two,
+    O:{total:W.O.total,words:W.O.words,media:W.O.media,activeDays:W.O.activeDays,span:W.O.span,busiest:W.O.busiest},
+    persons:W.persons.map(p=>({name:p.name,rank:p.rank,msgs:p.msgs,share:p.share,words:p.words,sig:p.sig,
+      peakH:p.peakH,replyMed:p.replyMed,bff:p.bff,word:p.word,awards:p.awards,started:p.started})),
+    awards:W.awards, laughs:W.laughs, word:W.word, peakH:W.peakH, peakD:W.peakD, hours:W.hours, months:W.months,
+    peakM:W.peakM, quietM:W.quietM, streak:W.streak, streakEnd:W.streakEnd, silence:W.silence,
+    silenceEnd:msg(W.silenceEnd), busyKey:W.busyKey, sparkMsg:msg(W.sparkMsg), first:msg(W.first),
+    duo:W.duo, chase:W.chase, topEmoji:W.topEmoji};
+}
+async function wrLink(){
+  if(!WR.token) WR.token=await packCard(wrPortable(WR.W));
+  const pi=WR.person?WR.W.persons.findIndex(x=>x.name===WR.person.name):-1;
+  return wrDoorUrl()+"#w="+WR.token+(pi>=0?"&p="+pi:"");
+}
+async function wrRouteLink(){
+  const m=location.hash.match(/^#w=([^&]+)(?:&p=(\d+))?$/); if(!m) return;
+  let w; try{ w=await unpackCard(m[1]); if(!w||w.v!==1||!w.persons||!w.O) throw 0; }catch(e){ return; }
+  for(const k of ["first","sparkMsg","silenceEnd"]) if(w[k]) w[k].ts=new Date(w[k].ts);
+  w.shared=true;
+  wrEnsureDom(); WR.W=w; WR.chat=null; WR.token=m[1];
+  const pi=m[2]!==undefined&&w.persons[+m[2]]?+m[2]:null;
+  tzTrack("wrapped-link-open"+(pi!==null?"-person":""));
+  $("#wr").classList.add("on"); document.body.style.overflow="hidden";
+  wrPlay(pi);
 }
 function wrEndWire(){
   const cv=$("#wr-cv"); if(!cv) return;
@@ -4796,8 +5033,18 @@ function wrEndWire(){
   const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
   const save=async()=>{ const b=await blob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fname; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
   $("#wr-save").onclick=()=>{ tzTrack("wrapped-save-image"); save(); };
+  if(WR.W.shared){
+    $("#wr-mine").onclick=()=>{ tzTrack("wrapped-link-cta"); wrClose(); const d=$("#drop"); if(d) d.scrollIntoView({block:"center",behavior:"smooth"}); };
+  }else $("#wr-link").onclick=async()=>{
+    const link=await wrLink(), b=$("#wr-link");
+    tzTrack("wrapped-copy-link");
+    try{ await navigator.clipboard.writeText(link); b.textContent="✓ Link copied"; }
+    catch(e){ prompt("Copy this link:",link); }
+    setTimeout(()=>{ b.textContent="🔗 Copy link to this Wrapped"; },1800);
+  };
+  if(!$("#wr-share")) return;
   $("#wr-share").onclick=async()=>{
-    const b=await blob(), file=new File([b],fname,{type:"image/png"}), text=wrCardText();
+    const b=await blob(), file=new File([b],fname,{type:"image/png"}), text=wrCardText(await wrLink());
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       tzTrack("wrapped-share-native");
       try{ await navigator.share({files:[file],text}); }catch(e){}
@@ -4817,7 +5064,7 @@ function wrEndWire(){
 function wrOpen(){
   if(!CURRENT||!CURRENT.chat) return;
   wrEnsureDom();
-  if(!WR.W||WR.chat!==CURRENT.chat){ WR.W=computeWrapped(CURRENT.chat); WR.chat=CURRENT.chat; }
+  if(!WR.W||WR.chat!==CURRENT.chat){ WR.W=computeWrapped(CURRENT.chat); WR.chat=CURRENT.chat; WR.token=null; }
   if(!WR.W) return;
   tzTrack("wrapped-open");
   $("#wr").classList.add("on");
@@ -4828,6 +5075,8 @@ function wrClose(){
   cancelAnimationFrame(WR.raf);
   const el=$("#wr"); if(el) el.classList.remove("on");
   document.body.style.overflow="";
+  // Closing someone else's shared Wrapped leaves the visitor on the Wrapped page, ready for their own chat.
+  if(WR.W&&WR.W.shared){ history.replaceState(null,"",location.pathname+location.search); WR.W=null; WR.token=null; }
 }
 window.wrOpen=wrOpen;
 
@@ -4856,6 +5105,8 @@ function wrAttach(){
   const btn=$("#wrapped-btn"); if(btn) btn.addEventListener("click",wrOpen);
   $("#reset").addEventListener("click",()=>{ const b=$("#wrapped-btn"); if(b) b.hidden=true; WR.W=null; });
 })();
+wrRouteLink();
+window.addEventListener("hashchange",wrRouteLink);
 </script>
 
 <!-- Analytics lives in <head> (GoatCounter). The old Cloudflare beacon
