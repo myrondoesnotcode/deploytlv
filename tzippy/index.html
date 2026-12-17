@@ -3248,6 +3248,11 @@ $("#demo-social").addEventListener("click",()=>{const l=$("#demo-social").datase
   const mode=(p==="wrapped"||h==="wrapped")?"wrapped":(p==="friends"||h==="friends")?"friends":"builders";
   setAudience(mode,false);
   tzTrack("land-"+mode);
+  // The address bar shows /tzippy/wrapped/ (not /tzippy/?for=wrapped): people copy it from there,
+  // and only /tzippy/wrapped/ carries the Wrapped link preview. Reloading it lands back here.
+  if(mode==="wrapped"&&p==="wrapped"&&!/\/wrapped\/$/.test(location.pathname)){
+    try{ history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+"wrapped/"+location.hash); }catch(e){}
+  }
 })();
 
 function makeSample(){
@@ -5024,7 +5029,7 @@ async function wrSaveSlide(e){
     }
   }finally{ WR.paused=false; }
 }
-function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"wrapped/"; }
+function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"").replace(/wrapped\/$/,"")+"wrapped/"; }
 function wrCardText(link){
   const W=WR.W, p=WR.person;
   if(p) return "✨ My "+W.year+" Deploy Wrapped: "+nf(p.msgs)+" messages"+(W.two?"":", #"+p.rank+" of "+W.persons.length)+
