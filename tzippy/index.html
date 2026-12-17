@@ -1219,11 +1219,13 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 .wr-frame.at-end .wr-nav.next{display:none}
 .wr-frame.at-end .wr-nav.prev{width:36px}
 /* save one slide */
-.wr-dl{position:absolute; top:24px; right:58px; z-index:6; height:36px; margin-top:4px; padding:0 13px 0 10px;
+.wr-tools{position:absolute; top:24px; right:58px; z-index:6; margin-top:4px; display:flex; gap:8px}
+.wr-dl{height:36px; padding:0 13px 0 10px;
   display:flex; align-items:center; gap:6px; border:2px solid currentColor; border-radius:999px; background:none;
   color:currentColor; font:800 13px/1 var(--display); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; opacity:.9}
 .wr-dl svg{width:15px; height:15px}
-.wr-frame.at-end .wr-dl{display:none}
+.wr-frame.at-end .wr-tools{display:none}
+.wr-dl.ico{width:36px; padding:0; justify-content:center}
 .wr-snap .wr-s.on > *{animation:none!important; opacity:1!important; transform:none!important}
 .wr-snap .wr-chart i{animation:none!important; transform:none!important}
 </style>
@@ -4835,12 +4837,14 @@ function wrEnsureDom(){
   el.id="wr"; el.className="wr"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Wrapped");
   el.innerHTML='<div class="wr-frame" id="wr-frame"><div class="wr-bars" id="wr-bars"></div>'+
     '<div class="wr-mark">TZIPPY</div><button class="wr-x" id="wr-x" aria-label="Close">×</button>'+
-    '<button class="wr-dl" id="wr-dl" aria-label="Share this slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M4.8 5.2 8 2l3.2 3.2M3 8.5v5h10v-5"/></svg><span>Share</span></button>'+
+    '<div class="wr-tools"><button class="wr-dl ico" id="wr-img" aria-label="Save this slide as a picture" title="Save picture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 6.8 8 10l3.2-3.2M3 13.5h10"/></svg></button>'+
+    '<button class="wr-dl" id="wr-dl" aria-label="Share a link to this Wrapped"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M4.8 5.2 8 2l3.2 3.2M3 8.5v5h10v-5"/></svg><span>Share</span></button></div>'+
     '<div id="wr-slides"></div>'+
     '<button class="wr-nav prev" id="wr-prev" aria-label="Previous"></button><button class="wr-nav next" id="wr-next" aria-label="Next"></button></div>';
   document.body.appendChild(el);
   $("#wr-x").addEventListener("click",wrClose);
-  $("#wr-dl").addEventListener("click",wrSaveSlide);
+  $("#wr-dl").addEventListener("click",wrShareSlide);
+  $("#wr-img").addEventListener("click",wrSaveSlide);
   el.addEventListener("click",e=>{ if(e.target===el) wrClose(); });
   const hold=b=>{
     let down=0;
@@ -4961,29 +4965,43 @@ function wrSnapSlide(){
 // Share the slide on screen. Phone: the share menu, with the picture and the
 // link to this Wrapped (Save Image is in there too). Computer: the picture
 // downloads and the link is copied, ready to paste anywhere.
+const wrPhone=()=>matchMedia("(pointer:coarse)").matches;
+// Share = a link that opens this Wrapped on the site, at this slide.
+async function wrShareSlide(e){
+  e.stopPropagation();
+  const lab=$("#wr-dl span"); WR.paused=true;
+  let msg="Shared ✓";
+  try{
+    const url=(await wrLink())+(WR.i>0?"&s="+WR.i:"");
+    const text="✨ "+(WR.person?wrFirst(WR.person.name)+"'s ":"Our ")+WR.W.year+" WhatsApp Wrapped 👀";
+    if(wrPhone()&&navigator.share){
+      tzTrack("wrapped-share-link");
+      try{ await navigator.share({title:"WhatsApp Wrapped "+WR.W.year,text,url}); }catch(_){ msg="Share"; }
+    }else{
+      tzTrack("wrapped-copy-link");
+      try{ await navigator.clipboard.writeText(text+" "+url); msg="Link copied ✓"; }
+      catch(_){ prompt("Copy this link:",url); msg="Share"; }
+    }
+  }finally{ WR.paused=false; }
+  lab.textContent=msg; setTimeout(()=>{ lab.textContent="Share"; },2200);
+}
+// The small button: this slide as a picture (phones: share sheet → Save Image / Stories).
 async function wrSaveSlide(e){
   e.stopPropagation();
-  const btn=$("#wr-dl"), lab=btn.querySelector("span");
   WR.paused=true;
-  let msg="Shared ✓";
   try{
     const cv=wrSnapSlide();
     const b=await new Promise(r=>cv.toBlob(r,"image/png"));
     const fname="tzippy-wrapped-"+WR.W.year+"-"+(WR.i+1)+".png";
     const file=new File([b],fname,{type:"image/png"});
-    const link=await wrLink(), text="✨ "+(WR.person?wrFirst(WR.person.name)+"'s ":"Our ")+WR.W.year+" WhatsApp Wrapped 👉 "+link;
-    const phone=matchMedia("(pointer:coarse)").matches;
-    if(phone&&navigator.canShare&&navigator.canShare({files:[file]})){
-      tzTrack("wrapped-share-slide");
-      try{ await navigator.share({files:[file],text}); }catch(_){ msg="Share"; }
+    tzTrack("wrapped-save-slide");
+    if(wrPhone()&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); }catch(_){}
     }else{
-      tzTrack("wrapped-save-slide");
       const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fname; a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      try{ await navigator.clipboard.writeText(text); msg="Saved · link copied ✓"; }catch(_){ msg="Saved ✓"; }
     }
   }finally{ WR.paused=false; }
-  lab.textContent=msg; setTimeout(()=>{ lab.textContent="Share"; },2200);
 }
 function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"wrapped/"; }
 function wrCardText(link){
@@ -5013,7 +5031,7 @@ async function wrLink(){
   return wrDoorUrl()+"#w="+WR.token+(pi>=0?"&p="+pi:"");
 }
 async function wrRouteLink(){
-  const m=location.hash.match(/^#w=([^&]+)(?:&p=(\d+))?$/); if(!m) return;
+  const m=location.hash.match(/^#w=([^&]+)(?:&p=(\d+))?(?:&s=(\d+))?$/); if(!m) return;
   let w; try{ w=await unpackCard(m[1]); if(!w||w.v!==1||!w.persons||!w.O) throw 0; }catch(e){ return; }
   for(const k of ["first","sparkMsg","silenceEnd"]) if(w[k]) w[k].ts=new Date(w[k].ts);
   w.shared=true;
@@ -5022,6 +5040,8 @@ async function wrRouteLink(){
   tzTrack("wrapped-link-open"+(pi!==null?"-person":""));
   $("#wr").classList.add("on"); document.body.style.overflow="hidden";
   wrPlay(pi);
+  const si=m[3]!==undefined?+m[3]:0;
+  if(si>0&&WR.slides&&si<WR.slides.length) wrGo(si);
 }
 function wrEndWire(){
   const cv=$("#wr-cv"); if(!cv) return;
