@@ -1120,6 +1120,8 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 #wrapped-btn{background:#0a0a0a; color:#f5d400; border-color:#0a0a0a}
 #wrapped-btn:hover{background:#2b2b2b}
 
+/* quick taps on the story move slides; never double-tap zoom or select text */
+.wr,.wr *{touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent}
 .wr{position:fixed; inset:0; z-index:200; background:rgba(8,8,6,.92); display:none;
   align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent}
 .wr.on{display:flex}
@@ -3190,9 +3192,9 @@ const LANDING={
     secondary:{lens:'social', label:'or see the full chat breakdown &rarr;'},
     feat:{h:'And the full report underneath.', p:'Wrapped is the highlight reel. Every chart, person and inside joke is in the report behind it.'},
     preview:WRAPPED_PREVIEW,
-    eyebrow:'Wrapped 2026 · runs in your browser, nothing uploaded',
+    eyebrow:'Wrapped 2026 · runs in your browser',
     drop:['Drop your chat here','WhatsApp › the chat › Export chat','.txt or .zip'],
-    under:'🔒 Stays on your phone. Nothing is uploaded.',
+    under:'🔒 Your chat stays on your phone.',
   },
 };
 let AUDIENCE="builders";
@@ -3210,7 +3212,7 @@ function setAudience(mode,updateUrl){
   document.body.classList.toggle("aud-wrapped",mode==="wrapped");
   // Wrapped is branded Deploy Wrapped: no tZippy name anywhere on that door.
   const W_=mode==="wrapped";
-  [["#brand-name","DEPLOY."],["#tb-tag","Wrapped"],["#foot-what","Deploy Wrapped runs in your browser. Your chat is never uploaded."]].forEach(([q,t])=>{
+  [["#brand-name","DEPLOY."],["#tb-tag","Wrapped"],["#foot-what","Deploy Wrapped runs in your browser: your chat never leaves your phone. Only a Wrapped you choose to share is saved, for 90 days."]].forEach(([q,t])=>{
     const el=$(q); if(!el) return; if(el.dataset.def==null) el.dataset.def=el.textContent; el.textContent=W_?t:el.dataset.def; });
   const bsv=$("#brand svg"); if(bsv) bsv.style.display=W_?"none":"";
   if(!document.documentElement.dataset.t0) document.documentElement.dataset.t0=document.title;
@@ -4994,7 +4996,8 @@ async function wrShareSlide(e){
     const text="✨ "+(WR.person?wrFirst(WR.person.name)+"'s ":"Our ")+WR.W.year+" Deploy Wrapped 👀";
     if(wrPhone()&&navigator.share){
       tzTrack("wrapped-share-link");
-      try{ await navigator.share({title:"Deploy Wrapped "+WR.W.year,text,url}); }catch(_){ msg="Share"; }
+      try{ await navigator.share({title:"Deploy Wrapped "+WR.W.year,text,url}); }
+      catch(err){ msg=err&&err.name==="NotAllowedError"?"Tap again":"Share"; } // slow network can use up the tap
     }else{
       tzTrack("wrapped-copy-link");
       try{ await navigator.clipboard.writeText(text+" "+url); msg="Link copied ✓"; }
@@ -5043,17 +5046,44 @@ function wrPortable(W){
     silenceEnd:msg(W.silenceEnd), busyKey:W.busyKey, sparkMsg:msg(W.sparkMsg), first:msg(W.first),
     duo:W.duo, chase:W.chase, topEmoji:W.topEmoji};
 }
+// Short links (#l=abc1234): the packed SUMMARY is saved on Deploy's Supabase only when
+// someone shares; the chat itself never leaves the device. Falls back to the long #w= link.
+const WR_SB="https://ketmhhwpkafgwvpwfukd.supabase.co/rest/v1/rpc/",
+      WR_SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtldG1oaHdwa2FmZ3d2cHdmdWtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MTYwNTMsImV4cCI6MjEwODA5MjA1M30.zSQztsqTXU5xZURaG8SNCGEUoKfI3GyzDQogjXrSKrI"; // public anon key; RLS + functions guard the table
+async function wrRpc(fn,body){
+  const ac=new AbortController(), t=setTimeout(()=>ac.abort(),4000);
+  try{
+    const r=await fetch(WR_SB+fn,{method:"POST",signal:ac.signal,
+      headers:{"apikey":WR_SB_KEY,"Authorization":"Bearer "+WR_SB_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify(body)});
+    if(!r.ok) throw new Error("rpc "+r.status);
+    return await r.json();
+  }finally{ clearTimeout(t); }
+}
 async function wrLink(){
   if(!WR.token) WR.token=await packCard(wrPortable(WR.W));
   const pi=WR.person?WR.W.persons.findIndex(x=>x.name===WR.person.name):-1;
+  if(!WR.short||WR.short.t!==WR.token){
+    WR.short=null;
+    try{ const c=await wrRpc("wrapped_save",{p_data:WR.token}); if(/^[a-z0-9]{7}$/.test(c)) WR.short={t:WR.token,c}; }
+    catch(e){ tzTrack("wrapped-short-fail"); }
+  }
+  if(WR.short) return wrDoorUrl()+"#l="+WR.short.c+(pi>=0?"&p="+pi:"");
   return wrDoorUrl()+"#w="+WR.token+(pi>=0?"&p="+pi:"");
 }
 async function wrRouteLink(){
-  const m=location.hash.match(/^#w=([^&]+)(?:&p=(\d+))?(?:&s=(\d+))?$/); if(!m) return;
+  const m=location.hash.match(/^#([wl])=([^&]+)(?:&p=(\d+))?(?:&s=(\d+))?$/); if(!m) return;
+  let tok=m[2];
+  if(m[1]==="l"){
+    try{ tok=await wrRpc("wrapped_get",{p_code:m[2]}); }catch(e){ tok=null; }
+    if(!tok){ tzTrack("wrapped-short-missing"); return; }
+  }
+  m.splice(1,1); m[1]=tok;
   let w; try{ w=await unpackCard(m[1]); if(!w||w.v!==1||!w.persons||!w.O) throw 0; }catch(e){ return; }
   for(const k of ["first","sparkMsg","silenceEnd"]) if(w[k]) w[k].ts=new Date(w[k].ts);
   w.shared=true;
   wrEnsureDom(); WR.W=w; WR.chat=null; WR.token=m[1];
+  if(/^#l=/.test(location.hash)) WR.short={t:m[1],c:location.hash.slice(3,10)};
   const pi=m[2]!==undefined&&w.persons[+m[2]]?+m[2]:null;
   tzTrack("wrapped-link-open"+(pi!==null?"-person":""));
   $("#wr").classList.add("on"); document.body.style.overflow="hidden";
