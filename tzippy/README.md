@@ -38,6 +38,14 @@ Builders is the **default front door**; friends is one click (or a URL) away.
   redirect to `../?for=friends` carrying **friends-specific og/twitter tags** so
   the link previews friends-first. (Currently reuses the 1200×630 `og.png`; a
   bespoke Wrapped image is a listed TODO.)
+- **Wrapped front door (2026-12-17):** `?for=wrapped` (or `#wrapped`) opens a
+  third audience, `LANDING.wrapped`: Wrapped headline, a mock story-card
+  preview, no audience toggle (`body.aud-wrapped`). After a demo or an upload
+  in this mode the story **plays by itself** (once per chat; lens switches
+  don't replay it). [`wrapped/index.html`](wrapped/index.html) is its share
+  link: Wrapped og/twitter tags + its own 1200×630 `wrapped/og.png`, then a
+  redirect to `../?for=wrapped`. Story share text links to `/tzippy/wrapped/`
+  (`wrDoorUrl()`). The root `/wrapped/` is Deploy's own Wrapped; don't use it.
 
 ## The report (lens system)
 
@@ -86,18 +94,35 @@ Opened via the **Share** button → modal with **three modes**:
   superlatives (`imgAwardGrid` max).
 - `shareText()` writes a Wrapped-specific caption.
 
-### Wrapped — ideas / next session (TODO)
+### Year Wrapped story (added 2026-12-17)
 
-- **Bespoke unfurl image** for `/friends/` (and maybe a `/wrapped` route): generate
-  a Wrapped card PNG **from the live site** (so `siteLabel` stamps deploytlv.com)
-  and commit it as the og image.
-- **Dedicated Wrapped canvas layout** instead of reusing `groupSquare` — bigger
-  superlatives, less stat-grid, more "story" feel; consider a 1080×1920 IG-story size.
-- **Show all superlatives** (currently 4) — rotate, or a taller layout.
-- **More social superlatives:** Class Clown (most laughter *sent* — needs a
-  per-person metric), Fastest/Slowest Replier, Emoji Lord, Early Bird.
-- **Per-person "My Wrapped"** and a **year-in-review / seasonal campaign** framing.
-- **Animated reveal** version as a scrollable web page, not just a static card.
+A full-screen, tap-through story for one calendar year, separate from the
+square Wrapped share card above. Code: CSS block `WRAPPED` before `</style>`,
+the toolbar button `#wrapped-btn`, and its own `<script>` ("12. WRAPPED") just
+before the analytics comment at the end of the file.
+
+- **Which year:** `wrYear(chat)` takes the current year if it has 30+ messages,
+  else the latest year that does. No such year → no button.
+- **Stats:** `computeWrapped(chat)` filters the messages to that year and reruns
+  `computeStats`, `extractQuestions`, `socialInsights` and `textStats`, then adds
+  per-person reply times, peak hour, laughs, early-bird share, "your person"
+  (who they answer most) and a word of the year that understands Hebrew too.
+  It has its own 13 awards (lens-independent), most tag-worthy first; the story
+  shows nine and every person keeps theirs.
+- **Story:** `wrGroupSlides` (about 15 slides) or `wrPersonSlides` (7 slides),
+  played by `wrGo`: tap right/left, hold to pause, arrows/space/Esc. A two-person
+  chat gets a "Who texts first?" slide and no rank or duo slides.
+- **End slide:** a 1080×1920 canvas card (`wrDrawCard`) with Share / Save image,
+  a picker to play anyone's own Wrapped, and replay. The card shows names and
+  counts only, never message text.
+- **Entry points:** the toolbar button and a banner at the top of the report
+  (`wrAttach`, added after `render()`, so saved reports stay clean).
+
+### Wrapped — ideas (TODO)
+
+- **Bespoke unfurl image** for `/friends/` (`/tzippy/wrapped/` has its own now).
+- A campaign for the season (ends about Jan 3) pointing at `/tzippy/wrapped/`.
+- Couples compatibility / two-player mode for Valentine's.
 
 ## Funnel / lead-magnet status
 
@@ -174,6 +199,9 @@ question — instead of being inflated by repeat clicks.
 | `share-{whatsapp,native,copy-link,save-image,preview-link}` | An actual share |
 | `card-view-{group,person}` | **Inbound:** a shared card link was opened |
 | `card-cta` | A card recipient clicked through to try their own chat |
+| `wrapped-open` · `wrapped-group` · `wrapped-person` | Year Wrapped story opened; group or someone's own story played |
+| `land-wrapped` · `wrapped-autoplay` | Wrapped front door opened · story auto-played after analysis there |
+| `wrapped-save-image` · `wrapped-share-native` · `wrapped-share-whatsapp` | A Wrapped story card was saved or shared |
 
 **The two ratios that matter:**
 

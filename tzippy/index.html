@@ -156,7 +156,7 @@ window.tzTrack = (function () {
     color-scheme:dark;
     --bg:#0d0c08; --panel:#16150f; --inset:#1f1d14;
     --line:#2c2919; --line-2:#3e3924;
-    --ink:#f4edd7; --ink-2:#ada48a; --ink-3:#7a7360;
+    --ink:#f4edd7; --ink-2:#d2cab0; --ink-3:#9c9580;
     --primary:#f5d400; --primary-ink:#0a0a0a; --primary-hover:#ffe84d;
     --brand:#f5d400; --brand-hover:#ffe84d; --brand-on:#0a0a0a;
     --brand-ink:#f5d400; --brand-soft:#3a3006;
@@ -167,7 +167,7 @@ window.tzTrack = (function () {
     --h0:#1f1d10; --h1:#3a3006; --h2:#4e4108; --h3:#63510a; --h4:#7a6100;
     --h5:#96780a; --h6:#b08f00; --h7:#c9a700; --h8:#e1be00; --h9:#f5d400;
     --h10:#ffe98a;
-    --surface:#16150f; --surface-2:rgba(244,237,215,.08); --muted:#ada48a;
+    --surface:#16150f; --surface-2:rgba(244,237,215,.08); --muted:#d2cab0;
     --sh-1:0 1px 2px rgba(0,0,0,.4);
     --sh-2:0 1px 3px rgba(0,0,0,.5),0 4px 12px -4px rgba(0,0,0,.5);
     --sh-3:0 8px 32px -8px rgba(0,0,0,.7);
@@ -177,7 +177,7 @@ window.tzTrack = (function () {
   color-scheme:dark;
   --bg:#0d0c08; --panel:#16150f; --inset:#1f1d14;
   --line:#2c2919; --line-2:#3e3924;
-  --ink:#f4edd7; --ink-2:#ada48a; --ink-3:#7a7360;
+  --ink:#f4edd7; --ink-2:#d2cab0; --ink-3:#9c9580;
   --primary:#f5d400; --primary-ink:#0a0a0a; --primary-hover:#ffe84d;
   --brand:#f5d400; --brand-hover:#ffe84d; --brand-on:#0a0a0a;
   --brand-ink:#f5d400; --brand-soft:#3a3006;
@@ -188,7 +188,7 @@ window.tzTrack = (function () {
   --h0:#1f1d10; --h1:#3a3006; --h2:#4e4108; --h3:#63510a; --h4:#7a6100;
   --h5:#96780a; --h6:#b08f00; --h7:#c9a700; --h8:#e1be00; --h9:#f5d400;
   --h10:#ffe98a;
-  --surface:#16150f; --surface-2:rgba(244,237,215,.08); --muted:#ada48a;
+  --surface:#16150f; --surface-2:rgba(244,237,215,.08); --muted:#d2cab0;
   --sh-1:0 1px 2px rgba(0,0,0,.4);
   --sh-2:0 1px 3px rgba(0,0,0,.5),0 4px 12px -4px rgba(0,0,0,.5);
   --sh-3:0 8px 32px -8px rgba(0,0,0,.7);
@@ -252,25 +252,28 @@ a{color:inherit}
   border-bottom:1px solid var(--line);
 }
 .topbar .div{width:1px; height:20px; background:var(--line-2); flex:none}
-.topbar .ctx{display:flex; align-items:baseline; gap:9px; min-width:0}
+.topbar .ctx{display:flex; align-items:baseline; gap:9px; min-width:0; overflow:hidden}
+.topbar .acts{flex-shrink:0}
 .topbar .ctx .nm{font-weight:600; font-size:13.5px; white-space:nowrap;
                  overflow:hidden; text-overflow:ellipsis; max-width:32ch}
 .topbar .ctx .mt{font:400 12px/1 var(--mono); color:var(--ink-3); white-space:nowrap}
 .topbar .sp{flex:1}
 .topbar .acts{display:flex; align-items:center; gap:6px}
+@media (max-width:900px){.topbar .ctx .mt{display:none} #gh{display:none} #export .btn-lbl{display:none}}
 @media (max-width:720px){
   .topbar{padding:0 12px; gap:10px}
-  .topbar .ctx .mt{display:none}
 }
 @media (max-width:560px){
   /* Keep the primary actions (Share, New analysis, theme) in reach on a phone;
      GitHub still lives in the footer and on every share card. */
   #gh{display:none}
   #export .btn-lbl{display:none}
+  #wrapped-btn .btn-lbl, #reset .btn-lbl{display:none}
+  .topbar .mark{min-width:0}  /* the banner in the report is the phone entry */
   .topbar .ctx .nm{max-width:16ch}
   .topbar{gap:8px}
-  .topbar .acts{gap:4px}
-  .btn{height:32px; padding:0 11px}
+  .topbar .acts{gap:3px}
+  .btn{height:32px; padding:0 10px}
 }
 
 /* =========== LANDING =========== */
@@ -852,8 +855,8 @@ table a:hover{text-decoration:underline}
   text-transform:uppercase; text-wrap:balance; margin-bottom:16px}
 /* Deploy's yellow works as a highlighter, not as text — a gradient-clipped
    headline in #F5D400 sits at ~1.2:1 on the cream and disappears. */
-.lp-h1 .hl{color:var(--ink); padding:0 .08em;
-  background:linear-gradient(180deg,transparent 58%,var(--brand) 58%);
+.lp-h1 .hl{color:#0a0a0a; padding:0 .1em;
+  background:linear-gradient(180deg,transparent 6%,var(--brand) 6%,var(--brand) 96%,transparent 96%);
   -webkit-box-decoration-break:clone; box-decoration-break:clone}
 .lp-lede{font-size:16px; line-height:1.6; color:var(--ink-2); max-width:50ch; text-wrap:balance}
 
@@ -872,6 +875,103 @@ table a:hover{text-decoration:underline}
 
 /* framed report preview — the signature element */
 .lp-preview{position:relative}
+/* Wrapped front door (?for=wrapped, /tzippy/wrapped/) */
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .lp-glow{opacity:.45}}
+:root[data-theme="dark"] .lp-glow{opacity:.45}
+body.aud-wrapped .aud-switch,
+body.aud-wrapped #lp-eyebrow,
+body.aud-wrapped .lp-glow,
+body.aud-wrapped .lp-trust,
+body.aud-wrapped .lp-feats{display:none}
+.wr-only{display:none}
+body.aud-wrapped .wr-only{display:block}
+body.aud-wrapped .wr-chips.wr-only{display:flex}
+body.aud-wrapped .wr-chips span{display:inline-block}
+body.aud-wrapped .wr-chips{justify-content:inherit}
+/* hero: big chunky headline with a tilted sticker */
+body.aud-wrapped .lp-h1{font-size:clamp(46px,7vw,86px); line-height:.92; text-transform:uppercase}
+body.aud-wrapped .lp-h1 .hl{background:#f5d400; color:#0a0a0a; padding:0 .12em; border-radius:6px;
+  display:inline-block; transform:rotate(-2deg)}
+body.aud-wrapped .lp-h1 .stk{display:inline-block; background:#e0457b; color:#fff; padding:.02em .16em .06em;
+  border-radius:10px; transform:rotate(3deg) translateY(.06em); box-shadow:5px 5px 0 #0a0a0a; margin-top:.12em}
+body.aud-wrapped .lp-lede{font-size:18px; max-width:30ch}
+/* award chips: say what's inside without a paragraph */
+.wr-chips{flex-wrap:wrap; gap:9px 8px; margin:22px 0 4px; max-width:520px}
+.wr-chips span{font:700 13px/1 var(--mono); padding:9px 12px; border-radius:99px; color:#0a0a0a;
+  border:2px solid #0a0a0a; box-shadow:3px 3px 0 #0a0a0a; white-space:nowrap}
+.wr-chips span:nth-child(1){background:#f5d400; transform:rotate(-3deg)}
+.wr-chips span:nth-child(2){background:#ff8fb6; transform:rotate(2deg)}
+.wr-chips span:nth-child(3){background:#7fd4a6; transform:rotate(-1deg)}
+.wr-chips span:nth-child(4){background:#8fb8ff; transform:rotate(3deg)}
+.wr-chips span:nth-child(5){background:#ffb35c; transform:rotate(-2deg)}
+.wr-chips span:nth-child(6){background:#c6b2ff; transform:rotate(1deg)}
+/* drop zone: a bright card, not a dashed grey box */
+body.aud-wrapped #drop{background:#f5d400; color:#0a0a0a; border:3px solid #0a0a0a; border-radius:20px;
+  box-shadow:7px 7px 0 #e0457b; transition:transform .15s, box-shadow .15s}
+body.aud-wrapped #drop:hover{transform:translate(-2px,-2px) rotate(-.5deg); box-shadow:10px 10px 0 #e0457b}
+body.aud-wrapped #drop .t1{font:900 26px/1 var(--display); text-transform:uppercase; letter-spacing:.01em}
+body.aud-wrapped #drop .t2,body.aud-wrapped #drop .t3{color:#3a3410}
+body.aud-wrapped #drop .ic{background:#0a0a0a; color:#f5d400}
+body.aud-wrapped #drop .ic::after{display:none}
+body.aud-wrapped .dz-under{color:var(--ink)}
+body.aud-wrapped .dz-under svg{display:none}
+body.aud-wrapped #demo{background:#e0457b; color:#fff; text-decoration:none; padding:11px 18px; border-radius:99px;
+  border:2px solid #0a0a0a; box-shadow:3px 3px 0 #0a0a0a; font-weight:700}
+body.aud-wrapped #demo:hover{color:#fff; transform:translate(-1px,-1px)}
+body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
+/* confetti */
+.wr-confetti{position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+.wr-confetti i{position:absolute; width:14px; height:14px; border-radius:3px; opacity:.9}
+.wr-confetti i:nth-child(3n){border-radius:50%}
+.wr-confetti i:nth-child(4n){width:22px; height:7px}
+@media (prefers-reduced-motion:no-preference){
+  .wr-confetti i{animation:wrBob 5s ease-in-out infinite alternate}
+  .wr-confetti i:nth-child(2n){animation-duration:7s}
+}
+@keyframes wrBob{to{transform:translateY(14px) rotate(40deg)}}
+/* what's inside: colourful tiles under the hero */
+.wr-inside{max-width:1120px; margin:0 auto; padding:56px 24px 30px}
+.wr-inside h2{font:900 clamp(34px,4.6vw,54px)/.95 var(--display); text-transform:uppercase; margin:0 0 22px}
+.wr-inside h2 em{font-style:normal; background:#f5d400; color:#0a0a0a; padding:0 .12em; border-radius:6px}
+.wr-tiles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.wr-tile{border:2px solid #0a0a0a; border-radius:18px; padding:18px 16px 16px; color:#0a0a0a;
+  box-shadow:5px 5px 0 #0a0a0a; min-height:150px; display:flex; flex-direction:column; gap:6px}
+.wr-tile .e{font-size:34px; line-height:1}
+.wr-tile b{font:900 22px/1 var(--display); text-transform:uppercase; margin-top:auto}
+.wr-tile span{font:500 12.5px/1.4 var(--mono)}
+.wr-tile:nth-child(1){background:#f5d400; transform:rotate(-1.5deg)}
+.wr-tile:nth-child(2){background:#ff8fb6; transform:rotate(1deg)}
+.wr-tile:nth-child(3){background:#8fb8ff; transform:rotate(-.5deg)}
+.wr-tile:nth-child(4){background:#7fd4a6; transform:rotate(1.5deg)}
+.wr-tile:nth-child(5){background:#ffb35c; transform:rotate(.5deg)}
+.wr-tile:nth-child(6){background:#c6b2ff; transform:rotate(-1deg)}
+.wr-tile:nth-child(7){background:#e0457b; color:#fff; transform:rotate(1deg)}
+.wr-tile:nth-child(8){background:#f4edd7; transform:rotate(-1.5deg)}
+@media (max-width:820px){.wr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.wr-confetti i:nth-child(3),.wr-confetti i:nth-child(4),.wr-confetti i:nth-child(5),
+  .wr-confetti i:nth-child(8),.wr-confetti i:nth-child(10),.wr-confetti i:nth-child(12){display:none}}
+@media (max-width:560px){.wr-chips span{font-size:12px; padding:8px 10px} body.aud-wrapped #drop .t1{font-size:22px}}
+.wrl{position:relative; height:440px; display:flex; align-items:center; justify-content:center}
+.wrl-card{position:absolute; width:216px; aspect-ratio:9/16; border-radius:18px; padding:46px 18px 18px;
+  display:flex; flex-direction:column; justify-content:center; gap:8px; box-shadow:0 24px 60px rgba(0,0,0,.35);
+  font-family:var(--mono); overflow:hidden}
+.wrl-card .bars{position:absolute; top:10px; left:10px; right:10px; display:flex; gap:3px}
+.wrl-card .bars i{flex:1; height:2px; border-radius:2px; background:currentColor; opacity:.3}
+.wrl-card .bars i.on{opacity:1}
+.wrl-card .mk{position:absolute; top:22px; left:14px; font:900 10px/1 var(--display); letter-spacing:.16em; opacity:.75}
+.wrl-card .ey{font:600 9px/1.3 var(--mono); letter-spacing:.14em; text-transform:uppercase}
+.wrl-card .big{font:900 64px/.9 var(--display); letter-spacing:-.02em}
+.wrl-card .h{font:900 24px/1 var(--display); text-transform:uppercase}
+.wrl-card .p{font-size:10.5px; line-height:1.45}
+.wrl-a{background:#f5d400; color:#0a0a0a; transform:rotate(-4deg) translateX(-62px); z-index:2}
+.wrl-b{background:#b4436b; color:#fff; transform:rotate(6deg) translateX(78px) translateY(14px); z-index:1}
+.wrl-b .big{color:#f5d400; font-size:40px}
+.wrl-b .aw{display:flex; gap:8px; align-items:center; background:rgba(255,255,255,.14); border-radius:10px; padding:8px}
+.wrl-b .aw b{display:block; font:900 16px/1 var(--display); color:#f5d400; text-transform:uppercase}
+.wrl-b .aw span{font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.85}
+.wrl-tag{position:absolute; bottom:6px; left:50%; transform:translateX(-50%); z-index:3; white-space:nowrap;
+  font:600 11px/1 var(--mono); background:#0a0a0a; color:#f5d400; padding:8px 12px; border-radius:99px}
+@media (max-width:560px){.wrl{height:380px} .wrl-card{width:180px} .wrl-a{transform:rotate(-4deg) translateX(-48px)} .wrl-b{transform:rotate(6deg) translateX(56px) translateY(14px)}}
 .lp-preview::before{content:""; position:absolute; inset:-26px -18px; z-index:0; border-radius:24px;
   background:radial-gradient(closest-side, color-mix(in srgb,var(--brand) 14%,transparent), transparent)}
 .lp-win{position:relative; z-index:1; background:var(--panel); border:1px solid var(--line-2);
@@ -1000,6 +1100,116 @@ table a:hover{text-decoration:underline}
 .cta-ig:hover{color:var(--primary)}
 @media (max-width:640px){.cta-deploy{padding:22px} .cta-actions{width:100%}
   .cta-btn{width:100%; text-align:center} .cta-ig{align-self:flex-start}}
+
+/* ===============================================================
+   WRAPPED — the year-in-review story. Full-screen, tap through,
+   9:16 frame on desktop. Everything is computed in the browser from
+   the chat already on screen; nothing here leaves the page.
+   =============================================================== */
+.wr-promo{display:flex; align-items:center; gap:18px; margin:0 0 22px; padding:18px 22px;
+  background:#0a0a0a; color:#f5d400; border-radius:var(--r); cursor:pointer; border:0;
+  width:100%; text-align:left; font:inherit}
+.wr-promo:hover{background:#1c1c1c}
+.wr-promo .wp-y{font:900 44px/1 var(--display); letter-spacing:.01em}
+.wr-promo .wp-t{flex:1}
+.wr-promo .wp-t b{display:block; font:800 22px/1.1 var(--display); letter-spacing:.04em; text-transform:uppercase; color:#fff}
+.wr-promo .wp-t span{font-size:13px; color:#cfc6a6}
+.wr-promo .wp-go{font:900 15px/1 var(--display); letter-spacing:.12em; text-transform:uppercase;
+  background:#f5d400; color:#0a0a0a; padding:12px 18px; border-radius:999px; white-space:nowrap}
+@media (max-width:640px){.wr-promo .wp-y{font-size:34px} .wr-promo .wp-go{display:none}}
+#wrapped-btn{background:#0a0a0a; color:#f5d400; border-color:#0a0a0a}
+#wrapped-btn:hover{background:#2b2b2b}
+
+.wr{position:fixed; inset:0; z-index:200; background:rgba(8,8,6,.92); display:none;
+  align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent}
+.wr.on{display:flex}
+.wr-frame{position:relative; width:min(100vw, calc(100dvh * 9 / 16)); height:min(100dvh, calc(100vw * 16 / 9));
+  max-height:100dvh; overflow:hidden; background:#111; user-select:none; -webkit-user-select:none}
+@media (max-width:699px){.wr{background:#000} .wr-frame{width:100vw; height:100dvh}}
+@media (min-width:700px){.wr-frame{height:min(94dvh, 900px); width:calc(min(94dvh, 900px) * 9 / 16); border-radius:18px}}
+.wr-bars{position:absolute; top:12px; left:12px; right:12px; display:flex; gap:4px; z-index:5}
+.wr-bars i{flex:1; height:3px; border-radius:2px; background:color-mix(in srgb, currentColor 28%, transparent); overflow:hidden}
+.wr-bars i b{display:block; height:100%; width:0; background:currentColor}
+.wr-bars i.done b{width:100%}
+.wr-x{position:absolute; top:24px; right:12px; z-index:6; background:none; border:0; color:currentColor;
+  font:400 30px/1 var(--sans); width:44px; height:44px; cursor:pointer; opacity:.85}
+.wr-mark{position:absolute; top:30px; left:18px; z-index:5; font:900 15px/1 var(--display);
+  letter-spacing:.16em; color:currentColor; opacity:.75; pointer-events:none}
+.wr-nav{position:absolute; top:0; bottom:0; z-index:3; border:0; background:none; padding:0; cursor:pointer}
+.wr-nav:focus,.wr-nav:focus-visible{outline:none}
+.wr-nav.prev{left:0; width:33%} .wr-nav.next{right:0; width:67%}
+
+.wr-s{position:absolute; inset:0; padding:84px 28px 40px; display:none; flex-direction:column;
+  justify-content:center; gap:14px; --bg:#f5d400; --fg:#0a0a0a; --ac:#0a0a0a;
+  background:var(--bg); color:var(--fg)}
+.wr-s.on{display:flex}
+.wr-s.t-ink{--bg:#0a0a0a; --fg:#f4edd7; --ac:#f5d400}
+.wr-s.t-cream{--bg:#f4edd7; --fg:#111; --ac:#b4436b}
+.wr-s.t-yellow{--bg:#f5d400; --fg:#0a0a0a; --ac:#0a0a0a}
+.wr-s.t-pink{--bg:#b4436b; --fg:#fff4f7; --ac:#f5d400}
+.wr-s.t-green{--bg:#1f6f4a; --fg:#eefbf3; --ac:#f5d400}
+.wr-s.t-blue{--bg:#2e5fa3; --fg:#eef4ff; --ac:#f5d400}
+.wr-s.t-orange{--bg:#c2410c; --fg:#fff5ee; --ac:#0a0a0a}
+.wr-s.t-purple{--bg:#6d4aa8; --fg:#f6f0ff; --ac:#f5d400}
+
+.wr-s > *{opacity:0; transform:translateY(18px)}
+.wr-s.on > *{animation:wrIn .55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--d,0) * 1s)}
+@keyframes wrIn{to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){.wr-s.on > *{animation:none; opacity:1; transform:none}}
+
+.wr-eye{font:700 13px/1.3 var(--mono); letter-spacing:.14em; text-transform:uppercase; opacity:.8}
+.wr-h{font:900 clamp(34px, 9.5vw, 54px)/.95 var(--display); letter-spacing:.005em; text-transform:uppercase; margin:0}
+.wr-big{font:900 clamp(78px, 26vw, 150px)/.86 var(--display); letter-spacing:-.01em; color:var(--ac)}
+.wr-mid{font:900 clamp(44px, 13vw, 76px)/.92 var(--display); color:var(--ac); word-break:break-word}
+.wr-p{font:500 16px/1.45 var(--sans); margin:0; opacity:.92}
+.wr-p b{color:var(--ac); font-weight:700}
+.wr-q{font:500 17px/1.45 var(--sans); margin:0; padding:16px 18px; border-radius:14px;
+  background:rgba(255,255,255,.14); border-left:4px solid var(--ac)}
+.t-yellow .wr-q,.t-cream .wr-q{background:rgba(0,0,0,.07)}
+.wr-q small{display:block; margin-top:8px; font-size:12px; opacity:.75}
+.wr-emo{font-size:clamp(46px, 14vw, 72px); line-height:1.1; letter-spacing:.06em}
+
+.wr-chart{display:flex; align-items:flex-end; gap:4px; height:150px; margin-top:6px}
+.wr-chart i{flex:1; background:currentColor; opacity:.3; border-radius:3px 3px 0 0; min-height:3px;
+  transform-origin:bottom; animation:wrBar .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.25s + var(--i) * .03s)}
+.wr-chart i.hi{opacity:1; background:var(--ac)}
+@keyframes wrBar{from{transform:scaleY(0)}}
+.wr-axis{display:flex; justify-content:space-between; font:500 11px/1 var(--mono); opacity:.7}
+
+.wr-rank{display:flex; flex-direction:column; gap:9px; margin-top:4px}
+.wr-rank div{display:grid; grid-template-columns:26px 1fr auto; gap:10px; align-items:center;
+  font:600 16px/1.2 var(--sans)}
+.wr-rank div em{font:900 22px/1 var(--display); font-style:normal; opacity:.6}
+.wr-rank div span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.wr-rank div:first-child{font-size:20px} .wr-rank div:first-child em{opacity:1; color:var(--ac)}
+
+.wr-award{padding:14px 16px; border-radius:14px; background:rgba(255,255,255,.13); display:grid;
+  grid-template-columns:44px 1fr; gap:2px 12px; align-items:center}
+.t-yellow .wr-award,.t-cream .wr-award{background:rgba(0,0,0,.07)}
+.wr-award .ai{grid-row:span 3; font-size:36px; text-align:center}
+.wr-award .at{font:700 12px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; opacity:.8}
+.wr-award .an{font:900 30px/1 var(--display); color:var(--ac); text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.wr-award .ad{font:500 13px/1.3 var(--sans); opacity:.85}
+
+.wr-vs{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.wr-vs div{padding:14px; border-radius:14px; background:rgba(255,255,255,.13)}
+.t-yellow .wr-vs div,.t-cream .wr-vs div{background:rgba(0,0,0,.07)}
+.wr-vs b{display:block; font:900 44px/1 var(--display); color:var(--ac)}
+.wr-vs span{font:600 14px/1.3 var(--sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block}
+
+.wr-s.wr-end{justify-content:flex-start; padding-top:72px; gap:12px; overflow-y:auto}
+.wr-end canvas{width:100%; height:auto; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,.45); position:relative; z-index:4}
+.wr-acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; position:relative; z-index:4}
+.wr-acts button,.wr-acts select{font:800 15px/1 var(--display); letter-spacing:.1em; text-transform:uppercase;
+  padding:13px 10px; border-radius:999px; border:2px solid var(--fg); background:transparent; color:var(--fg); cursor:pointer}
+.wr-acts button.pri{background:var(--ac); border-color:var(--ac); color:var(--bg)}
+.wr-acts .full{grid-column:1 / -1}
+.wr-acts select{appearance:none; -webkit-appearance:none; text-align:center; background:var(--fg); color:var(--bg)}
+.wr-acts select option{color:#111; background:#fff}
+.wr-small{font:500 12px/1.4 var(--sans); opacity:.75; margin:0; position:relative; z-index:4}
+.wr-small a{color:inherit}
+.wr-frame.at-end .wr-nav.next{display:none}
+.wr-frame.at-end .wr-nav.prev{width:36px}
 </style>
 
 
@@ -1024,6 +1234,10 @@ table a:hover{text-decoration:underline}
 
   <span class="sp"></span>
   <div class="acts">
+    <button class="btn btn-ghost" id="wrapped-btn" hidden>
+      <span aria-hidden="true">✨</span>
+      <span class="btn-lbl">Wrapped</span>
+    </button>
     <button class="btn btn-ghost" id="export" hidden>
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1039,7 +1253,7 @@ table a:hover{text-decoration:underline}
       </svg>
       Share
     </button>
-    <button class="btn btn-bare" id="reset" hidden>New analysis</button>
+    <button class="btn btn-bare" id="reset" hidden>New<span class="btn-lbl"> analysis</span></button>
     <a class="btn btn-bare" id="gh" href="https://github.com/myrondoesnotcode/whatsapp"
        target="_blank" rel="noopener noreferrer">GitHub</a>
     <button class="btn btn-ghost" id="theme">Dark</button>
@@ -1051,6 +1265,14 @@ table a:hover{text-decoration:underline}
 <div id="intake">
   <div class="lp-hero-wrap">
     <div class="lp-glow" aria-hidden="true"></div>
+    <div class="wr-confetti wr-only" aria-hidden="true">
+      <i style="left:4%;top:12%;background:#f5d400"></i><i style="left:12%;top:70%;background:#e0457b"></i>
+      <i style="left:46%;top:6%;background:#8fb8ff"></i><i style="left:30%;top:88%;background:#7fd4a6"></i>
+      <i style="left:58%;top:52%;background:#ffb35c"></i><i style="left:88%;top:8%;background:#ff8fb6"></i>
+      <i style="left:94%;top:62%;background:#f5d400"></i><i style="left:70%;top:92%;background:#c6b2ff"></i>
+      <i style="left:2%;top:42%;background:#8fb8ff"></i><i style="left:52%;top:28%;background:#e0457b"></i>
+      <i style="left:80%;top:36%;background:#7fd4a6"></i><i style="left:22%;top:4%;background:#ffb35c"></i>
+    </div>
     <div class="lp-hero">
       <div class="lp-cta">
         <div class="aud-switch" role="tablist" aria-label="What kind of group?">
@@ -1064,6 +1286,10 @@ table a:hover{text-decoration:underline}
           shared, the tools people actually use, who's building what, and the
           questions that never got answered.
         </p>
+        <div class="wr-chips wr-only" aria-label="What's in it">
+          <span>🌟 Main character</span><span>🦉 Night owl</span><span>👻 Left on read</span>
+          <span>📅 Busiest day</span><span>💬 Word of the year</span><span>😂 Biggest laugher</span>
+        </div>
 
         <div class="dz-wrap">
           <button id="drop" aria-describedby="dzhint">
@@ -1269,6 +1495,20 @@ table a:hover{text-decoration:underline}
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="wr-inside wr-only">
+    <h2>Everyone gets an <em>award</em>.</h2>
+    <div class="wr-tiles">
+      <div class="wr-tile"><div class="e">🌟</div><b>Main character</b><span>Sent the most. Not even close.</span></div>
+      <div class="wr-tile"><div class="e">🦉</div><b>Night owl</b><span>Still typing at 2am.</span></div>
+      <div class="wr-tile"><div class="e">👻</div><b>Left on read</b><span>Saw it. Said nothing.</span></div>
+      <div class="wr-tile"><div class="e">⚡</div><b>Fastest replier</b><span>Answers before you hit send.</span></div>
+      <div class="wr-tile"><div class="e">😂</div><b>Biggest laugher</b><span>Most "hahaha" per message.</span></div>
+      <div class="wr-tile"><div class="e">🔥</div><b>Chat reviver</b><span>Brings the dead chat back.</span></div>
+      <div class="wr-tile"><div class="e">📸</div><b>Paparazzi</b><span>The group's photographer.</span></div>
+      <div class="wr-tile"><div class="e">📅</div><b>Busiest day</b><span>And what kicked it off.</span></div>
     </div>
   </div>
 
@@ -1637,6 +1877,21 @@ const MEDIA=[
   [/\.(pdf|docx?|xlsx?|pptx?|csv|zip)\b/i,"document"],[/\.vcf\b/i,"contact"],
 ];
 const ATTACH=[/<attached:\s*([^>]+)>/i,/(\S+)\s*\((?:file|document) attached\)/i];
+// WhatsApp notices that a 1:1 export stamps with the contact's name ("Ravid: Messages and
+// calls are end-to-end encrypted…"). Matched against the whole body, so a real message that
+// merely mentions encryption is not caught.
+const SENDER_SYS=[
+  /^messages and calls are end-to-end encrypted\b/i,
+  /^messages to this (group|chat) are now secured with end-to-end encryption\b/i,
+  /^ההודעות והשיחות מוצפנות מקצה לקצה/,
+  /^this (chat|business) (is with|uses) /i,
+  /^your security code with .{1,60} changed\b/i,
+  /^(you )?turned (on|off) disappearing messages\b/i,
+  /^disappearing messages (were|are) turned (on|off)\b/i,
+  /^you (blocked|unblocked) this contact\b/i,
+  /^waiting for this message\b/i,
+  /^(missed )?(voice|video) call(, .*)?$/i,
+];
 const DELETED=/(this message was deleted|you deleted this message)/i;
 const EDITED=/<\s*this message was edited\s*>/i;
 const SYSPAT=[
@@ -1727,6 +1982,10 @@ function parseChat(raw,sourceName){
     const [sender,bodyRaw]=splitSender(rest);
     if(sender===null||(bodyRaw===""&&SYSPAT.some(p=>p.test(rest)))){
       cur={ts,sender:null,text:rest,kind:"system",media:null,edited:false};
+      continue;
+    }
+    if(SENDER_SYS.some(p=>p.test(bodyRaw.trim()))){
+      cur={ts,sender:null,text:bodyRaw,kind:"system",media:null,edited:false};
       continue;
     }
     let body=bodyRaw;
@@ -2872,6 +3131,19 @@ const FRIENDS_PREVIEW=
  '<div class="lp-mbar"><span class="mk">Noa → Yael</span><span class="mf" style="width:48%"></span></div>'+
  '</div></div>';
 
+const WRAPPED_PREVIEW=
+ '<div class="wrl">'+
+ '<div class="wrl-card wrl-b"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="mk">TZIPPY</div>'+
+ '<div class="ey">The 2026 awards</div>'+
+ '<div class="aw"><div style="font-size:22px">🌟</div><div><span>Main character</span><b>Maya</b></div></div>'+
+ '<div class="aw"><div style="font-size:22px">🦉</div><div><span>Night owl</span><b>Tom</b></div></div>'+
+ '<div class="aw"><div style="font-size:22px">👻</div><div><span>Left on read</span><b>Roni</b></div></div></div>'+
+ '<div class="wrl-card wrl-a"><div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="mk">TZIPPY</div>'+
+ '<div class="ey">The group chat</div><div class="big">2026</div><div class="h">Wrapped ✨</div>'+
+ '<div class="p">Your busiest day, your word of the year, who texts first, and a card for everyone.</div></div>'+
+ '<div class="wrl-tag">🔒 Nothing leaves your phone</div>'+
+ '</div>';
+
 const LANDING={
   builders:{
     h1:'Understand what your <span class="hl">community</span> is really building.',
@@ -2889,6 +3161,17 @@ const LANDING={
     feat:{h:'Built for group chats.', p:'Group dynamics, plans, inside jokes — every panel below is a real slice of the output, not a promise of one.'},
     preview:FRIENDS_PREVIEW,
   },
+  wrapped:{
+    h1:'Your <span class="hl">group chat</span><br><span class="stk">Wrapped ✨</span>',
+    lede:'Your 2026 in WhatsApp, as a story you tap through.',
+    primary:{lens:'social', label:'&#9654; Play a demo'},
+    secondary:{lens:'social', label:'or see everything Tzippy finds &rarr;'},
+    feat:{h:'And the full report underneath.', p:'Wrapped is the highlight reel. Every chart, person and inside joke is in the report behind it.'},
+    preview:WRAPPED_PREVIEW,
+    eyebrow:'Wrapped 2026 · runs in your browser, nothing uploaded',
+    drop:['Drop your chat here','WhatsApp › the chat › Export chat','.txt or .zip'],
+    under:'🔒 Stays on your phone. Nothing is uploaded.',
+  },
 };
 let AUDIENCE="builders";
 function sampleFor(lens){ return lens==="social"?makeSocialSample():makeSample(); }
@@ -2901,6 +3184,11 @@ function setAudience(mode,updateUrl){
   $("#lp-preview").innerHTML=A.preview;
   $("#feat-h2").textContent=A.feat.h;
   $("#feat-p").textContent=A.feat.p;
+  const eb=$("#lp-eyebrow"); if(eb){ if(!eb.dataset.def) eb.dataset.def=eb.innerHTML; eb.innerHTML=A.eyebrow?'<i></i>'+esc(A.eyebrow):eb.dataset.def; }
+  document.body.classList.toggle("aud-wrapped",mode==="wrapped");
+  [["#drop .t1",0],["#drop .t2",1],["#drop .t3",2]].forEach(([q,i])=>{ const el=$(q); if(!el) return;
+    if(el.dataset.def==null) el.dataset.def=el.textContent; el.textContent=A.drop?A.drop[i]:el.dataset.def; });
+  const un=$(".lp-hero .dz-under span"); if(un){ if(un.dataset.def==null) un.dataset.def=un.textContent; un.textContent=A.under||un.dataset.def; }
   const pri=$("#demo"), sec=$("#demo-social");
   pri.innerHTML=A.primary.label; pri.dataset.lens=A.primary.lens;
   sec.innerHTML=A.secondary.label; sec.dataset.lens=A.secondary.lens;
@@ -2926,7 +3214,7 @@ $("#demo-social").addEventListener("click",()=>{const l=$("#demo-social").datase
 (function(){
   const p=new URLSearchParams(location.search).get("for");
   const h=location.hash.replace("#","");
-  const mode=(p==="friends"||h==="friends")?"friends":"builders";
+  const mode=(p==="wrapped"||h==="wrapped")?"wrapped":(p==="friends"||h==="friends")?"friends":"builders";
   setAudience(mode,false);
   tzTrack("land-"+mode);
 })();
@@ -3034,7 +3322,7 @@ function makeSocialSample(){
     "sounds good","see you there","🔥","noooo","yasss","done","🙌","okay perfect","agreed"];
   const fill=s=>s.replace("{l}",pick(LINK));
   const out=["‎[03/01/2025, 09:12:03] ‎Messages and calls are end-to-end encrypted."];
-  let d=new Date(2025,0,3,9,20);
+  let d=new Date(2026,0,3,9,20);
   for(let i=0;i<2400;i++){
     d=new Date(d.getTime()+(rnd()<0.16?(4+rnd()*24)*3600000:(1+rnd()*40)*60000));
     // Tom is the night owl; nudge some of his messages into the small hours.
@@ -4020,6 +4308,553 @@ routeShareLink();
     },{threshold:.4});
     bo.observe(band);
   }
+})();
+</script>
+
+<script>
+/* ===============================================================
+   12. WRAPPED — the year in review, as a tap-through story.
+   Reuses the analyzer (computeStats, socialInsights, textStats) on
+   the messages from one calendar year, adds a handful of year-only
+   stats, then plays them as slides. Runs entirely in the page; the
+   only thing that can leave it is an image the user chooses to share.
+   =============================================================== */
+const WR_MIN=30;                      // fewer messages than this in a year = not worth wrapping
+const WR_SLIDE_MS=6500;
+const WR_LAUGH=/\bl+o+l+\b|\blmf?ao+\b|\brofl\b|\bha(?:ha)+h?\b|ח{3,}|😂|🤣|💀|😭/i;
+// Hebrew function words, so "word of the year" isn't "של".
+const WR_STOP_HE=new Set(("של את על לא זה גם אני אתה את הוא היא אנחנו אתם הם הן יש אין מה מי איך למה כי אם או אבל רק עוד כבר עם בלי לי לך לו לה לנו להם שלי שלך שלו שלה שלנו זה זאת זו אז פה שם כל כמו היה היתה יהיה הייתי טוב כן נו אוקי סבבה בסדר יאללה אחי וואו ממש מאוד קצת הרבה עכשיו היום מחר אתמול אחרי לפני בבקשה תודה רגע איפה מתי כמה שזה שאני שהוא").split(" "));
+const WR_STOP_EXTRA=new Set(("who's anyone someone everyone anything something lol lmao lmfao haha hahaha hahahaha rofl omg yeah yes yep yup nope okay ok sure thanks thank please gonna wanna gotta just like really also still even much very well good great nice cool right know think want need going get got see one would could should don't didn't can't i'm it's that's what's there's let's you're they're we're i'll i've i'd you'll message deleted omitted attached image video audio sticker media edited null").split(" "));
+
+const wrHour=h=>(h%12||12)+(h<12?"am":"pm");
+const WR_DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const WR_MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const wrFirst=n=>String(n).split(/\s+/)[0];
+function wrMedian(a){ if(!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[s.length>>1]; }
+function wrDur(min){
+  if(min<1) return Math.max(1,Math.round(min*60))+" sec";
+  if(min<60) return Math.round(min)+" min";
+  const h=min/60; if(h<48) return (Math.round(h*10)/10)+" hours";
+  return Math.round(h/24)+" days";
+}
+function wrGroupName(){
+  const n=(CURRENT&&CURRENT.name||"").replace(/\s*\(demo(?: data)?\)\s*$/i,"").trim();
+  return n||"Your chat";
+}
+
+// Which year to wrap: this one if it has enough messages, else the latest year that does.
+function wrYear(chat){
+  const cnt=new Map();
+  for(const m of chat.people){const y=m.ts.getFullYear(); cnt.set(y,(cnt.get(y)||0)+1)}
+  const now=new Date().getFullYear();
+  if((cnt.get(now)||0)>=WR_MIN) return now;
+  const ys=[...cnt.keys()].sort((a,b)=>b-a);
+  for(const y of ys) if(cnt.get(y)>=WR_MIN) return y;
+  return null;
+}
+
+function computeWrapped(chat){
+  const year=wrYear(chat); if(year===null) return null;
+  const messages=chat.messages.filter(m=>m.ts.getFullYear()===year);
+  const people=messages.filter(m=>m.sender&&m.kind!=="system");
+  if(people.length<WR_MIN) return null;
+  const tally=new Map(); for(const m of people) tally.set(m.sender,(tally.get(m.sender)||0)+1);
+  const participants=[...tally.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+  const sub={messages,people,participants,warnings:[],sourceName:chat.sourceName,order:chat.order};
+  const S=computeStats(sub,[]);
+  const Q=extractQuestions(sub);
+  const soc=socialInsights(sub,Q);
+  const T=textStats(sub);
+  const P=people, O=S.overview;
+
+  // Per-person extras: replies (who they answer, how fast), hours, laughs, words.
+  const X=new Map(S.people.map(p=>[p.name,{gaps:[],to:new Map(),hours:new Array(24).fill(0),
+    early:0,laughs:0,words:new Map()}]));
+  const WORD=/[\p{L}][\p{L}'’-]+/gu;
+  const nameBits=new Set(participants.flatMap(n=>n.toLowerCase().split(/\s+/)));
+  const groupWords=new Map();
+  let laughs=0;
+  for(let i=0;i<P.length;i++){
+    const m=P[i], x=X.get(m.sender); if(!x) continue;
+    const h=m.ts.getHours(); x.hours[h]++; if(h>=5&&h<9) x.early++;
+    if(i>0&&P[i-1].sender!==m.sender){
+      const gap=(m.ts-P[i-1].ts)/60000;
+      if(gap<=60){ x.gaps.push(gap); x.to.set(P[i-1].sender,(x.to.get(P[i-1].sender)||0)+1); }
+    }
+    if(m.kind!=="text") continue;
+    if(WR_LAUGH.test(m.text)){ laughs++; x.laughs++; }
+    const body=m.text.replace(URLRE," ").toLowerCase();
+    for(let w of (body.match(WORD)||[])){
+      w=w.replace(/^['’-]+|['’-]+$/g,"");
+      if(w.length<3||STOP.has(w)||WR_STOP_HE.has(w)||WR_STOP_EXTRA.has(w)||nameBits.has(w)) continue;
+      if(/^(ha)+h?$|^ח+$|^(lo)+l$/.test(w)) continue;
+      groupWords.set(w,(groupWords.get(w)||0)+1);
+      x.words.set(w,(x.words.get(w)||0)+1);
+    }
+  }
+  const topOf=m=>{let b=null;for(const [k,v] of m) if(!b||v>b[1]) b=[k,v]; return b;};
+
+  const byName=new Map(S.people.map(p=>[p.name,p]));
+  const persons=S.people.map((p,i)=>{
+    const x=X.get(p.name);
+    const peakH=x.hours.indexOf(Math.max(...x.hours));
+    const bff=topOf(x.to);
+    return {name:p.name, rank:i+1, msgs:p.msgs, share:Math.round(1000*p.msgs/O.total)/10,
+      words:p.words, emoji:p.emoji, sig:p.sig, media:p.media, started:p.started,
+      questions:p.questions, avgWords:p.avgWords, days:p.days.size,
+      peakH, replyMed:x.gaps.length>=8?wrMedian(x.gaps):null, replies:x.gaps.length,
+      early:p.msgs?x.early/p.msgs:0, laughs:x.laughs,
+      bff:bff?{name:bff[0],n:bff[1]}:null, word:topOf(x.words), awards:[]};
+  });
+  const pBy=new Map(persons.map(p=>[p.name,p]));
+
+  // Awards: one winner per title, each from an exact count.
+  const minMsgs=Math.min(MIN_MSGS,Math.max(5,Math.round(O.total*0.03)));
+  const eligible=persons.filter(p=>p.msgs>=minMsgs);
+  const best=(list,fn,lowest)=>{let b=null;for(const p of list){const v=fn(p); if(v===null||v===undefined||(!lowest&&v<=0)) continue;
+    if(!b||(lowest?v<b.v:v>b.v)) b={p,v};} return b;};
+  const awards=[];
+  const add=(icon,title,name,detail,blurb)=>{ if(!name) return; awards.push({icon,title,name,detail,blurb}); const p=pBy.get(name); if(p) p.awards.push({icon,title,detail}); };
+  const two=participants.length===2;
+  let a;
+  if((a=best(persons,p=>p.msgs))) add("🎭","Main Character",a.p.name,nf(a.v)+" messages",two?"Carried the chat this year.":"The chat orbits around them.");
+  if(soc.nightOwls.length) add("🦉","Night Owl",soc.nightOwls[0][0],soc.nightOwls[0][1]+"% after midnight","Does their best texting at 2am.");
+  if((a=best(eligible,p=>p.early>=0.05?p.early:0))) add("🌅","Early Bird",a.p.name,Math.round(a.v*100)+"% before 9am","Up before everyone. Texting about it.");
+  if((a=best(persons.filter(p=>p.replyMed!==null),p=>p.replyMed,true))) add("⚡","Fastest Replier",a.p.name,"usually "+wrDur(a.v),"Phone permanently in hand.");
+  if(soc.getsLove.length) add("🥰","Most Loved",soc.getsLove[0][0],nf(soc.getsLove[0][1])+" laughs & ❤️ back","Gets the biggest reactions.");
+  if((a=best(persons,p=>p.laughs))) add("😂","Biggest Laugher",a.p.name,nf(a.v)+" laughs sent","The best audience in the group.");
+  if(soc.revivers.length) add("🔥","Chat Reviver",soc.revivers[0][0],nf(soc.revivers[0][1])+" wake-ups","Brings the chat back from the dead.");
+  if((a=best(persons,p=>p.started))) add("🎬","Conversation Starter",a.p.name,nf(a.v)+" conversations started","Always the first message.");
+  if(soc.monologuers.length) add("🗣️","Monologue Master",soc.monologuers[0][0],nf(soc.monologuers[0][1])+" messages in a row","Doesn't need anyone to reply.");
+  if((a=best(eligible,p=>p.emoji))) add("🤩","Emoji Lord",a.p.name,nf(a.v)+" emojis",(a.p.sig||"")+" on repeat.");
+  if((a=best(persons,p=>p.media))) add("📸","Paparazzi",a.p.name,nf(a.v)+" photos & clips","Documents everything.");
+  if((a=best(eligible,p=>p.avgWords>=8?p.avgWords:0))) add("📝","The Essayist",a.p.name,a.v+" words per message","Writes paragraphs. Every time.");
+  if(soc.unanswered.length) add("👻","Left on Read",soc.unanswered[0][0],nf(soc.unanswered[0][1])+" questions ignored","Asked. Nobody answered.");
+
+  // Story order: the most tag-worthy titles first. The story shows nine; everyone keeps theirs.
+  const ORDER=["Main Character","Night Owl","Most Loved","Left on Read","Fastest Replier","Chat Reviver",
+    "Conversation Starter","Biggest Laugher","Emoji Lord","Monologue Master","Paparazzi","Early Bird","The Essayist"];
+  awards.sort((x,y)=>ORDER.indexOf(x.title)-ORDER.indexOf(y.title));
+
+  // Group-level year stats.
+  const hours=new Array(24).fill(0), wd=new Array(7).fill(0);
+  for(let d=0;d<7;d++) for(let h=0;h<24;h++){ hours[h]+=S.heat[d][h]; wd[d]+=S.heat[d][h]; }
+  const peakH=hours.indexOf(Math.max(...hours)), peakD=wd.indexOf(Math.max(...wd));
+  const months=new Array(12).fill(0);
+  for(const [k,v] of S.monthly){ const mo=+k.split("-")[1]-1; months[mo]=v; }
+  const lastMonth=P[P.length-1].ts.getMonth(), firstMonth=P[0].ts.getMonth();
+  let peakM=0, quietM=null;
+  for(let i=0;i<12;i++){ if(months[i]>months[peakM]) peakM=i; }
+  for(let i=firstMonth;i<=lastMonth;i++){ if(quietM===null||months[i]<months[quietM]) quietM=i; }
+
+  let streak=0, run=0, streakEnd=null;
+  for(const [k,v] of S.tl){ if(v>0){ run++; if(run>streak){streak=run; streakEnd=k;} } else run=0; }
+  let silence=0, silenceEnd=null;
+  for(let i=1;i<P.length;i++){ const g=P[i].ts-P[i-1].ts; if(g>silence){silence=g; silenceEnd=P[i];} }
+
+  const busyKey=O.busiest[0];
+  const spark=S.peaks.find(([m])=>dayKey(m.ts)===busyKey);
+  let sparkMsg=spark?spark[0]:null;
+  if(!sparkMsg){ sparkMsg=P.find(m=>dayKey(m.ts)===busyKey&&m.kind==="text"&&m.text.length>=12)||null; }
+
+  // First real message of the year: written text, not a photo or a WhatsApp notice.
+  const first=P.find(m=>m.kind==="text"&&m.text.trim().length>=2)||P[0];
+  const word=topOf(groupWords);
+  // Who answers whom: strongest two-way pair, and the most lopsided one.
+  const duo=soc.reciprocity.length?soc.reciprocity[0]:null;
+  const chase=soc.oneSided.length?soc.oneSided[0]:null;
+
+  return {year, name:wrGroupName(), two, O, S, T, persons, awards, laughs, word,
+    peakH, peakD, hours, months, peakM, quietM, firstMonth, lastMonth,
+    streak, streakEnd, silence, silenceEnd, busyKey, sparkMsg, first, duo, chase,
+    topEmoji:T.emoji.slice(0,5).map(e=>e[0])};
+}
+
+/* ---------------- slides ---------------- */
+// Each slide: {t: theme, h: html}. Children animate in with --d (seconds).
+const wrS=(t,h,cls)=>({t,h,cls:cls||""});
+const D_=(d)=>' style="--d:'+d+'"';
+function wrSnippet(m){
+  if(!m||m.kind!=="text") return "";
+  const t=m.text.replace(/\s+/g," ").trim();
+  return t.length>140?t.slice(0,137)+"…":t;
+}
+
+function wrGroupSlides(W){
+  const s=[], O=W.O, yr=W.year;
+  s.push(wrS("t-ink",
+    '<div class="wr-eye"'+D_(0)+'>'+esc(W.name)+'</div>'+
+    '<div class="wr-big"'+D_(.15)+'>'+yr+'</div>'+
+    '<h2 class="wr-h"'+D_(.35)+'>Wrapped ✨</h2>'+
+    '<p class="wr-p"'+D_(.6)+'>'+(W.two?"Your year together, in messages.":"Your group chat\'s year, in messages.")+' Tap to start →</p>'));
+  const perDay=Math.max(1,Math.round(O.total/Math.max(1,O.span)));
+  s.push(wrS("t-yellow",
+    '<div class="wr-eye"'+D_(0)+'>In '+yr+(W.two?' you two':' this chat')+' sent</div>'+
+    '<div class="wr-big" data-count="'+O.total+'"'+D_(.15)+'>'+nf(O.total)+'</div>'+
+    '<h2 class="wr-h"'+D_(.3)+'>messages</h2>'+
+    '<p class="wr-p"'+D_(.55)+'>That\'s about <b>'+nf(perDay)+' a day</b>, '+nf(O.words)+' words, and '+nf(O.media)+' photos, videos & voice notes.</p>'+
+    '<p class="wr-p"'+D_(.75)+'>You talked on <b>'+nf(O.activeDays)+'</b> of '+nf(O.span)+' days.</p>'));
+  const f=W.first;
+  s.push(wrS("t-blue",
+    '<div class="wr-eye"'+D_(0)+'>First message of '+yr+'</div>'+
+    '<div class="wr-mid"'+D_(.15)+'>'+esc(wrFirst(f.sender))+'</div>'+
+    '<p class="wr-p"'+D_(.35)+'>kicked it off on <b>'+fmtDT(f.ts)+'</b>.</p>'+
+    (wrSnippet(f)?'<p class="wr-q"'+D_(.55)+'>“'+esc(wrSnippet(f))+'”</p>':'')));
+  s.push(wrS("t-pink",
+    '<div class="wr-eye"'+D_(0)+'>The day the chat lost it</div>'+
+    '<div class="wr-mid"'+D_(.15)+'>'+esc(fmtKey(W.busyKey))+'</div>'+
+    '<p class="wr-p"'+D_(.35)+'><b>'+nf(O.busiest[1])+' messages</b> in one day. What happened?</p>'+
+    (W.sparkMsg&&wrSnippet(W.sparkMsg)?'<p class="wr-q"'+D_(.6)+'>“'+esc(wrSnippet(W.sparkMsg))+'”<small>'+esc(W.sparkMsg.sender)+' · '+fmtDT(W.sparkMsg.ts).split(", ")[1]+'</small></p>':'')));
+  const mMax=Math.max(...W.months,1);
+  s.push(wrS("t-green",
+    '<div class="wr-eye"'+D_(0)+'>Your year, month by month</div>'+
+    '<h2 class="wr-h"'+D_(.15)+'>'+WR_MONTHS[W.peakM]+' was peak chat</h2>'+
+    '<div class="wr-chart"'+D_(.25)+'>'+W.months.map((v,i)=>'<i style="height:'+Math.max(2,Math.round(100*v/mMax))+'%;--i:'+i+'"'+(i===W.peakM?' class="hi"':'')+'></i>').join("")+'</div>'+
+    '<div class="wr-axis"'+D_(.3)+'>'+["J","F","M","A","M","J","J","A","S","O","N","D"].map(x=>'<span>'+x+'</span>').join("")+'</div>'+
+    '<p class="wr-p"'+D_(.5)+'><b>'+nf(W.months[W.peakM])+'</b> messages in '+WR_MONTHS[W.peakM]+
+    (W.quietM!==null&&W.quietM!==W.peakM?'. '+WR_MONTHS[W.quietM]+' was the quiet one ('+nf(W.months[W.quietM])+').':'.')+'</p>'));
+  const hMax=Math.max(...W.hours,1);
+  s.push(wrS("t-ink",
+    '<div class="wr-eye"'+D_(0)+'>Your chat\'s clock</div>'+
+    '<h2 class="wr-h"'+D_(.15)+'>You\'re a</h2>'+
+    '<div class="wr-big"'+D_(.25)+'>'+wrHour(W.peakH)+'</div>'+
+    '<h2 class="wr-h"'+D_(.35)+'>chat</h2>'+
+    '<div class="wr-chart" style="height:90px;--d:.45">'+W.hours.map((v,i)=>'<i style="height:'+Math.max(2,Math.round(100*v/hMax))+'%;--i:'+i+'"'+(i===W.peakH?' class="hi"':'')+'></i>').join("")+'</div>'+
+    '<div class="wr-axis"'+D_(.5)+'><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>'+
+    '<p class="wr-p"'+D_(.65)+'>Busiest day of the week: <b>'+WR_DAYS[W.peakD]+'</b>.</p>'));
+  s.push(wrS("t-orange",
+    '<div class="wr-eye"'+D_(0)+'>Longest streak</div>'+
+    '<div class="wr-big"'+D_(.15)+'>'+W.streak+'</div>'+
+    '<h2 class="wr-h"'+D_(.3)+'>days in a row</h2>'+
+    '<p class="wr-p"'+D_(.5)+'>without a single quiet day'+(W.streakEnd?', ending '+esc(fmtKey(W.streakEnd)):'')+'.</p>'+
+    (W.silence>=2*86400000&&W.silenceEnd?'<p class="wr-p"'+D_(.75)+'>Longest silence: <b>'+wrDur(W.silence/60000)+'</b>, until '+esc(wrFirst(W.silenceEnd.sender))+' broke it on '+fmtD(W.silenceEnd.ts)+'.</p>':'')));
+  s.push(wrS("t-yellow",
+    '<div class="wr-eye"'+D_(0)+'>You laughed</div>'+
+    '<div class="wr-big" data-count="'+W.laughs+'"'+D_(.15)+'>'+nf(W.laughs)+'</div>'+
+    '<h2 class="wr-h"'+D_(.3)+'>times</h2>'+
+    '<p class="wr-p"'+D_(.45)+'>(lol, haha, חחח, 😂 and 💀 all count)</p>'+
+    (W.topEmoji.length?'<div class="wr-eye"'+D_(.65)+' style="margin-top:14px">Your top emojis</div><div class="wr-emo"'+D_(.75)+'>'+W.topEmoji.map(esc).join("")+'</div>':'')));
+  if(W.word&&W.word[1]>=3)
+    s.push(wrS("t-purple",
+      '<div class="wr-eye"'+D_(0)+'>Word of the year</div>'+
+      '<div class="wr-mid"'+D_(.2)+'>“'+esc(W.word[0])+'”</div>'+
+      '<p class="wr-p"'+D_(.45)+'>said <b>'+nf(W.word[1])+' times</b> in '+W.year+'.</p>'));
+  const top=W.persons.slice(0,5);
+  s.push(wrS("t-cream",
+    '<div class="wr-eye"'+D_(0)+'>'+(W.two?'Who talked more':'The main characters')+'</div>'+
+    '<h2 class="wr-h"'+D_(.15)+'>'+esc(wrFirst(top[0].name))+' said the most</h2>'+
+    '<div class="wr-rank"'+D_(.35)+'>'+top.map((p,i)=>'<div><em>'+(i+1)+'</em><span>'+esc(p.name)+'</span><b>'+nf(p.msgs)+'</b></div>').join("")+'</div>'+
+    '<p class="wr-p"'+D_(.6)+'>'+esc(wrFirst(top[0].name))+' sent <b>'+top[0].share+'%</b> of all messages.</p>'));
+  if(W.two){
+    const [A,B]=W.persons;
+    s.push(wrS("t-blue",
+      '<div class="wr-eye"'+D_(0)+'>Who texts first?</div>'+
+      '<h2 class="wr-h"'+D_(.15)+'>'+(Math.abs(A.started-B.started)<=Math.max(2,(A.started+B.started)*.04)?'You take turns':esc(wrFirst((A.started>=B.started?A:B).name))+' starts it')+'</h2>'+
+      '<div class="wr-vs"'+D_(.35)+'><div><b>'+nf(A.started)+'</b><span>'+esc(A.name)+'</span></div><div><b>'+nf(B.started)+'</b><span>'+esc(B.name)+'</span></div></div>'+
+      '<p class="wr-p"'+D_(.55)+'>conversations started after 3+ hours of quiet.</p>'+
+      (A.replyMed!==null&&B.replyMed!==null?
+        '<div class="wr-eye"'+D_(.7)+' style="margin-top:12px">Typical reply time</div><div class="wr-vs"'+D_(.8)+'><div><b>'+wrDur(A.replyMed)+'</b><span>'+esc(A.name)+'</span></div><div><b>'+wrDur(B.replyMed)+'</b><span>'+esc(B.name)+'</span></div></div>':'')));
+  }
+  // Awards, three to a slide.
+  const themes=["t-ink","t-green","t-pink","t-blue","t-purple"];
+  const AW=W.awards.slice(0,9);
+  for(let i=0;i<AW.length;i+=3){
+    const grp=AW.slice(i,i+3);
+    s.push(wrS(themes[(i/3)%themes.length],
+      '<div class="wr-eye"'+D_(0)+'>The '+yr+' awards'+(AW.length>3?' · '+(i/3+1)+'/'+Math.ceil(AW.length/3):'')+'</div>'+
+      grp.map((a,j)=>'<div class="wr-award"'+D_(.25+j*.55)+'><div class="ai">'+a.icon+'</div><div class="at">'+esc(a.title)+'</div>'+
+        '<div class="an">'+esc(a.name)+'</div><div class="ad">'+esc(a.detail)+' · '+esc(a.blurb)+'</div></div>').join("")));
+  }
+  if(!W.two&&W.duo){
+    const [x,y,n]=W.duo;
+    s.push(wrS("t-pink",
+      '<div class="wr-eye"'+D_(0)+'>Duo of the year</div>'+
+      '<div class="wr-mid"'+D_(.2)+'>'+esc(wrFirst(x))+' & '+esc(wrFirst(y))+'</div>'+
+      '<p class="wr-p"'+D_(.45)+'>replied to each other <b>'+nf(n)+' times</b>. The chat\'s strongest connection.</p>'));
+  }
+  if(!W.two&&W.chase){
+    const [a,b,ab,ba]=W.chase;
+    s.push(wrS("t-orange",
+      '<div class="wr-eye"'+D_(0)+'>Most one-sided friendship</div>'+
+      '<div class="wr-mid"'+D_(.2)+'>'+esc(wrFirst(a))+' → '+esc(wrFirst(b))+'</div>'+
+      '<p class="wr-p"'+D_(.45)+'>'+esc(wrFirst(a))+' replied to '+esc(wrFirst(b))+' <b>'+nf(ab)+' times</b>.</p>'+
+      '<p class="wr-p"'+D_(.65)+'>'+esc(wrFirst(b))+' replied back <b>'+nf(ba)+'</b>. 👀</p>'));
+  }
+  s.push(wrEndSlide(W,null));
+  return s;
+}
+
+function wrPersonSlides(W,p){
+  const s=[], yr=W.year, n=W.persons.length, first=esc(wrFirst(p.name));
+  s.push(wrS("t-ink",
+    '<div class="wr-eye"'+D_(0)+'>'+esc(W.name)+'</div>'+
+    '<div class="wr-mid"'+D_(.15)+'>'+esc(p.name)+'</div>'+
+    '<div class="wr-big"'+D_(.3)+'>'+yr+'</div>'+
+    '<h2 class="wr-h"'+D_(.45)+'>Wrapped ✨</h2>'));
+  s.push(wrS("t-yellow",
+    '<div class="wr-eye"'+D_(0)+'>'+first+', you sent</div>'+
+    '<div class="wr-big" data-count="'+p.msgs+'"'+D_(.15)+'>'+nf(p.msgs)+'</div>'+
+    '<h2 class="wr-h"'+D_(.3)+'>messages</h2>'+
+    '<p class="wr-p"'+D_(.5)+'>That\'s <b>'+p.share+'%</b> of the chat'+(W.two?'.':'. You ranked <b>#'+p.rank+' of '+n+'</b>.')+'</p>'+
+    (p.words>=250?'<p class="wr-p"'+D_(.7)+'>'+nf(p.words)+' words, roughly <b>'+nf(Math.max(1,Math.round(p.words/250)))+' pages</b> of a book.</p>':'')));
+  const ph=W.persons.find(x=>x.name===p.name);
+  s.push(wrS("t-blue",
+    '<div class="wr-eye"'+D_(0)+'>Your hour</div>'+
+    '<div class="wr-big"'+D_(.15)+'>'+wrHour(ph.peakH)+'</div>'+
+    '<p class="wr-p"'+D_(.35)+'>is when you text most.'+(p.replyMed!==null?' You usually reply in <b>'+wrDur(p.replyMed)+'</b>.':'')+'</p>'+
+    (p.sig?'<div class="wr-eye"'+D_(.6)+' style="margin-top:14px">Your signature emojis</div><div class="wr-emo"'+D_(.7)+'>'+esc(p.sig)+'</div>':'')));
+  if(p.bff)
+    s.push(wrS("t-pink",
+      '<div class="wr-eye"'+D_(0)+'>'+(W.two?'You replied to':'Your person in the chat')+'</div>'+
+      '<div class="wr-mid"'+D_(.2)+'>'+esc(p.bff.name)+'</div>'+
+      '<p class="wr-p"'+D_(.45)+'>You answered them <b>'+nf(p.bff.n)+' times</b>'+(W.two?'.':', more than anyone else.')+'</p>'));
+  if(p.word&&p.word[1]>=3)
+    s.push(wrS("t-purple",
+      '<div class="wr-eye"'+D_(0)+'>Your word of the year</div>'+
+      '<div class="wr-mid"'+D_(.2)+'>“'+esc(p.word[0])+'”</div>'+
+      '<p class="wr-p"'+D_(.45)+'>You said it <b>'+nf(p.word[1])+' times</b>.</p>'));
+  const aw=p.awards;
+  s.push(wrS(aw.length?"t-green":"t-cream",
+    '<div class="wr-eye"'+D_(0)+'>Your '+yr+' title'+(aw.length>1?'s':'')+'</div>'+
+    (aw.length?aw.slice(0,3).map((a,j)=>'<div class="wr-award"'+D_(.25+j*.5)+'><div class="ai">'+a.icon+'</div><div class="at">'+esc(W.year+' award')+'</div>'+
+      '<div class="an">'+esc(a.title)+'</div><div class="ad">'+esc(a.detail)+'</div></div>').join("")
+     :'<div class="wr-mid"'+D_(.2)+'>'+(p.share<5?'The Quiet Observer':'The Regular')+'</div><p class="wr-p"'+D_(.45)+'>'+(p.share<5?'Reads everything. Says little. Respect.':'Always around, never the drama.')+'</p>')));
+  s.push(wrEndSlide(W,p));
+  return s;
+}
+
+function wrEndSlide(W,p){
+  const opts=W.persons.map((x,i)=>'<option value="'+i+'"'+(p&&p.name===x.name?' selected':'')+'>'+esc(x.name)+'</option>').join("");
+  return wrS("t-ink",
+    '<div class="wr-eye"'+D_(0)+'>'+(p?esc(wrFirst(p.name))+'\'s '+W.year+' card':'Your '+W.year+' card')+'</div>'+
+    '<canvas id="wr-cv" width="1080" height="1920"'+D_(.1)+'></canvas>'+
+    '<div class="wr-acts"'+D_(.3)+'>'+
+      '<button class="pri" id="wr-share">Share</button><button id="wr-save">Save image</button>'+
+      '<select class="full" id="wr-who" aria-label="Whose Wrapped"><option value="">'+(p?'← Back to the group\'s':'See anyone\'s own Wrapped ↓')+'</option>'+opts+'</select>'+
+      '<button class="full" id="wr-replay">Watch again</button>'+
+    '</div>'+
+    '<p class="wr-small"'+D_(.4)+'>Made in your browser. Your chat never left this device. The card shows names and counts, no messages.</p>',"wr-end");
+}
+
+/* ---------------- the share image (1080×1920) ---------------- */
+function wrWrap(ctx,text,maxW){
+  const words=String(text).split(" "), lines=[]; let cur="";
+  for(const w of words){ const t=cur?cur+" "+w:w; if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;} else cur=t; }
+  if(cur) lines.push(cur); return lines;
+}
+function wrDrawCard(cv,W,p){
+  const ctx=cv.getContext("2d"), Wd=1080, H=1920, PAD=80;
+  const {DISP,MONO}=IMG, Y="#f5d400", INK="#0a0a0a", CREAM="#f4edd7";
+  ctx.clearRect(0,0,Wd,H);
+  ctx.fillStyle=INK; ctx.fillRect(0,0,Wd,H);
+  ctx.fillStyle=Y; ctx.fillRect(0,0,Wd,600);
+  // wordmark
+  ctx.fillStyle=INK; roundRect(ctx,PAD,70,46,46,10); ctx.fill();
+  ctx.fillStyle=Y; ctx.fillRect(PAD+11,70+25,6,12); ctx.fillRect(PAD+20,70+17,6,20); ctx.fillRect(PAD+29,70+11,6,26);
+  ctx.fillStyle=INK; ctx.textBaseline="middle"; ctx.font="900 40px "+DISP; ctx.fillText("TZIPPY",PAD+64,70+25);
+  ctx.textBaseline="alphabetic";
+  ctx.font="700 30px "+MONO; ctx.fillStyle=INK;
+  const head=p?p.name:W.name;
+  ctx.fillText(fitStr(ctx,head.toUpperCase(),Wd-2*PAD),PAD,230);
+  ctx.font="900 230px "+DISP; ctx.fillText(String(W.year),PAD-6,450);
+  ctx.font="900 92px "+DISP; ctx.fillText("WRAPPED ✨",PAD,535);
+
+  const stat=(x,y,val,label)=>{
+    ctx.fillStyle=Y; ctx.font="900 112px "+DISP; ctx.fillText(val,x,y);
+    ctx.fillStyle=CREAM; ctx.font="500 28px "+MONO; ctx.fillText(label,x,y+46);
+  };
+  let y=730;
+  if(!p){
+    stat(PAD,y,nf(W.O.total),"messages");
+    stat(Wd/2+20,y,wrHour(W.peakH),"peak hour");
+    y+=200;
+    stat(PAD,y,nf(W.O.busiest[1]),"on "+fmtKey(W.busyKey));
+    stat(Wd/2+20,y,W.streak+"d","longest streak");
+    y+=150;
+    ctx.strokeStyle="rgba(244,237,215,.25)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(PAD,y); ctx.lineTo(Wd-PAD,y); ctx.stroke();
+    y+=70;
+    ctx.fillStyle=Y; ctx.font="700 28px "+MONO; ctx.fillText("THE AWARDS",PAD,y); y+=30;
+    for(const a of W.awards.slice(0,5)){
+      y+=82;
+      ctx.font="60px sans-serif"; ctx.fillStyle=CREAM; ctx.fillText(a.icon,PAD,y);
+      ctx.font="500 26px "+MONO; ctx.fillStyle="rgba(244,237,215,.75)"; ctx.fillText(a.title.toUpperCase(),PAD+96,y-34);
+      ctx.font="900 52px "+DISP; ctx.fillStyle=CREAM; ctx.fillText(fitStr(ctx,a.name.toUpperCase(),Wd-2*PAD-96),PAD+96,y+12);
+    }
+  }else{
+    stat(PAD,y,nf(p.msgs),"messages");
+    if(W.two) stat(Wd/2+20,y,p.replyMed!=null?wrDur(p.replyMed):"—","typical reply");
+    else stat(Wd/2+20,y,"#"+p.rank,"of "+W.persons.length+" in the chat");
+    y+=200;
+    stat(PAD,y,wrHour(p.peakH),"my hour");
+    stat(Wd/2+20,y,p.share+"%","of all messages");
+    y+=150;
+    ctx.strokeStyle="rgba(244,237,215,.25)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(PAD,y); ctx.lineTo(Wd-PAD,y); ctx.stroke();
+    y+=70;
+    const titles=p.awards.length?p.awards.slice(0,3):[{icon:"👀",title:p.share<5?"The Quiet Observer":"The Regular",detail:""}];
+    ctx.fillStyle=Y; ctx.font="700 28px "+MONO; ctx.fillText(titles.length>1?"MY TITLES":"MY TITLE",PAD,y); y+=30;
+    for(const a of titles){
+      y+=92;
+      ctx.font="64px sans-serif"; ctx.fillStyle=CREAM; ctx.fillText(a.icon,PAD,y);
+      ctx.font="900 58px "+DISP; ctx.fillStyle=CREAM; ctx.fillText(fitStr(ctx,a.title.toUpperCase(),Wd-2*PAD-100),PAD+100,y-6);
+    }
+    if(p.bff){ y+=110; ctx.fillStyle=Y; ctx.font="700 28px "+MONO; ctx.fillText("MY PERSON",PAD,y);
+      ctx.fillStyle=CREAM; ctx.font="900 64px "+DISP; ctx.fillText(fitStr(ctx,p.bff.name.toUpperCase(),Wd-2*PAD),PAD,y+70); y+=70; }
+    if(p.sig){ y+=110; ctx.font="72px sans-serif"; ctx.fillText(p.sig,PAD,y); }
+  }
+  // footer
+  ctx.fillStyle=Y; ctx.fillRect(0,H-150,Wd,150);
+  ctx.fillStyle=INK; ctx.font="900 44px "+DISP; ctx.fillText("GET YOUR CHAT WRAPPED →",PAD,H-82);
+  ctx.font="600 28px "+MONO; ctx.fillText(siteLabel(),PAD,H-40);
+}
+function fitStr(ctx,s,maxW){ if(ctx.measureText(s).width<=maxW) return s; while(s.length>1&&ctx.measureText(s+"…").width>maxW) s=s.slice(0,-1); return s+"…"; }
+
+/* ---------------- the player ---------------- */
+const WR={W:null,slides:[],i:0,timer:null,t0:0,paused:false,person:null,raf:0};
+function wrEnsureDom(){
+  if($("#wr")) return;
+  const el=document.createElement("div");
+  el.id="wr"; el.className="wr"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Wrapped");
+  el.innerHTML='<div class="wr-frame" id="wr-frame"><div class="wr-bars" id="wr-bars"></div>'+
+    '<div class="wr-mark">TZIPPY</div><button class="wr-x" id="wr-x" aria-label="Close">×</button>'+
+    '<div id="wr-slides"></div>'+
+    '<button class="wr-nav prev" id="wr-prev" aria-label="Previous"></button><button class="wr-nav next" id="wr-next" aria-label="Next"></button></div>';
+  document.body.appendChild(el);
+  $("#wr-x").addEventListener("click",wrClose);
+  el.addEventListener("click",e=>{ if(e.target===el) wrClose(); });
+  const hold=b=>{
+    let down=0;
+    b.addEventListener("pointerdown",()=>{ down=performance.now(); WR.paused=true; });
+    b.addEventListener("pointerup",()=>{ WR.paused=false; });
+    b.addEventListener("pointerleave",()=>{ WR.paused=false; });
+    b.addEventListener("click",()=>{ if(performance.now()-down>400&&down) return; b.id==="wr-next"?wrGo(WR.i+1):wrGo(WR.i-1); });
+  };
+  hold($("#wr-next")); hold($("#wr-prev"));
+  document.addEventListener("keydown",e=>{
+    if(!$("#wr").classList.contains("on")) return;
+    if(e.key==="Escape") wrClose();
+    else if(e.key==="ArrowRight"||e.key===" "){ e.preventDefault(); wrGo(WR.i+1); }
+    else if(e.key==="ArrowLeft") wrGo(WR.i-1);
+  });
+  document.addEventListener("visibilitychange",()=>{ WR.paused=document.hidden; });
+}
+function wrPlay(personIdx){
+  const W=WR.W; if(!W) return;
+  const p=(personIdx===null||personIdx===undefined)?null:W.persons[personIdx];
+  WR.person=p;
+  WR.slides=p?wrPersonSlides(W,p):wrGroupSlides(W);
+  $("#wr-slides").innerHTML=WR.slides.map(s=>'<section class="wr-s '+s.t+' '+s.cls+'">'+s.h+'</section>').join("");
+  $("#wr-bars").innerHTML=WR.slides.map(()=>'<i><b></b></i>').join("");
+  wrGo(0);
+}
+function wrGo(i){
+  if(i<0) i=0;
+  if(i>=WR.slides.length) return;
+  WR.i=i;
+  const secs=[...document.querySelectorAll("#wr-slides .wr-s")];
+  secs.forEach((s,k)=>s.classList.toggle("on",k===i));
+  [...document.querySelectorAll("#wr-bars i")].forEach((b,k)=>{ b.classList.toggle("done",k<i); b.firstChild.style.width=k<i?"100%":"0"; });
+  const cur=secs[i], last=i===WR.slides.length-1;
+  $("#wr-frame").classList.toggle("at-end",last);
+  $("#wr-frame").style.color=getComputedStyle(cur).color;
+  cur.querySelectorAll("[data-count]").forEach(wrCount);
+  if(last) wrEndWire();
+  cancelAnimationFrame(WR.raf);
+  const bar=document.querySelectorAll("#wr-bars i")[i].firstChild;
+  if(last){ bar.style.width="100%"; return; }
+  let elapsed=0, prev=performance.now();
+  const tick=now=>{
+    if(!WR.paused) elapsed+=now-prev;
+    prev=now;
+    const k=Math.min(1,elapsed/WR_SLIDE_MS);
+    bar.style.width=(k*100)+"%";
+    if(k>=1){ wrGo(WR.i+1); return; }
+    WR.raf=requestAnimationFrame(tick);
+  };
+  WR.raf=requestAnimationFrame(tick);
+}
+function wrCount(el){
+  const to=+el.dataset.count; if(!to||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const t0=performance.now(), dur=1100;
+  const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=nf(Math.round(to*e)); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"wrapped/"; }
+function wrCardText(){
+  const W=WR.W, p=WR.person;
+  if(p) return "✨ My "+W.year+" WhatsApp Wrapped: "+nf(p.msgs)+" messages"+(W.two?"":", #"+p.rank+" of "+W.persons.length)+
+    (p.awards.length?", "+p.awards[0].icon+" "+p.awards[0].title:"")+".\nGet your chat wrapped 👉 "+wrDoorUrl();
+  const a=W.awards.slice(0,3).map(x=>x.icon+" "+x.title+": "+wrFirst(x.name)).join(" · ");
+  return "✨ Our "+W.year+" group chat Wrapped: "+nf(W.O.total)+" messages.\n"+a+"\nGet your chat wrapped 👉 "+wrDoorUrl();
+}
+function wrEndWire(){
+  const cv=$("#wr-cv"); if(!cv) return;
+  const draw=()=>wrDrawCard(cv,WR.W,WR.person);
+  draw();
+  if(document.fonts&&document.fonts.load)
+    Promise.all(['900 40px "Barlow Condensed"','700 28px "IBM Plex Mono"','500 28px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).then(draw,()=>{});
+  const fname="tzippy-wrapped-"+WR.W.year+(WR.person?"-"+wrFirst(WR.person.name).toLowerCase().replace(/[^\p{L}\d]+/gu,""):"")+".png";
+  const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
+  const save=async()=>{ const b=await blob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fname; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+  $("#wr-save").onclick=()=>{ tzTrack("wrapped-save-image"); save(); };
+  $("#wr-share").onclick=async()=>{
+    const b=await blob(), file=new File([b],fname,{type:"image/png"}), text=wrCardText();
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      tzTrack("wrapped-share-native");
+      try{ await navigator.share({files:[file],text}); }catch(e){}
+    }else{
+      tzTrack("wrapped-share-whatsapp");
+      save();
+      window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+    }
+  };
+  $("#wr-who").onchange=e=>{
+    const v=e.target.value;
+    if(v===""){ tzTrack("wrapped-group"); wrPlay(null); }
+    else{ tzTrack("wrapped-person"); wrPlay(+v); }
+  };
+  $("#wr-replay").onclick=()=>wrPlay(WR.person?WR.W.persons.indexOf(WR.person):null);
+}
+function wrOpen(){
+  if(!CURRENT||!CURRENT.chat) return;
+  wrEnsureDom();
+  if(!WR.W||WR.chat!==CURRENT.chat){ WR.W=computeWrapped(CURRENT.chat); WR.chat=CURRENT.chat; }
+  if(!WR.W) return;
+  tzTrack("wrapped-open");
+  $("#wr").classList.add("on");
+  document.body.style.overflow="hidden";
+  wrPlay(null);
+}
+function wrClose(){
+  cancelAnimationFrame(WR.raf);
+  const el=$("#wr"); if(el) el.classList.remove("on");
+  document.body.style.overflow="";
+}
+window.wrOpen=wrOpen;
+
+// The report gets a "your year is ready" banner and a toolbar button,
+// whenever the chat has a year worth wrapping.
+function wrAttach(){
+  const btn=$("#wrapped-btn");
+  if(!CURRENT||!CURRENT.chat){ if(btn) btn.hidden=true; return; }
+  const yr=wrYear(CURRENT.chat);
+  if(btn){ btn.hidden=yr===null; if(yr!==null) btn.querySelector(".btn-lbl").textContent=yr+" Wrapped"; }
+  if(yr===null||!$("#main")||$("#main .wr-promo")) return;
+  $("#main").insertAdjacentHTML("afterbegin",
+    '<button class="wr-promo" onclick="wrOpen()"><span class="wp-y">'+yr+'</span>'+
+    '<span class="wp-t"><b>Your Wrapped is ready ✨</b><span>The year in this chat: awards, the busiest day, your word of the year, and a card for everyone.</span></span>'+
+    '<span class="wp-go">Play →</span></button>');
+}
+(function(){
+  const _build=buildReport;
+  buildReport=async function(k,r){
+    await _build(k,r); WR.W=null; wrAttach();
+    // On the Wrapped front door the story is the point: play it as soon as a chat is read.
+    // Only on a fresh analysis, not on a lens switch inside the report.
+    if(AUDIENCE==="wrapped" && WR.autoChat!==CURRENT.chat && !$("#wrapped-btn").hidden){ WR.autoChat=CURRENT.chat; } else return;
+    setTimeout(()=>{ tzTrack("wrapped-autoplay"); wrOpen(); },350);
+  };
+  const btn=$("#wrapped-btn"); if(btn) btn.addEventListener("click",wrOpen);
+  $("#reset").addEventListener("click",()=>{ const b=$("#wrapped-btn"); if(b) b.hidden=true; WR.W=null; });
 })();
 </script>
 
