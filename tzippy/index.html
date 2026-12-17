@@ -1159,6 +1159,10 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
 
 .wr-eye{font:700 13px/1.3 var(--mono); letter-spacing:.14em; text-transform:uppercase; opacity:.8}
 .wr-h{font:900 clamp(34px, 9.5vw, 54px)/.95 var(--display); letter-spacing:.005em; text-transform:uppercase; margin:0}
+.wr-name{font:900 clamp(38px, 12vw, 66px)/.92 var(--display); text-transform:uppercase; margin:0 0 6px;
+  overflow-wrap:anywhere; text-wrap:balance; background:var(--ac); color:var(--bg); align-self:flex-start;
+  padding:.08em .18em .04em; border-radius:8px; transform:rotate(-1.5deg); max-width:100%}
+.wr-name.long{font-size:clamp(28px, 8.5vw, 46px)}
 .wr-big{font:900 clamp(78px, 26vw, 150px)/.86 var(--display); letter-spacing:-.01em; color:var(--ac)}
 .wr-mid{font:900 clamp(44px, 13vw, 76px)/.92 var(--display); color:var(--ac); word-break:break-word}
 .wr-p{font:500 16px/1.45 var(--sans); margin:0; opacity:.92}
@@ -1240,7 +1244,7 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
       <rect x="7.8"  y="6.5" width="2.4" height="7.5" rx="1.2" fill="var(--primary-ink)"/>
       <rect x="11.6" y="4"   width="2.4" height="10"  rx="1.2" fill="var(--primary-ink)"/>
     </svg>
-    Tzippy
+    <span id="brand-name">Tzippy</span>
   </a>
   <span class="tagline" id="tb-tag">WhatsApp analyzer</span>
 
@@ -1630,7 +1634,7 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
   </aside>
 
   <footer class="foot">
-    <span>Tzippy analyzes WhatsApp exports in your browser. Nothing is uploaded.</span>
+    <span id="foot-what">Tzippy analyzes WhatsApp exports in your browser. Nothing is uploaded.</span>
     <span class="foot-sep">&middot;</span>
     <span>Cookieless visit counts only &mdash; never anything from your chat.</span>
     <span class="foot-sep">&middot;</span>
@@ -3010,7 +3014,7 @@ async function run(text,name,pinned,src){
   try{
     await step("Reading messages",14);
     const chat=parseChat(text,name);
-    CURRENT={chat,name,pinned:pinned||null};
+    CURRENT={chat,name,pinned:pinned||null,subject:wrSubject(text)};
     await step("Reading the room",44);
     let key,reason;
     if(pinned){ key=pinned; reason="Showing the "+LENSES[pinned].name+" view."; }
@@ -3151,12 +3155,12 @@ const FRIENDS_PREVIEW=
 
 const WRAPPED_PREVIEW=
  '<div class="wrl">'+
- '<div class="wrl-card wrl-b"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="mk">TZIPPY</div>'+
+ '<div class="wrl-card wrl-b"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="mk">DEPLOY.</div>'+
  '<div class="ey">The 2026 awards</div>'+
  '<div class="aw"><div style="font-size:22px">🌟</div><div><span>Main character</span><b>Maya</b></div></div>'+
  '<div class="aw"><div style="font-size:22px">🦉</div><div><span>Night owl</span><b>Tom</b></div></div>'+
  '<div class="aw"><div style="font-size:22px">👻</div><div><span>Left on read</span><b>Roni</b></div></div></div>'+
- '<div class="wrl-card wrl-a"><div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="mk">TZIPPY</div>'+
+ '<div class="wrl-card wrl-a"><div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="mk">DEPLOY.</div>'+
  '<div class="ey">The group chat</div><div class="big">2026</div><div class="h">Wrapped ✨</div>'+
  '<div class="p">Your busiest day, your word of the year, who texts first, and a card for everyone.</div></div>'+
  '<div class="wrl-tag">🔒 Nothing leaves your phone</div>'+
@@ -3183,7 +3187,7 @@ const LANDING={
     h1:'Your <span class="hl">group chat</span><br><span class="stk">Wrapped ✨</span>',
     lede:'Your 2026 in WhatsApp, as a story you tap through.',
     primary:{lens:'social', label:'&#9654; Play a demo'},
-    secondary:{lens:'social', label:'or see everything Tzippy finds &rarr;'},
+    secondary:{lens:'social', label:'or see the full chat breakdown &rarr;'},
     feat:{h:'And the full report underneath.', p:'Wrapped is the highlight reel. Every chart, person and inside joke is in the report behind it.'},
     preview:WRAPPED_PREVIEW,
     eyebrow:'Wrapped 2026 · runs in your browser, nothing uploaded',
@@ -3204,6 +3208,13 @@ function setAudience(mode,updateUrl){
   $("#feat-p").textContent=A.feat.p;
   const eb=$("#lp-eyebrow"); if(eb){ if(!eb.dataset.def) eb.dataset.def=eb.innerHTML; eb.innerHTML=A.eyebrow?'<i></i>'+esc(A.eyebrow):eb.dataset.def; }
   document.body.classList.toggle("aud-wrapped",mode==="wrapped");
+  // Wrapped is branded Deploy Wrapped: no tZippy name anywhere on that door.
+  const W_=mode==="wrapped";
+  [["#brand-name","DEPLOY."],["#tb-tag","Wrapped"],["#foot-what","Deploy Wrapped runs in your browser. Your chat is never uploaded."]].forEach(([q,t])=>{
+    const el=$(q); if(!el) return; if(el.dataset.def==null) el.dataset.def=el.textContent; el.textContent=W_?t:el.dataset.def; });
+  const bsv=$("#brand svg"); if(bsv) bsv.style.display=W_?"none":"";
+  if(!document.documentElement.dataset.t0) document.documentElement.dataset.t0=document.title;
+  document.title=W_?"Deploy Wrapped: your group chat's year":document.documentElement.dataset.t0;
   [["#drop .t1",0],["#drop .t2",1],["#drop .t3",2]].forEach(([q,i])=>{ const el=$(q); if(!el) return;
     if(el.dataset.def==null) el.dataset.def=el.textContent; el.textContent=A.drop?A.drop[i]:el.dataset.def; });
   const un=$(".lp-hero .dz-under span"); if(un){ if(un.dataset.def==null) un.dataset.def=un.textContent; un.textContent=A.under||un.dataset.def; }
@@ -4361,9 +4372,18 @@ function wrDur(min){
   const h=min/60; if(h<48) return (Math.round(h*10)/10)+" hours";
   return Math.round(h/24)+" days";
 }
+// The chat's name: from the export's file name ("WhatsApp Chat - Name.zip"),
+// or, when the file is just "_chat.txt", from the group's last rename inside the chat.
+function wrSubject(text){
+  if(!text) return "";
+  const re=/(?:changed the (?:group name|subject)(?: from ".*?")? to|created group|שינ(?:ה|תה) את (?:נושא|שם) הקבוצה(?: מ-?".*?")? ?ל-?|יצר(?:ה)? את הקבוצה)\s*["“«]([^"”»\n]{1,60})["”»]/gi;
+  let m, last=""; while((m=re.exec(text))) last=m[1].trim();
+  return last;
+}
 function wrGroupName(){
-  const n=(CURRENT&&CURRENT.name||"").replace(/\s*\(demo(?: data)?\)\s*$/i,"").trim();
-  return n||"Your chat";
+  let n=(CURRENT&&CURRENT.name||"").replace(/\s*\(demo(?: data)?\)\s*$/i,"").replace(/\s*\(\d+\)$/,"").trim();
+  if(/^(_?chat|whatsapp chat|chat)$/i.test(n)) n="";
+  return n||(CURRENT&&CURRENT.subject)||"Your chat";
 }
 
 // Which year to wrap: this one if it has enough messages, else the latest year that does.
@@ -4572,7 +4592,7 @@ function wrFirstLine(ts){
 function wrGroupSlides(W){
   const s=[], O=W.O, yr=W.year, P=W.persons;
   s.push(wrS("t-ink",
-    '<div class="wr-eye"'+D_(0)+'>'+esc(W.name)+'</div>'+
+    '<h1 class="wr-name'+(W.name.length>22?' long':'')+'" dir="auto"'+D_(0)+'>'+esc(W.name)+'</h1>'+
     '<div class="wr-big"'+D_(.15)+'>'+yr+'</div>'+
     '<h2 class="wr-h"'+D_(.35)+'>Wrapped ✨</h2>'+
     '<p class="wr-p"'+D_(.6)+'>'+(W.two?"You two had a year. Let\'s see the receipts.":"This chat had a year. We have the receipts.")+'</p>'+
@@ -4770,9 +4790,7 @@ function wrDrawCard(cv,W,p){
   ctx.fillStyle=INK; ctx.fillRect(0,0,Wd,H);
   ctx.fillStyle=Y; ctx.fillRect(0,0,Wd,600);
   // wordmark
-  ctx.fillStyle=INK; roundRect(ctx,PAD,70,46,46,10); ctx.fill();
-  ctx.fillStyle=Y; ctx.fillRect(PAD+11,70+25,6,12); ctx.fillRect(PAD+20,70+17,6,20); ctx.fillRect(PAD+29,70+11,6,26);
-  ctx.fillStyle=INK; ctx.textBaseline="middle"; ctx.font="900 40px "+DISP; ctx.fillText("TZIPPY",PAD+64,70+25);
+  ctx.fillStyle=INK; ctx.textBaseline="middle"; ctx.font="900 44px "+DISP; ctx.fillText("DEPLOY.",PAD,70+25);
   ctx.textBaseline="alphabetic";
   ctx.font="700 30px "+MONO; ctx.fillStyle=INK;
   const head=p?p.name:W.name;
@@ -4836,7 +4854,7 @@ function wrEnsureDom(){
   const el=document.createElement("div");
   el.id="wr"; el.className="wr"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Wrapped");
   el.innerHTML='<div class="wr-frame" id="wr-frame"><div class="wr-bars" id="wr-bars"></div>'+
-    '<div class="wr-mark">TZIPPY</div><button class="wr-x" id="wr-x" aria-label="Close">×</button>'+
+    '<div class="wr-mark">DEPLOY.</div><button class="wr-x" id="wr-x" aria-label="Close">×</button>'+
     '<div class="wr-tools"><button class="wr-dl ico" id="wr-img" aria-label="Save this slide as a picture" title="Save picture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 6.8 8 10l3.2-3.2M3 13.5h10"/></svg></button>'+
     '<button class="wr-dl" id="wr-dl" aria-label="Share a link to this Wrapped"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M4.8 5.2 8 2l3.2 3.2M3 8.5v5h10v-5"/></svg><span>Share</span></button></div>'+
     '<div id="wr-slides"></div>'+
@@ -4973,10 +4991,10 @@ async function wrShareSlide(e){
   let msg="Shared ✓";
   try{
     const url=(await wrLink())+(WR.i>0?"&s="+WR.i:"");
-    const text="✨ "+(WR.person?wrFirst(WR.person.name)+"'s ":"Our ")+WR.W.year+" WhatsApp Wrapped 👀";
+    const text="✨ "+(WR.person?wrFirst(WR.person.name)+"'s ":"Our ")+WR.W.year+" Deploy Wrapped 👀";
     if(wrPhone()&&navigator.share){
       tzTrack("wrapped-share-link");
-      try{ await navigator.share({title:"WhatsApp Wrapped "+WR.W.year,text,url}); }catch(_){ msg="Share"; }
+      try{ await navigator.share({title:"Deploy Wrapped "+WR.W.year,text,url}); }catch(_){ msg="Share"; }
     }else{
       tzTrack("wrapped-copy-link");
       try{ await navigator.clipboard.writeText(text+" "+url); msg="Link copied ✓"; }
@@ -4992,7 +5010,7 @@ async function wrSaveSlide(e){
   try{
     const cv=wrSnapSlide();
     const b=await new Promise(r=>cv.toBlob(r,"image/png"));
-    const fname="tzippy-wrapped-"+WR.W.year+"-"+(WR.i+1)+".png";
+    const fname="deploy-wrapped-"+WR.W.year+"-"+(WR.i+1)+".png";
     const file=new File([b],fname,{type:"image/png"});
     tzTrack("wrapped-save-slide");
     if(wrPhone()&&navigator.canShare&&navigator.canShare({files:[file]})){
@@ -5006,7 +5024,7 @@ async function wrSaveSlide(e){
 function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"")+"wrapped/"; }
 function wrCardText(link){
   const W=WR.W, p=WR.person;
-  if(p) return "✨ My "+W.year+" WhatsApp Wrapped: "+nf(p.msgs)+" messages"+(W.two?"":", #"+p.rank+" of "+W.persons.length)+
+  if(p) return "✨ My "+W.year+" Deploy Wrapped: "+nf(p.msgs)+" messages"+(W.two?"":", #"+p.rank+" of "+W.persons.length)+
     (p.awards.length?", "+p.awards[0].icon+" "+p.awards[0].title:"")+".\nWatch it 👉 "+(link||wrDoorUrl());
   const a=W.awards.slice(0,3).map(x=>x.icon+" "+x.title+": "+wrFirst(x.name)).join(" · ");
   return "✨ Our "+W.year+" group chat Wrapped: "+nf(W.O.total)+" messages.\n"+a+"\nWatch it 👉 "+(link||wrDoorUrl());
@@ -5049,7 +5067,7 @@ function wrEndWire(){
   draw();
   if(document.fonts&&document.fonts.load)
     Promise.all(['900 40px "Barlow Condensed"','700 28px "IBM Plex Mono"','500 28px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).then(draw,()=>{});
-  const fname="tzippy-wrapped-"+WR.W.year+(WR.person?"-"+wrFirst(WR.person.name).toLowerCase().replace(/[^\p{L}\d]+/gu,""):"")+".png";
+  const fname="deploy-wrapped-"+WR.W.year+(WR.person?"-"+wrFirst(WR.person.name).toLowerCase().replace(/[^\p{L}\d]+/gu,""):"")+".png";
   const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
   const save=async()=>{ const b=await blob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fname; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
   $("#wr-save").onclick=()=>{ tzTrack("wrapped-save-image"); save(); };
