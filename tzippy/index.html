@@ -326,6 +326,13 @@ a{color:inherit}
   flex-wrap:wrap;
 }
 .dz-under svg{flex:none; opacity:.8}
+.dz-help{margin:12px 0 0; font-size:14px; line-height:1.45; max-width:460px}
+.dz-help summary{cursor:pointer; font-weight:700; text-decoration:underline; text-underline-offset:3px; list-style:none; display:inline-block; padding:6px 0}
+.dz-help summary::-webkit-details-marker{display:none}
+.dz-help summary::after{content:" ↓"}
+.dz-help[open] summary::after{content:" ↑"}
+.dz-help ol{margin:8px 0 0; padding:12px 14px 12px 34px; border:2px solid currentColor; border-radius:14px; text-align:left}
+.dz-help li{margin:4px 0}
 .dz-alt{margin-top:16px; text-align:center}
 .linkbtn{
   background:none; border:0; padding:0; cursor:pointer; color:var(--ink-2);
@@ -1231,6 +1238,11 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
   color:currentColor; font:800 13px/1 var(--display); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; opacity:.9}
 .wr-dl svg{width:15px; height:15px}
 .wr-frame.at-end .wr-tools{display:none}
+.wr-me{display:none; position:absolute; left:50%; bottom:28px; transform:translateX(-50%); z-index:6;
+  align-items:center; gap:6px; height:40px; padding:0 16px; border:2px solid currentColor; border-radius:999px;
+  font:800 14px/1 var(--display); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; cursor:pointer; overflow:hidden}
+.wr-frame.can-find.at-start .wr-me{display:flex}
+.wr-me select{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px}
 .wr-dl.ico{width:36px; padding:0; justify-content:center}
 .wr-snap .wr-s.on > *{animation:none!important; opacity:1!important; transform:none!important}
 .wr-snap .wr-chart i{animation:none!important; transform:none!important}
@@ -1337,6 +1349,16 @@ body.aud-wrapped .dz-alt{align-items:center; gap:14px; flex-wrap:wrap}
             </svg>
             <span>Analyzed locally &mdash; your chat never leaves this device.</span>
           </div>
+
+          <details class="dz-help" id="dz-help">
+            <summary>How do I get my chat out of WhatsApp?</summary>
+            <ol>
+              <li>Open the group in WhatsApp and tap its name at the top.</li>
+              <li>Scroll down, tap <b>Export chat</b>, then <b>Without media</b>.</li>
+              <li>iPhone: tap <b>Save to Files</b>. Android: save it or send it to yourself.</li>
+              <li>Come back here and tap the box above to pick that file.</li>
+            </ol>
+          </details>
 
           <div class="dz-alt">
             <button class="linkbtn" id="demo">Live demo: a builder community &rarr;</button>
@@ -4864,12 +4886,17 @@ function wrEnsureDom(){
     '<div class="wr-mark">DEPLOY.</div><button class="wr-x" id="wr-x" aria-label="Close">×</button>'+
     '<div class="wr-tools"><button class="wr-dl ico" id="wr-img" aria-label="Save this slide as a picture" title="Save picture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 6.8 8 10l3.2-3.2M3 13.5h10"/></svg></button>'+
     '<button class="wr-dl" id="wr-dl" aria-label="Share a link to this Wrapped"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M4.8 5.2 8 2l3.2 3.2M3 8.5v5h10v-5"/></svg><span>Share</span></button></div>'+
+    '<label class="wr-me" id="wr-me">👤 <span>Find me</span><select id="wr-me-sel" aria-label="Jump to your own Wrapped"></select></label>'+
     '<div id="wr-slides"></div>'+
     '<button class="wr-nav prev" id="wr-prev" aria-label="Previous"></button><button class="wr-nav next" id="wr-next" aria-label="Next"></button></div>';
   document.body.appendChild(el);
   $("#wr-x").addEventListener("click",wrClose);
   $("#wr-dl").addEventListener("click",wrShareSlide);
   $("#wr-img").addEventListener("click",wrSaveSlide);
+  const me=$("#wr-me-sel");
+  me.addEventListener("focus",()=>{ WR.paused=true; });
+  me.addEventListener("blur",()=>{ WR.paused=false; });
+  me.addEventListener("change",()=>{ const v=me.value; me.blur(); WR.paused=false; if(v!==""){ tzTrack("wrapped-find-me"); wrPlay(+v); } });
   el.addEventListener("click",e=>{ if(e.target===el) wrClose(); });
   const hold=b=>{
     let down=0;
@@ -4894,6 +4921,11 @@ function wrPlay(personIdx){
   WR.slides=p?wrPersonSlides(W,p):wrGroupSlides(W);
   $("#wr-slides").innerHTML=WR.slides.map(s=>'<section class="wr-s '+s.t+' '+s.cls+'">'+s.h+'</section>').join("");
   $("#wr-bars").innerHTML=WR.slides.map(()=>'<i><b></b></i>').join("");
+  // "Find me": only on the group story, only with 3+ people (a 2-person chat has no one to find).
+  const canFind=!p&&W.persons.length>=3;
+  $("#wr-frame").classList.toggle("can-find",canFind);
+  if(canFind) $("#wr-me-sel").innerHTML='<option value="">Who are you?</option>'+
+    W.persons.map((x,k)=>'<option value="'+k+'">'+esc(x.name)+'</option>').join("");
   wrGo(0);
 }
 function wrGo(i){
@@ -4905,6 +4937,7 @@ function wrGo(i){
   [...document.querySelectorAll("#wr-bars i")].forEach((b,k)=>{ b.classList.toggle("done",k<i); b.firstChild.style.width=k<i?"100%":"0"; });
   const cur=secs[i], last=i===WR.slides.length-1;
   $("#wr-frame").classList.toggle("at-end",last);
+  $("#wr-frame").classList.toggle("at-start",i===0);
   $("#wr-frame").style.color=getComputedStyle(cur).color;
   cur.querySelectorAll("[data-count]").forEach(wrCount);
   if(last) wrEndWire();
