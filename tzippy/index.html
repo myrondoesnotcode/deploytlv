@@ -882,7 +882,7 @@ table a:hover{text-decoration:underline}
 
 /* framed report preview — the signature element */
 .lp-preview{position:relative}
-/* Wrapped front door (?for=wrapped, /tzippy/wrapped/) */
+/* Wrapped front door (?for=wrapped; public address deploytlv.com/wrap/) */
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .lp-glow{opacity:.45}}
 :root[data-theme="dark"] .lp-glow{opacity:.45}
 body.aud-wrapped .aud-switch,
@@ -3270,10 +3270,10 @@ $("#demo-social").addEventListener("click",()=>{const l=$("#demo-social").datase
   const mode=(p==="wrapped"||h==="wrapped")?"wrapped":(p==="friends"||h==="friends")?"friends":"builders";
   setAudience(mode,false);
   tzTrack("land-"+mode);
-  // The address bar shows /tzippy/wrapped/ (not /tzippy/?for=wrapped): people copy it from there,
-  // and only /tzippy/wrapped/ carries the Wrapped link preview. Reloading it lands back here.
-  if(mode==="wrapped"&&p==="wrapped"&&!/\/wrapped\/$/.test(location.pathname)){
-    try{ history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+"wrapped/"+location.hash); }catch(e){}
+  // Deploy Wrapped's address is deploytlv.com/wrap/ (no tZippy). People copy the address bar,
+  // and only /wrap/ carries the Wrapped link preview. Reloading /wrap/ lands back here.
+  if(mode==="wrapped"&&p==="wrapped"){
+    try{ history.replaceState(null,"",location.pathname.replace(/[^/]*$/,"").replace(/(tzippy\/(wrapped\/)?|wrap\/)$/,"")+"wrap/"+location.hash); }catch(e){}
   }
 })();
 
@@ -5016,7 +5016,7 @@ function wrSnapSlide(){
   ctx.save(); ctx.fillStyle=sst.color; ctx.globalAlpha=.75; text(frame.querySelector(".wr-mark")); ctx.restore();
   ctx.save(); ctx.fillStyle=sst.color; ctx.globalAlpha=.7; ctx.textAlign="center"; ctx.textBaseline="alphabetic";
   ctx.font='600 12px "IBM Plex Mono", monospace';
-  ctx.fillText("deploytlv.com/tzippy/wrapped",F.left+F.width/2,F.top+F.height-16); ctx.restore();
+  ctx.fillText("deploytlv.com/wrap",F.left+F.width/2,F.top+F.height-16); ctx.restore();
   frame.classList.remove("wr-snap");
   return cv;
 }
@@ -5062,7 +5062,8 @@ async function wrSaveSlide(e){
     }
   }finally{ WR.paused=false; }
 }
-function wrDoorUrl(){ return location.origin+location.pathname.replace(/[^/]*$/,"").replace(/wrapped\/$/,"")+"wrapped/"; }
+function wrRoot(){ return location.pathname.replace(/[^/]*$/,"").replace(/(tzippy\/(wrapped\/)?|wrap\/)$/,""); }
+function wrDoorUrl(){ return location.origin+wrRoot()+"wrap/"; }
 function wrCardText(link){
   const W=WR.W, p=WR.person;
   if(p) return "✨ My "+W.year+" Deploy Wrapped: "+nf(p.msgs)+" messages"+(W.two?"":", #"+p.rank+" of "+W.persons.length)+
